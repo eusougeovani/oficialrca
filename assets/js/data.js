@@ -678,19 +678,51 @@ window.RCA_DATA = {
   "futebol": { "masculino": [], "feminino": [] }
  },
  "galeria": [
-  {
-   "src": "images/news/titulo-2022.webp",
-   "legenda": "Comemoração do título · Taça Redegol Sub-16 · 2022"
-  },
-  {
-   "src": "images/news/time-quadra.webp",
-   "legenda": "Bastidores · temporada 2023"
-  },
-  {
-   "src": "images/historia.webp",
-   "legenda": "Nossa história"
-  }
- ],
+ {
+  "src": "images/fotos/futsal-equipe.webp",
+  "legenda": "Equipe de futsal"
+ },
+ {
+  "src": "images/news/titulo-2022.webp",
+  "legenda": "Campeões da Taça Redegol Sub-16, 2022"
+ },
+ {
+  "src": "images/fotos/time-2022.webp",
+  "legenda": "Elenco campeão de 2022"
+ },
+ {
+  "src": "images/fotos/fut7-equipe.webp",
+  "legenda": "Equipe de Fut7 na Taça Redegol"
+ },
+ {
+  "src": "images/fotos/futsal-roda.webp",
+  "legenda": "Roda do time antes do jogo"
+ },
+ {
+  "src": "images/historia.webp",
+  "legenda": "Jovens do RCA no campo"
+ },
+ {
+  "src": "images/news/time-quadra.webp",
+  "legenda": "Aquecimento do time"
+ },
+ {
+  "src": "images/fotos/premio-campeao.webp",
+  "legenda": "Campeão Sub-16"
+ },
+ {
+  "src": "images/fotos/premio-jogador.webp",
+  "legenda": "Melhor jogador"
+ },
+ {
+  "src": "images/fotos/premio-goleiro.webp",
+  "legenda": "Melhor goleiro"
+ },
+ {
+  "src": "images/fotos/premio-treinador.webp",
+  "legenda": "Melhor treinador"
+ }
+],
  "governanca": [
   {
    "grupo": "Estatutos e regulamentos",

@@ -118,7 +118,7 @@
 
   R.newsHome = el => {
     const [first, ...rest] = news();
-    const champ = `<a class="story" href="${pg('2022')}"><img src="${asset('images/historia.webp')}" alt="" loading="lazy"><div class="story__t"><span class="tag">História</span><h3>A campanha do título de 2022, jogo a jogo</h3></div></a>`;
+    const champ = `<a class="story" href="${pg('2022')}"><img src="${asset('images/fotos/time-2022.webp')}" alt="" loading="lazy"><div class="story__t"><span class="tag">História</span><h3>A campanha do título de 2022, jogo a jogo</h3></div></a>`;
     const side = [...rest.slice(0, 1).map(story), champ];
     el.innerHTML = `${story(first)}<div class="mosaic__side">${side.join('')}</div>`;
   };
