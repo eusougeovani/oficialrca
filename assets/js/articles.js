@@ -14,9 +14,9 @@ window.RCA_ARTICLES = {
     <h3>Do sonho juvenil ao projeto adulto</h3>
     <p>A transição para a categoria adulta é um marco para o clube fundado em 2019 pelos irmãos Geovani e Joaquim de França. Depois de campanhas nas categorias de base, incluindo o título da Taça Redegol Sub-16 em 2022 e a participação no Campeonato Brasileiro de 2023, o RCA agora busca se consolidar também no adulto.</p>
     <h3>Calendário e próximos passos</h3>
-    <div class="grid grid--2" style="margin:18px 0">
-      <div class="card card__body"><b style="color:var(--navy)">Competições previstas</b><ul style="margin-top:10px;line-height:2"><li>Super7 Sergipe Fut7 · abril</li><li>Copa Nordeste Fut7 · abril</li><li>Sergipano Fut7 · junho</li><li>Liga Sergipana Futsal · junho</li><li>Sergipano 2ª Divisão Fut7 · setembro</li></ul></div>
-      <div class="card card__body"><b style="color:var(--navy)">Próximos passos</b><ul style="margin-top:10px;line-height:2"><li>Fechamento do elenco (10–15 jogadores)</li><li>Definição da comissão técnica</li><li>Estruturação administrativa</li><li>Início dos treinos preparatórios</li></ul></div>
+    <div class="grid">
+      <div class="card"><b>Competições previstas</b><ul><li>Super7 Sergipe Fut7 · abril</li><li>Copa Nordeste Fut7 · abril</li><li>Sergipano Fut7 · junho</li><li>Liga Sergipana Futsal · junho</li><li>Sergipano 2ª Divisão Fut7 · setembro</li></ul></div>
+      <div class="card"><b>Próximos passos</b><ul><li>Fechamento do elenco (10–15 jogadores)</li><li>Definição da comissão técnica</li><li>Estruturação administrativa</li><li>Início dos treinos preparatórios</li></ul></div>
     </div>
     <p>Interessados em fazer parte do elenco ou da comissão administrativa podem entrar em contato pelos canais oficiais do clube. <strong>O Real Clube Atlético volta. E volta para vencer.</strong></p>`,
 
@@ -31,13 +31,13 @@ window.RCA_ARTICLES = {
     <p>Gabriel Costa Figueiroa Sousa foi eleito MVP da competição e Jenisson da Silva Ribeiro Neto foi o melhor goleiro do torneio. O capitão Joaquim de França Almeida Santos liderou dentro e fora de campo e foi o principal assistente da equipe.</p>
     <blockquote>“Este título representa muito mais do que um troféu. É a consolidação de um projeto que acredita na formação de atletas e cidadãos.” — Geovani Santos, fundador e auxiliar técnico</blockquote>
     <h3>Ficha técnica da final</h3>
-    <div class="card card__body" style="line-height:1.9">
-      <b style="color:var(--navy)">Botelho Sport Program 4 (2) × (3) 4 RCA</b><br>
+    <div class="card" style="line-height:1.9">
+      <b>Botelho Sport Program 4 (2) × (3) 4 RCA</b><br>
       <b>Local:</b> Oratório Complexo Esportivo · Campo 1, Aracaju<br>
       <b>Data:</b> 23/10/2022, 15h<br>
       <b>Gols BSP:</b> Felipe Porto Monte (3), Kercio Santos<br>
       <b>Gols RCA:</b> Ian Feitosa, Roberto César, Lucas Silveira, Gabriel Costa<br>
       <b>Comissão técnica:</b> Felipe Luiz Dias Martins (treinador) e Geovani Santos (auxiliar técnico)
     </div>
-    <p style="margin-top:18px"><a class="link-arrow" href="2022.html">Reviva a campanha completa <i class="fa-solid fa-arrow-right"></i></a></p>`
+    <p><a class="more" href="2022.html">Reviva a campanha completa</a></p>`
 };

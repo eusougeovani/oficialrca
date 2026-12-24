@@ -36,7 +36,7 @@ window.RCA_DATA = {
    "dataTxt": "7 de janeiro de 2026",
    "titulo": "RCA anuncia retorno e inicia preparação para temporada adulta 2026",
    "resumo": "Presidente Geovani Santos revela planejamento estratégico para a volta do clube às competições de Futebol 7.",
-   "imagem": "images/news/news002.jpg",
+   "imagem": "images/news/time-quadra.webp",
    "destaque": true
   },
   {
@@ -47,7 +47,7 @@ window.RCA_DATA = {
    "dataTxt": "23 de outubro de 2022",
    "titulo": "RCA conquista título inédito na Taça Redegol Sub-16 e carimba vaga no Brasileiro",
    "resumo": "Time estreante domina a competição em Aracaju e fatura o primeiro troféu com campanha invicta.",
-   "imagem": "images/news/news001.jpg",
+   "imagem": "images/news/titulo-2022.webp",
    "destaque": false
   }
  ],
@@ -114,7 +114,7 @@ window.RCA_DATA = {
    },
    {
     "nome": "",
-    "cargo": "Diretora do Feminino",
+    "cargo": "Diretor(a) do Feminino",
     "texto": "Gestão do time feminino e desenvolvimento técnico das atletas. Coordena treinamentos e campeonatos."
    }
   ],
@@ -673,21 +673,21 @@ window.RCA_DATA = {
   }
  ],
  "elenco": {
-  "futsal": [],
-  "fut7": [],
-  "feminino": []
+  "futsal": { "masculino": [], "feminino": [] },
+  "fut7": { "masculino": [], "feminino": [] },
+  "futebol": { "masculino": [], "feminino": [] }
  },
  "galeria": [
   {
-   "src": "images/news/news001.jpg",
+   "src": "images/news/titulo-2022.webp",
    "legenda": "Comemoração do título · Taça Redegol Sub-16 · 2022"
   },
   {
-   "src": "images/news/news002.jpg",
+   "src": "images/news/time-quadra.webp",
    "legenda": "Bastidores · temporada 2023"
   },
   {
-   "src": "images/historia.png",
+   "src": "images/historia.webp",
    "legenda": "Nossa história"
   }
  ],

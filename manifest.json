@@ -1,15 +1,23 @@
 {
-  "name": "Real Clube Atlético",
-  "short_name": "RCA",
-  "description": "Site oficial do Real Clube Atlético: futsal, fut7 e feminino em Aracaju, Sergipe.",
-  "lang": "pt-BR",
-  "start_url": "/index.html",
-  "scope": "/",
-  "display": "standalone",
-  "background_color": "#0b1c3c",
-  "theme_color": "#0b1c3c",
-  "icons": [
-    { "src": "pages/images/escudo.png", "sizes": "500x500", "type": "image/png", "purpose": "any" },
-    { "src": "pages/images/escudo.png", "sizes": "500x500", "type": "image/png", "purpose": "maskable" }
-  ]
+ "name": "Real Clube Atlético",
+ "short_name": "RCA",
+ "description": "Site oficial do Real Clube Atlético: futsal, fut7 e feminino em Aracaju, Sergipe.",
+ "lang": "pt-BR",
+ "start_url": "/index.html",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#0b1c3c",
+ "theme_color": "#0b1c3c",
+ "icons": [
+  {
+   "src": "pages/images/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "pages/images/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
 }

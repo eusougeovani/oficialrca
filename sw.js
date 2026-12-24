@@ -1,6 +1,6 @@
 /* Service worker do RCA: cache leve para uso offline básico. Aumente VERSION ao publicar mudanças. */
-const VERSION = 'rca-v3';
-const CORE = ['/', '/index.html', '/assets/css/style.css', '/assets/js/app.js', '/assets/js/data.js', '/pages/images/escudo.png'];
+const VERSION = 'rca-v4';
+const CORE = ['/', '/index.html', '/assets/css/style.css', '/assets/js/app.js', '/assets/js/data.js', '/pages/images/icon-192.png', '/assets/fonts/archivo-latin-wdth-normal.woff2', '/assets/fonts/archivo-latin-wdth-italic.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

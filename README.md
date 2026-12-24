@@ -6,23 +6,26 @@ HTML5 + CSS3 + JavaScript ES6+ puro, sem build. Publicação estática (Vercel).
 ## Estrutura
 
 ```
-index.html            Home
-pages/*.html          Demais páginas (clube, história, equipes, notícias…)
-assets/css/style.css  Design system único do site
-assets/js/data.js     ⭐ Todos os dados editáveis (jogos, notícias, elenco, diretoria…)
-assets/js/articles.js Texto completo das notícias
-assets/js/app.js      Cabeçalho/rodapé compartilhados, menu e renderização
-sw.js · manifest.json PWA (instalável / offline básico)
+index.html              Home
+pages/equipes.html      Futsal, Fut7 e Futebol (masculino e feminino)
+pages/seja-rca.html     Inscrição ("Quero jogar")
+pages/calendario.html   Agenda, classificação e onde assistir
+pages/clube.html        Projeto, história, diretoria, símbolos e hino
+pages/estatisticas.html Atletas, títulos, campanhas e recordes
+pages/*.html            Notícias, apoio, contato, transparência, fotos, loja
+assets/css/style.css    Design system único
+assets/js/data.js       Dados editáveis
+assets/js/app.js        Cabeçalho, rodapé e renderização
+assets/fonts/           Archivo (hospedada no próprio site)
+vercel.json             Redireciona os endereços antigos para as páginas novas
 ```
-
-Cabeçalho, rodapé, menu e patrocinadores são gerados por `app.js`: **editou uma vez, mudou em todas as páginas.**
 
 ## Como atualizar (tudo em `assets/js/data.js`)
 
 - **Jogos:** adicione em `jogos` →
   `{ campeonato:'Super7 Sergipe', data:'2026-04-12', hora:'16h', casa:'RCA', fora:'Adversário', local:'Ginásio X', placar:'3 × 1' }` (omita `placar` para jogo futuro).
-- **Calendário 2026:** em `competicoes2026` cada item aceita `status` (ex.: `"confirmado"`, `"encerrado"`) para trocar o texto padrão “anunciado em jan/2026”.
-- **Elenco:** preencha `elenco.futsal | fut7 | feminino` →
+- **Elenco:** `elenco.futsal | fut7 | futebol` → `masculino` ou `feminino` →
+  `{ num:10, nome:'Fulano', pos:'Ala', capitao:false, foto:'images/jogadores/fulano.jpg' }`.
   `{ num:10, nome:'Fulano', pos:'Ala', gols:0, jogos:0, capitao:false }`.
 - **Notícias:** adicione o item em `noticias` e o texto (HTML) em `articles.js` com a mesma chave `id`. Foto em `pages/images/news/`.
 - **Diretoria:** preencha `nome` nos cargos de `diretoria`.
@@ -49,3 +52,6 @@ Ao publicar mudanças em CSS/JS, aumente `VERSION` em `sw.js`.
 
 ## Rodar localmente
 `python3 -m http.server 8000` e abra http://localhost:8000
+
+
+Observações: os números da home e do hero estão escritos em `index.html`. A Loja aparece no menu quando houver ao menos um produto com `ativo:true`.

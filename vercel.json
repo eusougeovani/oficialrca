@@ -1,6 +1,89 @@
 {
-  "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }] },
-    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
-  ]
+ "headers": [
+  {
+   "source": "/assets/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=3600, must-revalidate"
+    }
+   ]
+  },
+  {
+   "source": "/sw.js",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "no-cache"
+    }
+   ]
+  }
+ ],
+ "redirects": [
+  {
+   "source": "/pages/historia.html",
+   "destination": "/pages/clube.html#historia",
+   "permanent": false
+  },
+  {
+   "source": "/pages/diretoria.html",
+   "destination": "/pages/clube.html#diretoria",
+   "permanent": false
+  },
+  {
+   "source": "/pages/simbolos.html",
+   "destination": "/pages/clube.html#simbolos",
+   "permanent": false
+  },
+  {
+   "source": "/pages/titulos.html",
+   "destination": "/pages/estatisticas.html#titulos",
+   "permanent": false
+  },
+  {
+   "source": "/pages/jogadores.html",
+   "destination": "/pages/estatisticas.html#atletas",
+   "permanent": false
+  },
+  {
+   "source": "/pages/futsal.html",
+   "destination": "/pages/equipes.html#futsal",
+   "permanent": false
+  },
+  {
+   "source": "/pages/fut7.html",
+   "destination": "/pages/equipes.html#fut7",
+   "permanent": false
+  },
+  {
+   "source": "/pages/feminino.html",
+   "destination": "/pages/equipes.html#futsal-feminino",
+   "permanent": false
+  },
+  {
+   "source": "/pages/classificacao.html",
+   "destination": "/pages/calendario.html#tabela",
+   "permanent": false
+  },
+  {
+   "source": "/pages/rcatv.html",
+   "destination": "/pages/calendario.html#transmissao",
+   "permanent": false
+  },
+  {
+   "source": "/pages/fichas.html",
+   "destination": "/pages/2022.html",
+   "permanent": false
+  },
+  {
+   "source": "/pages/news001.html",
+   "destination": "/pages/noticia.html?id=titulo-redegol-2022",
+   "permanent": false
+  },
+  {
+   "source": "/pages/news002.html",
+   "destination": "/pages/noticia.html?id=retorno-2026",
+   "permanent": false
+  }
+ ]
 }
