@@ -52,12 +52,13 @@ h3{font-size:1.5rem;color:var(--navy)}
 
 /* capa */
 .hero{position:relative;background:var(--night);color:#fff;overflow:hidden}
-.slide{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center}
+.slide{position:relative;min-height:clamp(480px,70vh,660px);display:flex;align-items:flex-end}
 .slide:not(.on){display:none}
-.slide>.wrap{width:auto;padding:48px 36px 72px max(16px,calc((100vw - var(--wrap))/2))}
-.slide>img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
-.slide h1,.slide h2{color:#fff;font-size:clamp(2.6rem,5vw,4.4rem)}
-.slide p{max-width:44ch;margin:18px 0 26px;font-size:1.08rem;color:#d5dbea}
+.slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,19,43,.82),rgba(7,19,43,.25) 55%,rgba(7,19,43,0)),linear-gradient(0deg,rgba(7,19,43,.85),transparent 60%)}
+.slide>.wrap{position:relative;z-index:1;padding:80px 0 72px}
+.slide h1,.slide h2{color:#fff;font-size:clamp(2.7rem,6.2vw,4.9rem);max-width:15ch}
+.slide p{max-width:46ch;margin:18px 0 26px;font-size:1.1rem}
 .dots{position:absolute;z-index:2;bottom:22px;left:0;right:0;pointer-events:none}
 .dots .wrap{display:flex;gap:8px}
 .dots button{pointer-events:auto;width:44px;height:22px;position:relative}
@@ -226,6 +227,9 @@ details .list>*{grid-template-columns:1fr auto}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .gallery button{text-align:left}
 .gallery .photo{object-fit:contain;background:var(--night)}
+.goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.goal video{display:block;width:100%;aspect-ratio:16/9;background:var(--night);border-radius:4px}
+.goal figcaption{margin-top:8px}.goal b{display:block;color:var(--navy)}.goal span{color:var(--muted);font-size:.9rem}
 .awards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .gallery figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
 dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);margin:auto;color:#fff}
@@ -250,9 +254,6 @@ dialog button{margin:0 0 10px auto;display:flex}
 .drawer .form{border:0;padding:16px 0}
 
 @media(max-width:900px){
-  .slide{grid-template-columns:1fr;align-content:start}
-  .slide>img{order:-1;height:auto}
-  .slide>.wrap{padding:24px 16px 64px}
   .awards{grid-template-columns:1fr 1fr}
   .header__top .social,.header__top .btn--light{display:none}
   .header__top .wrap{height:64px}

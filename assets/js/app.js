@@ -320,6 +320,9 @@
     navigator.clipboard?.writeText(location.href).then(() => { b.textContent = 'Link copiado'; }, () => { b.textContent = 'Copie pela barra do navegador'; });
   });
 
+  // um vídeo por vez
+  document.addEventListener('play', e => $$('video').forEach(v => { if (v !== e.target) v.pause(); }), true);
+
   prepPlayers();
   layout();
   $$('[data-render]').forEach(el => R[el.dataset.render]?.(el));

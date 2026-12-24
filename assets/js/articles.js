@@ -26,7 +26,7 @@ window.RCA_ARTICLES = {
     <h3>Campanha de campeão</h3>
     <p>Sob o comando do treinador Felipe Dias e do auxiliar técnico Geovani Santos, também fundador do clube, o RCA mostrou consistência ao longo de todo o torneio. A campanha começou com vitória por 4 a 2 sobre o A2 Academy Soccer. Na segunda rodada, venceu o Botelho Sport Program por 3 a 1, e a classificação às semifinais veio com vitória por 2 a 0 sobre a Escolinha do Dragão, resultado construído por W.O.</p>
     <h3>Mata-mata decisivo</h3>
-    <p>Na semifinal, o RCA superou o AJU Sants AFC por 3 a 0. Na final, contra o Botelho Sport Program, o placar de 4 a 4 no tempo regulamentar levou a decisão aos shoot-outs, em que o RCA converteu três das quatro cobranças, com João Lucas Santos, Joaquim de França e Ian Feitosa, enquanto o adversário desperdiçou duas. O título veio por 3 a 2 nos shoot-outs.</p>
+    <p>Na semifinal, o RCA superou o AJU Sants AFC por 3 a 0. Na final, contra o Botelho Sport Program, o Botelho abriu 2 a 0, o RCA diminuiu, levou o terceiro e virou para 4 a 3. O empate em 4 a 4, no último lance, levou a decisão aos shoot-outs, em que o RCA converteu três das quatro cobranças, com João Lucas Santos, Joaquim de França e Ian Feitosa, enquanto o adversário desperdiçou duas. O título veio por 3 a 2 nos shoot-outs.</p>
     <h3>Destaques individuais</h3>
     <p>Gabriel Costa Figueiroa Sousa foi eleito MVP da competição e Jenisson da Silva Ribeiro Neto foi o melhor goleiro do torneio. O capitão Joaquim de França Almeida Santos liderou dentro e fora de campo e foi o principal assistente da equipe.</p>
     <blockquote>“Este título representa muito mais do que um troféu. É a consolidação de um projeto que acredita na formação de atletas e cidadãos.” — Geovani Santos, fundador e auxiliar técnico</blockquote>
@@ -36,7 +36,7 @@ window.RCA_ARTICLES = {
       <b>Local:</b> Oratório Complexo Esportivo · Campo 1, Aracaju<br>
       <b>Data:</b> 23/10/2022, 15h<br>
       <b>Gols BSP:</b> Felipe Porto Monte (3), Kercio Santos<br>
-      <b>Gols RCA:</b> Ian Feitosa, Roberto César, Lucas Silveira, Gabriel Costa<br>
+      <b>Gols RCA:</b> Roberto César, Lucas Silveira, Ian Feitosa (2)<br>
       <b>Comissão técnica:</b> Felipe Luiz Dias Martins (treinador) e Geovani Santos (auxiliar técnico)
     </div>
     <p><a class="more" href="2022.html">Reviva a campanha completa</a></p>`
