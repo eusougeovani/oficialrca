@@ -55,3 +55,10 @@ Ao publicar mudanças em CSS/JS, aumente `VERSION` em `sw.js`.
 
 
 Observações: os números da home e do hero estão escritos em `index.html`. A Loja aparece no menu quando houver ao menos um produto com `ativo:true`.
+
+## História e números (pages/estatisticas.html)
+
+Os dados ficam em `assets/js/historico.js`: `camp` (competições e jogos), `adv` (adversários), `rank`, `times`, `tecnicos` e `cidades`.
+Para registrar um jogo, acrescente em `camp[].jogos`: `{"f":"1ª rodada","o":"nc","p":3,"c":1}` (W.O.: `"wo":"V"` ou `"D"`; shoot-outs: `"pen":[3,2]`).
+Totais, confrontos e resumos são calculados a partir dos jogos. Os rankings (`rank`) e os totais por atleta (`data.js > jogadores`) são editados à mão.
+Depois de publicar mudanças, aumente `VERSION` no `sw.js`.
