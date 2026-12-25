@@ -12,11 +12,12 @@
   const res = j => j.wo || (j.p > j.c ? 'V' : j.p < j.c ? 'D' : 'E');
   const tally = list => list.reduce((t, j) => { t.j++; t[res(j)]++; t.gp += j.p || 0; t.gc += j.c || 0; return t; }, { j: 0, V: 0, E: 0, D: 0, gp: 0, gc: 0 });
   const state = { m: '', ano: '', rank: 'jogos', q: '', ordem: 'j' };
+  H.camp.forEach(c => c.jogos.forEach(g => { g.m = c.m; }));
   const camps = () => H.camp.filter(c => !state.m || c.m === state.m);
   const matches = list => list.flatMap(c => c.jogos.map(j => ({ ...j, camp: c })));
   const badge = id => { const a = H.adv[id]; return a.e ? `<img class="crest" src="images/escudos/${id}.webp" alt="" loading="lazy" width="36" height="36">` : `<span class="crest crest--t" aria-hidden="true">${esc(a.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</span>`; };
   const score = j => j.wo ? 'W.O.' : `${j.p}<i>x</i>${j.c}`;
-  const extra = j => [j.wo && (j.wo === 'V' ? 'a favor do RCA' : 'para o adversário'), j.pen && `shoot-outs ${j.pen[0]} x ${j.pen[1]}`, j.idas && `ida e volta: ${j.idas.map(x => x.join(' x ')).join(' e ')}`].filter(Boolean).join(', ');
+  const extra = j => [j.wo && `${j.wo === 'V' ? 'a favor do RCA' : 'para o adversário'}${j.m === 'fut7' ? ' (vale 2 x 0)' : ''}`, j.pen && `shoot-outs ${j.pen[0]} x ${j.pen[1]}`, j.idas && `ida e volta: ${j.idas.map(x => x.join(' x ')).join(' e ')}`].filter(Boolean).join(', ');
   const matchRow = (j, sub) => `<li class="game"><span class="rtag rtag--${res(j)}" title="${RES[res(j)]}">${res(j)}<span class="sr"> ${RES[res(j)]}</span></span>${badge(j.o)}<span class="game__who"><b>${esc(H.adv[j.o].n)}</b><small>${esc(sub)}${extra(j) ? ', ' + esc(extra(j)) : ''}</small></span><span class="game__score">${score(j)}</span></li>`;
   const bar = t => `<div class="ved" role="img" aria-label="${t.V} vitórias, ${t.E} empates, ${t.D} derrotas">${['V', 'E', 'D'].map(r => t[r] ? `<span class="ved__${r}" style="flex:${t[r]}">${t[r]}</span>` : '').join('')}</div>`;
   const figures = l => `<dl class="figs">${l.map(([v, k]) => `<div><dd>${v}</dd><dt>${k}</dt></div>`).join('')}</dl>`;
@@ -40,7 +41,7 @@
     const list = camps(), t = tally(matches(list));
     const titles = list.filter(c => c.pos === 'Campeão').length;
     $('#resumo').innerHTML = figures([[t.j, 'jogos'], [t.V, 'vitórias'], [t.gp, 'gols marcados'], [list.length, 'competições'], [titles, titles === 1 ? 'título' : 'títulos'], [(100 * (t.V * 3 + t.E) / (t.j * 3 || 1)).toFixed(1).replace('.', ',') + '%', 'aproveitamento']])
-      + bar(t) + `<p class="hnote">${t.V} vitórias, ${t.E} empates, ${t.D} derrotas e ${t.gc} gols sofridos.</p>`;
+      + bar(t) + `<p class="hnote">${t.V} vitórias, ${t.E} empates, ${t.D} derrotas e ${t.gc} gols sofridos. Placares de W.O. não entram na conta de gols.</p>`;
   }
 
   function campanhas() {
@@ -88,9 +89,9 @@
   }
 
   function times() {
-    $('#timesList').innerHTML = H.times.filter(t => !state.m || t.m === state.m).map(t => `<figure class="pitch pitch--${t.m}"><figcaption>${esc(t.t)}</figcaption><div class="pitch__field">${[...t.l].reverse().map(row => `<div>${row.map(link).join('')}</div>`).join('')}</div></figure>`).join('');
+    $('#timesList').innerHTML = H.times.filter(t => !state.m || t.m === state.m).map(t => `<figure class="pitch pitch--${t.m}"><figcaption>${esc(t.t)}${t.nota ? '<small>Montado pelos números do ano</small>' : ''}</figcaption><div class="pitch__field">${[...t.l].reverse().map(row => `<div>${row.map(n => n ? link(n) : '<span class="name name--vago">Goleiro a definir</span>').join('')}</div>`).join('')}</div></figure>`).join('');
     const mods = state.m ? [state.m] : ['futsal', 'fut7'];
-    const tb = (title, key, unit) => `<div><h3>${title}</h3>${mods.map(m => `<h4>${MOD[m]}</h4><ul class="plain">${H[key][m].map(([n, v]) => `<li><span>${esc(n)}</span><b>${v} ${unit}</b></li>`).join('')}</ul>`).join('')}</div>`;
+    const tb = (title, key, unit) => `<div><h3>${title}</h3>${mods.map(m => `<h4>${MOD[m]}</h4><ul class="plain">${H[key][m].map(([n, v]) => `<li><span>${esc(n)}</span><b>${v} ${v === 1 && unit === 'jogos' ? 'jogo' : unit}</b></li>`).join('')}</ul>`).join('')}</div>`;
     $('#bastidores').innerHTML = tb('Vitórias no comando', 'tecnicos', 'vit.') + tb('Cidades onde jogamos', 'cidades', 'jogos');
   }
 

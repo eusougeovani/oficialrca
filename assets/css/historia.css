@@ -72,3 +72,6 @@ body:has(.modal[open]){overflow:hidden}
 #hist section{scroll-margin-top:calc(var(--top,0px) + 56px)}
 .modal img{margin:0;max-height:none}
 .modal .plain--btn button{position:static;margin:0 auto 0 0;color:var(--navy)}
+.pitch figcaption small{display:block;font-style:normal;font-weight:500;font-stretch:100%;text-transform:none;color:var(--muted)}
+.pitch{display:flex;flex-direction:column;justify-content:flex-end}
+.pitch__field .name--vago{color:var(--muted);border-bottom-style:dashed}

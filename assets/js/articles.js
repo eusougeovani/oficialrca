@@ -22,7 +22,7 @@ window.RCA_ARTICLES = {
 
   'titulo-redegol-2022': `
     <p>Em sua estreia absoluta em competições oficiais, o RCA escreveu seu nome na história do futebol 7 sergipano ao conquistar o título da Taça Redegol Sub-16, disputada no Oratório Complexo Esportivo, em Aracaju. A equipe, fruto de parceria com a Escolinha do Botafogo, levantou a taça e carimbou a vaga no Campeonato Brasileiro de 2023, realizado em Maceió/AL.</p>
-    <div class="facts"><div class="fact"><b>5</b><span>Jogos</span></div><div class="fact"><b>4</b><span>Vitórias</span></div><div class="fact"><b>16</b><span>Gols marcados</span></div><div class="fact"><b>1º</b><span>Lugar</span></div></div>
+    <div class="facts"><div class="fact"><b>5</b><span>Jogos</span></div><div class="fact"><b>4</b><span>Vitórias</span></div><div class="fact"><b>14</b><span>Gols marcados</span></div><div class="fact"><b>1º</b><span>Lugar</span></div></div>
     <h3>Campanha de campeão</h3>
     <p>Sob o comando do treinador Felipe Dias e do auxiliar técnico Geovani Santos, também fundador do clube, o RCA mostrou consistência ao longo de todo o torneio. A campanha começou com vitória por 4 a 2 sobre o A2 Academy Soccer. Na segunda rodada, venceu o Botelho Sport Program por 3 a 1, e a classificação às semifinais veio com vitória por 2 a 0 sobre a Escolinha do Dragão, resultado construído por W.O.</p>
     <h3>Mata-mata decisivo</h3>
