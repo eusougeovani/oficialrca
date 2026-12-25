@@ -31,7 +31,8 @@
   /* ---------- cabeçalho e rodapé ---------- */
   const NAV = [
     ['Clube', 'clube', ['clube', 'governanca', 'fotos']],
-    ['Equipes', 'equipes', ['equipes', 'estatisticas', 'jogador', '2022']],
+    ['Equipes', 'equipes', ['equipes', '2022']],
+    ['História', 'estatisticas', ['estatisticas', 'jogador']],
     ['Jogos', 'calendario', ['calendario']],
     ['Notícias', 'noticias', ['noticias', 'noticia']],
     ['Apoie', 'patrocinadores', ['patrocinadores']],
@@ -74,7 +75,7 @@
         <p class="logos-title">Parceiros</p>${logos(D.parceiros)}
         <div class="footer__cols">
           ${col('Clube', [['clube', 'Nossa história'], ['clube', 'Diretoria e símbolos'], ['governanca', 'Transparência'], ['fotos', 'Fotos']])}
-          ${col('Futebol', [['equipes', 'Equipes'], ['calendario', 'Jogos e tabela'], ['estatisticas', 'Números e atletas'], ['2022', 'Título de 2022']])}
+          ${col('Futebol', [['equipes', 'Equipes'], ['calendario', 'Jogos e tabela'], ['estatisticas', 'História e números'], ['2022', 'Título de 2022']])}
           ${col('Participe', [['seja-rca', 'Quero jogar'], ['patrocinadores', 'Seja patrocinador'], ['loja', 'Loja']])}
           ${col('Acompanhe', [['noticias', 'Notícias'], ['contato', 'Contato']])}
         </div>

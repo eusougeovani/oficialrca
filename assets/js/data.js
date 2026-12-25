@@ -269,11 +269,6 @@ window.RCA_DATA = {
    "k": "Jogador com mais títulos",
    "v": "1 título",
    "d": "Joaquim Santos · Capitão"
-  },
-  {
-   "k": "Melhor média de gols",
-   "v": "1,14",
-   "d": "Gabriel Costa · 8 gols em 7 jogos"
   }
  ],
  "jogadores": [
