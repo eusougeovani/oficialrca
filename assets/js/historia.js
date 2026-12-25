@@ -23,7 +23,7 @@
   const figures = l => `<dl class="figs">${l.map(([v, k]) => `<div><dd>${v}</dd><dt>${k}</dt></div>`).join('')}</dl>`;
 
   /* atletas: une os nomes usados nas súmulas */
-  const ALIAS = { 'amorim': 'Gustavo Amorim', 'jv': 'JV Feitosa', 'silveira': 'Lucas Silveira', 'bessa': 'Ian Bessa', 'gui andrade': 'Guilherme Andrade' };
+  const ALIAS = { 'amorim': 'Gustavo Amorim', 'jv': 'JV Feitosa', 'silveira': 'Lucas Silveira', 'bessa': 'Ian Bessa', 'gui andrade': 'Guilherme Andrade', 'gui gui': 'João Guilherme', 'gui correia': 'João Guilherme', 'jg correia': 'João Guilherme' };
   const who = n => ALIAS[norm(n)] || n;
   const athletes = new Map();
   const athlete = n => { const nome = who(n), k = slug(nome); if (!athletes.has(k)) athletes.set(k, { k, nome, gols: [], mvp: [], elenco: [] }); return athletes.get(k); };
@@ -58,7 +58,7 @@
     }).join('');
   }
 
-  const RANKS = [['jogos', 'Mais jogos'], ['gols', 'Artilheiros'], ['ast', 'Assistências'], ['mvp', 'Melhor jogador']];
+  const RANKS = [['jogos', 'Mais jogos'], ['gols', 'Artilheiros'], ['ast', 'Assistências'], ['mvp', 'Melhor da partida']];
   function atletas() {
     $('#rankTabs').innerHTML = RANKS.map(([k, t]) => `<button type="button" data-rank="${k}" aria-pressed="${state.rank === k}">${t}</button>`).join('');
     const mods = state.m ? [state.m] : ['futsal', 'fut7'];
@@ -127,9 +127,9 @@
     const played = new Map();
     a.elenco.forEach(([c, num, pos]) => played.set(c.id, { c, txt: `camisa ${num}, ${pos.toLowerCase()}` }));
     a.gols.forEach(([c, v]) => { const x = played.get(c.id) || { c, txt: '' }; x.txt = [x.txt, `${v} ${v === 1 ? 'gol' : 'gols'}`].filter(Boolean).join(', '); played.set(c.id, x); });
-    a.mvp.forEach(c => { const x = played.get(c.id) || { c, txt: '' }; x.txt = [x.txt, 'melhor jogador do RCA'].filter(Boolean).join(', '); played.set(c.id, x); });
+    a.mvp.forEach(c => { const x = played.get(c.id) || { c, txt: '' }; x.txt = [x.txt, 'melhor jogador do RCA na competição'].filter(Boolean).join(', '); played.set(c.id, x); });
     open(`${head(a.nome, g ? g.pos : 'Atleta do RCA')}
-      ${figures(g ? [[g.pj, 'jogos'], [g.gm, 'gols'], [g.ast, 'assistências']] : [[total, 'gols registrados'], [a.mvp.length, 'vezes melhor jogador']])}
+      ${figures(g ? [[g.pj, 'jogos'], [g.gm, 'gols'], [g.ast, 'assistências']] : [[total, 'gols registrados'], [a.mvp.length, 'vezes melhor na competição']])}
       ${played.size ? `<h3>Por competição</h3><ul class="plain plain--btn">${[...played.values()].sort((x, y) => x.c.ano - y.c.ano).map(x => `<li><button type="button" data-camp="${x.c.id}">${esc(cname(x.c))}</button><span>${esc(x.txt)}</span></li>`).join('')}</ul>` : '<p>Os registros por competição deste atleta trazem apenas os totais.</p>'}`, 'a=' + k);
   }
 

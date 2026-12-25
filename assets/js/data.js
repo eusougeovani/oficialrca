@@ -504,7 +504,7 @@ window.RCA_DATA = {
    "ast": 4
   },
   {
-   "nome": "Gui Correia",
+   "nome": "João Guilherme",
    "pos": "Ala",
    "pj": 7,
    "gm": 5,
@@ -673,6 +673,62 @@ window.RCA_DATA = {
   "futebol": { "masculino": [], "feminino": [] }
  },
  "galeria": [
+ {
+  "src": "images/fotos/futsal-sergipano-2022.webp",
+  "legenda": "Futsal no Campeonato Sergipano de 2022"
+ },
+ {
+  "src": "images/fotos/futsal-ginasio-amarelo.webp",
+  "legenda": "Elenco de futsal com o uniforme azul e amarelo"
+ },
+ {
+  "src": "images/fotos/futsal-quadra-azul.webp",
+  "legenda": "Futsal reunido antes do jogo"
+ },
+ {
+  "src": "images/fotos/futsal-siriri.webp",
+  "legenda": "Futsal em Siriri"
+ },
+ {
+  "src": "images/fotos/futsal-azul-faixa.webp",
+  "legenda": "Time de futsal perfilado"
+ },
+ {
+  "src": "images/fotos/futsal-quadra-coberta.webp",
+  "legenda": "Time de futsal com a comissão"
+ },
+ {
+  "src": "images/fotos/futsal-maio-2023.webp",
+  "legenda": "Futsal em maio de 2023"
+ },
+ {
+  "src": "images/fotos/fut7-listrado.webp",
+  "legenda": "Fut7 antes do jogo, no Oratório"
+ },
+ {
+  "src": "images/fotos/fut7-redegol.webp",
+  "legenda": "Fut7 em competição da Redegol"
+ },
+ {
+  "src": "images/fotos/fut7-oratorio.webp",
+  "legenda": "Elenco de fut7 no Oratório"
+ },
+ {
+  "src": "images/fotos/fut7-fsefut7.webp",
+  "legenda": "Fut7 em competição da federação"
+ },
+ {
+  "src": "images/fotos/fut7-sergipano-2023.webp",
+  "legenda": "Fut7 no Sergipano de 2023"
+ },
+ {
+  "src": "images/fotos/fut7-vermelho-branco.webp",
+  "legenda": "Fut7 com o uniforme vermelho e branco"
+ },
+ {
+  "src": "images/fotos/fut7-noite.webp",
+  "legenda": "Fut7 em jogo noturno"
+ },
  {
   "src": "images/fotos/futsal-equipe.webp",
   "legenda": "Equipe de futsal"
