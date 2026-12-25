@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atletas e números | RCA</title>
-<meta name="description" content="Atletas, títulos, campanhas e recordes do Real Clube Atlético.">
+<title>História e números | RCA</title>
+<meta name="description" content="Campanhas, jogos, atletas e confrontos do Real Clube Atlético.">
 <meta name="theme-color" content="#0b1c3c">
 <link rel="canonical" href="https://oficialrca.vercel.app/pages/estatisticas.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Real Clube Atlético">
-<meta property="og:title" content="Atletas e números | RCA">
-<meta property="og:description" content="Atletas, títulos, campanhas e recordes do Real Clube Atlético.">
+<meta property="og:title" content="História e números | RCA">
+<meta property="og:description" content="Campanhas, jogos, atletas e confrontos do Real Clube Atlético.">
 <meta property="og:url" content="https://oficialrca.vercel.app/pages/estatisticas.html">
 <meta property="og:image" content="https://oficialrca.vercel.app/pages/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,18 +19,24 @@
 <link rel="icon" href="images/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="images/icon-192.png">
 <link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/historia.css">
 </head>
 <body data-root="../" data-page="estatisticas">
 <main id="main">
-<section class="title"><div class="wrap"><h1>Atletas e números</h1><p>Tudo o que foi registrado desde 2019.</p></div><img class="title__mark" src="images/marca.png" alt=""></section>
-<nav class="subnav" aria-label="Nesta página"><div class="wrap"><a href="#atletas">Atletas</a><a href="#titulos">Títulos</a><a href="#campanhas">Campanhas</a><a href="#recordes">Recordes</a></div></nav>
-<section class="section " id="atletas"><div class="wrap"><div class="head"><div><h2>Atletas</h2></div></div><div class="table" data-render="playersTable"></div></div></section>
-<section class="section section--mist" id="titulos"><div class="wrap"><div class="head"><div><h2>Títulos</h2></div><a class="more" href="2022.html">A campanha de 2022</a></div><div class="list" data-render="titles"></div></div></section>
-<section class="section " id="campanhas"><div class="wrap"><div class="head"><div><h2>Campanhas</h2></div></div><div class="table" data-render="compsTable"></div></div></section>
-<section class="section section--mist" id="recordes"><div class="wrap"><div class="head"><div><h2>Recordes</h2></div></div><div class="list" data-render="records"></div></div></section>
-
+<section class="title"><div class="wrap"><h1>História e números</h1><p>Cada campanha, jogo e atleta registrados. Toque em um nome, competição ou adversário para ver os detalhes.</p></div><img class="title__mark" src="images/marca.png" alt=""></section>
+<div id="hist">
+<div class="filter"><div class="wrap seg" role="group" aria-label="Modalidade"><button type="button" data-m="" aria-pressed="true">Tudo</button><button type="button" data-m="futsal" aria-pressed="false">Futsal</button><button type="button" data-m="fut7" aria-pressed="false">Fut7</button></div></div>
+<section class="section"><div class="wrap"><h2 class="sr">Resumo</h2><div id="resumo"></div></div></section>
+<section class="section section--mist" id="campanhas"><div class="wrap"><div class="head"><div><h2>Campanhas</h2><p>Jogos, gols, tabela do grupo e convocados de cada competição.</p></div></div><div class="seg" id="anos" role="group" aria-label="Ano"></div><div class="camps" id="campList"></div></div></section>
+<section class="section" id="atletas"><div class="wrap"><div class="head"><div><h2>Atletas</h2><p>Os dez primeiros de cada marca. A busca abre a ficha de qualquer atleta.</p></div></div><div class="seg" id="rankTabs" role="group" aria-label="Ranking"></div><div class="cols" id="rankList"></div><div class="block" style="margin-top:44px"><input class="hfield" id="qAtleta" type="search" aria-label="Buscar atleta" placeholder="Buscar atleta pelo nome"><ul class="names" id="atletaList"></ul></div></div></section>
+<section class="section section--mist" id="confrontos"><div class="wrap"><div class="head"><div><h2>Confrontos</h2><p>Vitórias, empates e derrotas contra cada adversário.</p></div></div><div class="tools"><input class="hfield" id="qAdv" type="search" aria-label="Buscar adversário" placeholder="Buscar adversário"><select class="hfield" id="ordem" style="max-width:230px" aria-label="Ordenar por"><option value="j">Mais enfrentados</option><option value="V">Mais vitórias</option><option value="D">Mais derrotas</option><option value="n">Nome</option></select><span class="hnote" id="advCount" aria-live="polite" style="margin:0"></span></div><ul class="advs" id="advList"></ul></div></section>
+<section class="section" id="times"><div class="wrap"><div class="head"><div><h2>Times ideais</h2><p>As formações escolhidas pelo clube, a comissão e as cidades visitadas.</p></div></div><div class="pitches" id="timesList"></div><div class="cols" id="bastidores"></div></div></section>
+<dialog class="modal" id="ficha" aria-label="Detalhes"><div class="modal__bar"><button type="button" id="fichaClose">Fechar</button></div><div id="fichaBody"></div></dialog>
+</div>
 </main>
 <script src="../assets/js/data.js"></script>
 <script src="../assets/js/app.js"></script>
+<script src="../assets/js/historico.js"></script>
+<script src="../assets/js/historia.js"></script>
 </body>
 </html>
