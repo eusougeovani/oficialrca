@@ -23,7 +23,11 @@
   const figures = l => `<dl class="figs">${l.map(([v, k]) => `<div><dd>${v}</dd><dt>${k}</dt></div>`).join('')}</dl>`;
 
   /* atletas: une os nomes usados nas súmulas */
-  const ALIAS = { 'amorim': 'Gustavo Amorim', 'jv': 'JV Feitosa', 'silveira': 'Lucas Silveira', 'bessa': 'Ian Bessa', 'gui andrade': 'Guilherme Andrade', 'gui gui': 'João Guilherme', 'gui correia': 'João Guilherme', 'jg correia': 'João Guilherme' };
+  const ALIAS = { 'amorim': 'Gustavo Amorim', 'jv': 'JV Feitosa', 'silveira': 'Lucas Silveira', 'bessa': 'Ian Bessa', 'gui andrade': 'Guilherme Andrade', 'gui gui': 'João Guilherme', 'gui correia': 'João Guilherme', 'jg correia': 'João Guilherme', 'erick junior': 'Juninho', 'roberto cesar': 'Robertinho' };
+  const COMPLETO = { juninho: 'Erick Junior', robertinho: 'Roberto Cesar' };
+  const RETRATOS = D.retratos || {};
+  const FOTOS = (D.galeria || []).filter(f => f.comp);
+  const retrato = (k, cls = '') => RETRATOS[k] ? `<img class="retrato ${cls}" src="${RETRATOS[k]}" alt="" loading="lazy">` : '';
   const who = n => ALIAS[norm(n)] || n;
   const athletes = new Map();
   const athlete = n => { const nome = who(n), k = slug(nome); if (!athletes.has(k)) athletes.set(k, { k, nome, gols: [], mvp: [], elenco: [] }); return athletes.get(k); };
@@ -33,6 +37,7 @@
     if (c.mvp) athlete(c.mvp).mvp.push(c);
     (c.elenco || []).forEach(([pos, s]) => s.split(', ').forEach(x => { const [num, ...n] = x.split(' '); athlete(n.join(' ')).elenco.push([c, num, pos.replace(/s$/, '')]); }));
   });
+  FOTOS.forEach(f => [...f.emPe, ...f.agachados].forEach(athlete));
   const link = n => `<button type="button" class="name" data-atleta="${slug(who(n))}">${esc(n)}</button>`;
   const cname = c => `${c.nome} ${c.cat} ${c.ano}`;
 
@@ -70,8 +75,8 @@
 
   function busca() {
     const q = norm(state.q);
-    const l = [...athletes.values()].filter(a => !q || norm(a.nome).includes(q)).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-    $('#atletaList').innerHTML = l.length ? l.map(a => `<li>${link(a.nome)}</li>`).join('') : '<li>Nenhum atleta com esse nome.</li>';
+    const l = [...athletes.values()].filter(a => !q || norm(`${a.nome} ${COMPLETO[a.k] || ''}`).includes(q)).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+    $('#atletaList').innerHTML = l.length ? l.map(a => `<li>${retrato(a.k, 'retrato--mini')}${link(a.nome)}</li>`).join('') : '<li>Nenhum atleta com esse nome.</li>';
   }
 
   const h2h = () => {
@@ -109,7 +114,8 @@
   function showCamp(id) {
     const c = H.camp.find(x => x.id === id); if (!c) return;
     const t = tally(c.jogos), max = c.art[0]?.[1] || 1;
-    open(`${c.foto ? `<img class="modal__photo" src="images/times/${c.foto}.webp" alt="Time do RCA no ${esc(cname(c))}">` : ''}
+    const capa = c.foto ? `images/times/${c.foto}.webp` : FOTOS.find(f => f.comp === c.id)?.src;
+    open(`${capa ? `<img class="modal__photo" src="${capa}" alt="Time do RCA no ${esc(cname(c))}">` : ''}
       ${head(cname(c), `${c.pos}. ${MOD[c.m]}, ${c.org}.`)}
       ${figures([[t.j, 'jogos'], [t.V, 'vitórias'], [t.E, 'empates'], [t.D, 'derrotas'], [t.gp, 'gols pró'], [t.gc, 'gols contra']])}
       ${c.link ? `<p><a class="btn btn--orange btn--sm" href="${c.link}">Ver a campanha com os vídeos dos gols</a></p>` : ''}
@@ -128,9 +134,12 @@
     a.elenco.forEach(([c, num, pos]) => played.set(c.id, { c, txt: `camisa ${num}, ${pos.toLowerCase()}` }));
     a.gols.forEach(([c, v]) => { const x = played.get(c.id) || { c, txt: '' }; x.txt = [x.txt, `${v} ${v === 1 ? 'gol' : 'gols'}`].filter(Boolean).join(', '); played.set(c.id, x); });
     a.mvp.forEach(c => { const x = played.get(c.id) || { c, txt: '' }; x.txt = [x.txt, 'melhor jogador do RCA na competição'].filter(Boolean).join(', '); played.set(c.id, x); });
-    open(`${head(a.nome, g ? g.pos : 'Atleta do RCA')}
-      ${figures(g ? [[g.pj, 'jogos'], [g.gm, 'gols'], [g.ast, 'assistências']] : [[total, 'gols registrados'], [a.mvp.length, 'vezes melhor na competição']])}
-      ${played.size ? `<h3>Por competição</h3><ul class="plain plain--btn">${[...played.values()].sort((x, y) => x.c.ano - y.c.ano).map(x => `<li><button type="button" data-camp="${x.c.id}">${esc(cname(x.c))}</button><span>${esc(x.txt)}</span></li>`).join('')}</ul>` : '<p>Os registros por competição deste atleta trazem apenas os totais.</p>'}`, 'a=' + k);
+    const fotos = FOTOS.filter(f => [...f.emPe, ...f.agachados].some(n => slug(who(n)) === k));
+    const nums = g ? [[g.pj, 'jogos'], [g.gm, 'gols'], [g.ast, 'assistências']] : [[total, 'gols registrados'], [a.mvp.length, 'vezes melhor na competição']].filter(([v]) => v);
+    open(`<div class="perfil">${retrato(k)}<div>${head(a.nome, [COMPLETO[k], g ? g.pos : 'Atleta do RCA'].filter(Boolean).join(', '))}</div></div>
+      ${nums.length ? figures(nums) : ''}
+      ${played.size ? `<h3>Por competição</h3><ul class="plain plain--btn">${[...played.values()].sort((x, y) => x.c.ano - y.c.ano).map(x => `<li><button type="button" data-camp="${x.c.id}">${esc(cname(x.c))}</button><span>${esc(x.txt)}</span></li>`).join('')}</ul>` : g ? '<p>Os registros por competição deste atleta trazem apenas os totais.</p>' : ''}
+      ${fotos.length ? `<h3>Nas fotos</h3><div class="nasfotos">${fotos.map(f => `<a href="fotos.html#${f.src.split('/').pop()}"><img src="${f.src}" alt="${esc(f.legenda)}" loading="lazy"><span>${esc(f.legenda)}</span></a>`).join('')}</div>` : ''}`, 'a=' + k);
   }
 
   function showAdv(id) {

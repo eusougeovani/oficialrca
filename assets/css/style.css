@@ -279,3 +279,10 @@ dialog button{margin:0 0 10px auto;display:flex}
   .brand span{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* nomes na foto ampliada */
+.quem:not(:empty){background:#fff;color:var(--navy);padding:14px 18px;margin-top:8px;border-radius:4px;text-align:left}
+.quem h2{font-size:1.1rem;margin-bottom:8px}
+.quem p{margin:4px 0;font-size:.95rem}
+.quem a{text-decoration:underline}
+dialog:has(.quem:not(:empty)) img{max-height:58vh}

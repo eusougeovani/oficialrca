@@ -277,91 +277,104 @@ window.RCA_DATA = {
    "pos": "Armador",
    "pj": 49,
    "gm": 25,
-   "ast": 12
+   "ast": 12,
+   "foto": "images/atletas/joaquim.webp"
   },
   {
    "nome": "João Lucas",
    "pos": "Fixo",
    "pj": 38,
    "gm": 6,
-   "ast": 2
+   "ast": 2,
+   "foto": "images/atletas/joao-lucas.webp"
   },
   {
    "nome": "Robertinho",
    "pos": "Ala",
    "pj": 34,
    "gm": 13,
-   "ast": 2
+   "ast": 2,
+   "foto": "images/atletas/robertinho.webp"
   },
   {
    "nome": "Juninho",
    "pos": "Ala/Fixo",
    "pj": 31,
    "gm": 2,
-   "ast": 0
+   "ast": 0,
+   "foto": "images/atletas/juninho.webp"
   },
   {
    "nome": "Rafael Aguiar",
    "pos": "Ala/Fixo",
    "pj": 24,
    "gm": 8,
-   "ast": 6
+   "ast": 6,
+   "foto": "images/atletas/rafael-aguiar.webp"
   },
   {
    "nome": "Smith",
    "pos": "Fixo",
    "pj": 24,
    "gm": 0,
-   "ast": 0
+   "ast": 0,
+   "foto": "images/atletas/smith.webp"
   },
   {
    "nome": "Paulino",
    "pos": "Fixo",
    "pj": 20,
    "gm": 1,
-   "ast": 0
+   "ast": 0,
+   "foto": "images/atletas/paulino.webp"
   },
   {
    "nome": "Falcone",
    "pos": "Armador",
    "pj": 19,
    "gm": 7,
-   "ast": 1
+   "ast": 1,
+   "foto": "images/atletas/falcone.webp"
   },
   {
    "nome": "Cristian",
    "pos": "Goleiro",
    "pj": 18,
    "gm": 1,
-   "ast": 0
+   "ast": 0,
+   "foto": "images/atletas/cristian.webp"
   },
   {
    "nome": "Bernardo",
    "pos": "Ala",
    "pj": 17,
    "gm": 2,
-   "ast": 3
+   "ast": 3,
+   "foto": "images/atletas/bernardo.webp"
   },
   {
    "nome": "Gustavo Amorim",
    "pos": "Meia",
    "pj": 17,
    "gm": 3,
-   "ast": 0
+   "ast": 0,
+   "foto": "images/atletas/gustavo-amorim.webp"
   },
   {
    "nome": "Ribeiro",
    "pos": "Goleiro",
    "pj": 17,
    "gm": 1,
-   "ast": 0
+   "ast": 0,
+   "foto": "images/atletas/ribeiro.webp"
   },
   {
    "nome": "Ian Bessa",
    "pos": "Pivô",
    "pj": 16,
    "gm": 10,
-   "ast": 0
+   "ast": 0,
+   "foto": "images/atletas/ian-bessa.webp"
   },
   {
    "nome": "Caio Guilherme",
@@ -375,21 +388,24 @@ window.RCA_DATA = {
    "pos": "Ala",
    "pj": 14,
    "gm": 6,
-   "ast": 0
+   "ast": 0,
+   "foto": "images/atletas/isaac-william.webp"
   },
   {
    "nome": "João Vitor",
    "pos": "Ala",
    "pj": 14,
    "gm": 0,
-   "ast": 0
+   "ast": 0,
+   "foto": "images/atletas/joao-vitor.webp"
   },
   {
    "nome": "Luan Jonatas",
    "pos": "Fixo",
    "pj": 14,
    "gm": 0,
-   "ast": 4
+   "ast": 4,
+   "foto": "images/atletas/luan-jonatas.webp"
   },
   {
    "nome": "Luiz Felipe",
@@ -403,35 +419,40 @@ window.RCA_DATA = {
    "pos": "Ala",
    "pj": 14,
    "gm": 4,
-   "ast": 2
+   "ast": 2,
+   "foto": "images/atletas/pedrinho.webp"
   },
   {
    "nome": "JV Feitosa",
    "pos": "Pivô",
    "pj": 12,
    "gm": 2,
-   "ast": 0
+   "ast": 0,
+   "foto": "images/atletas/jv-feitosa.webp"
   },
   {
    "nome": "Matheusinho",
    "pos": "Ala",
    "pj": 12,
    "gm": 2,
-   "ast": 0
+   "ast": 0,
+   "foto": "images/atletas/matheusinho.webp"
   },
   {
    "nome": "Albert JR",
    "pos": "Pivô",
    "pj": 11,
    "gm": 6,
-   "ast": 0
+   "ast": 0,
+   "foto": "images/atletas/albert-jr.webp"
   },
   {
    "nome": "Felipe Mota",
    "pos": "Ala/Fixo",
    "pj": 11,
    "gm": 1,
-   "ast": 4
+   "ast": 4,
+   "foto": "images/atletas/felipe-mota.webp"
   },
   {
    "nome": "Victor Gabriel",
@@ -459,7 +480,8 @@ window.RCA_DATA = {
    "pos": "Pivô",
    "pj": 10,
    "gm": 0,
-   "ast": 0
+   "ast": 0,
+   "foto": "images/atletas/willer.webp"
   },
   {
    "nome": "Gustavinho",
@@ -473,7 +495,8 @@ window.RCA_DATA = {
    "pos": "Pivô",
    "pj": 9,
    "gm": 10,
-   "ast": 0
+   "ast": 0,
+   "foto": "images/atletas/luis-fabiano.webp"
   },
   {
    "nome": "Sobral",
@@ -494,21 +517,24 @@ window.RCA_DATA = {
    "pos": "Ala",
    "pj": 8,
    "gm": 2,
-   "ast": 0
+   "ast": 0,
+   "foto": "images/atletas/russo.webp"
   },
   {
    "nome": "Gabriel Costa",
    "pos": "Ala",
    "pj": 7,
    "gm": 5,
-   "ast": 4
+   "ast": 4,
+   "foto": "images/atletas/gabriel-costa.webp"
   },
   {
    "nome": "João Guilherme",
    "pos": "Ala",
    "pj": 7,
    "gm": 5,
-   "ast": 1
+   "ast": 1,
+   "foto": "images/atletas/joao-guilherme.webp"
   },
   {
    "nome": "Guilherme Andrade",
@@ -529,7 +555,8 @@ window.RCA_DATA = {
    "pos": "Ala",
    "pj": 6,
    "gm": 1,
-   "ast": 0
+   "ast": 0,
+   "foto": "images/atletas/daniel-souza.webp"
   },
   {
    "nome": "Davi",
@@ -668,112 +695,255 @@ window.RCA_DATA = {
   }
  ],
  "elenco": {
-  "futsal": { "masculino": [], "feminino": [] },
-  "fut7": { "masculino": [], "feminino": [] },
-  "futebol": { "masculino": [], "feminino": [] }
+  "futsal": {
+   "masculino": [],
+   "feminino": []
+  },
+  "fut7": {
+   "masculino": [],
+   "feminino": []
+  },
+  "futebol": {
+   "masculino": [],
+   "feminino": []
+  }
  },
  "galeria": [
- {
-  "src": "images/fotos/futsal-sergipano-2022.webp",
-  "legenda": "Futsal no Campeonato Sergipano de 2022"
- },
- {
-  "src": "images/fotos/futsal-ginasio-amarelo.webp",
-  "legenda": "Elenco de futsal com o uniforme azul e amarelo"
- },
- {
-  "src": "images/fotos/futsal-quadra-azul.webp",
-  "legenda": "Futsal reunido antes do jogo"
- },
- {
-  "src": "images/fotos/futsal-siriri.webp",
-  "legenda": "Futsal em Siriri"
- },
- {
-  "src": "images/fotos/futsal-azul-faixa.webp",
-  "legenda": "Time de futsal perfilado"
- },
- {
-  "src": "images/fotos/futsal-quadra-coberta.webp",
-  "legenda": "Time de futsal com a comissão"
- },
- {
-  "src": "images/fotos/futsal-maio-2023.webp",
-  "legenda": "Futsal em maio de 2023"
- },
- {
-  "src": "images/fotos/fut7-listrado.webp",
-  "legenda": "Fut7 antes do jogo, no Oratório"
- },
- {
-  "src": "images/fotos/fut7-redegol.webp",
-  "legenda": "Fut7 em competição da Redegol"
- },
- {
-  "src": "images/fotos/fut7-oratorio.webp",
-  "legenda": "Elenco de fut7 no Oratório"
- },
- {
-  "src": "images/fotos/fut7-fsefut7.webp",
-  "legenda": "Fut7 em competição da federação"
- },
- {
-  "src": "images/fotos/fut7-sergipano-2023.webp",
-  "legenda": "Fut7 no Sergipano de 2023"
- },
- {
-  "src": "images/fotos/fut7-vermelho-branco.webp",
-  "legenda": "Fut7 com o uniforme vermelho e branco"
- },
- {
-  "src": "images/fotos/fut7-noite.webp",
-  "legenda": "Fut7 em jogo noturno"
- },
- {
-  "src": "images/fotos/futsal-equipe.webp",
-  "legenda": "Equipe de futsal"
- },
- {
-  "src": "images/news/titulo-2022.webp",
-  "legenda": "Campeões da Taça Redegol Sub-16, 2022"
- },
- {
-  "src": "images/fotos/time-2022.webp",
-  "legenda": "Elenco campeão de 2022"
- },
- {
-  "src": "images/fotos/fut7-equipe.webp",
-  "legenda": "Equipe de Fut7 na Taça Redegol"
- },
- {
-  "src": "images/fotos/futsal-roda.webp",
-  "legenda": "Roda do time antes do jogo"
- },
- {
-  "src": "images/historia.webp",
-  "legenda": "Jovens do RCA no campo"
- },
- {
-  "src": "images/news/time-quadra.webp",
-  "legenda": "Aquecimento do time"
- },
- {
-  "src": "images/fotos/premio-campeao.webp",
-  "legenda": "Campeão Sub-16"
- },
- {
-  "src": "images/fotos/premio-jogador.webp",
-  "legenda": "Melhor jogador"
- },
- {
-  "src": "images/fotos/premio-goleiro.webp",
-  "legenda": "Melhor goleiro"
- },
- {
-  "src": "images/fotos/premio-treinador.webp",
-  "legenda": "Melhor treinador"
- }
-],
+  {
+   "src": "images/fotos/futsal-sergipano-2022.webp",
+   "legenda": "Futsal no Campeonato Sergipano de 2022"
+  },
+  {
+   "src": "images/fotos/futsal-ginasio-amarelo.webp",
+   "legenda": "Sergipano de Futsal Sub-17, 2022",
+   "comp": "futsal-s17-2022",
+   "emPe": [
+    "PH Garcez",
+    "Albert JR",
+    "Russo",
+    "João Lucas",
+    "Joaquim",
+    "Robertinho",
+    "Pedrinho"
+   ],
+   "agachados": [
+    "Smith",
+    "Rafael Aguiar",
+    "Juninho",
+    "João Guilherme"
+   ],
+   "comissao": [
+    "Geovani Santos"
+   ]
+  },
+  {
+   "src": "images/fotos/futsal-quadra-azul.webp",
+   "legenda": "Futsal reunido antes do jogo"
+  },
+  {
+   "src": "images/fotos/futsal-siriri.webp",
+   "legenda": "Futsal em Siriri"
+  },
+  {
+   "src": "images/fotos/futsal-azul-faixa.webp",
+   "legenda": "Sergipano de Futsal Sub-18, 2023",
+   "comp": "futsal-s18-2023",
+   "emPe": [
+    "Cristian",
+    "Joaquim",
+    "Isaac William",
+    "Felipe Mota",
+    "Pedrinho",
+    "Luis Fabiano"
+   ],
+   "agachados": [
+    "Matheusinho",
+    "Daniel Souza",
+    "Juninho"
+   ],
+   "comissao": [
+    "Rodrigo Melo"
+   ]
+  },
+  {
+   "src": "images/fotos/futsal-quadra-coberta.webp",
+   "legenda": "Sergipano de Futsal Sub-18, 2023",
+   "comp": "futsal-s18-2023",
+   "emPe": [
+    "Cristian",
+    "Luan Jonatas",
+    "Isaac William",
+    "Joaquim"
+   ],
+   "agachados": [
+    "Pedrinho"
+   ],
+   "comissao": [
+    "Rodrigo Melo",
+    "Kawan Menezes"
+   ]
+  },
+  {
+   "src": "images/fotos/futsal-maio-2023.webp",
+   "legenda": "Futsal em maio de 2023"
+  },
+  {
+   "src": "images/fotos/fut7-listrado.webp",
+   "legenda": "Taça Redegol de Fut7 Sub-16, 2022",
+   "comp": "redegol-s16-2022",
+   "emPe": [
+    "Willer",
+    "Paulino",
+    "Ian Bessa",
+    "João Lucas",
+    "Robertinho",
+    "Bernardo",
+    "Joaquim"
+   ],
+   "agachados": [
+    "Ribeiro",
+    "Gustavo Amorim",
+    "Smith",
+    "JV Feitosa",
+    "Gabriel Costa",
+    "Juninho",
+    "Lucas Silveira",
+    "João Vitor"
+   ],
+   "comissao": [
+    "Geovani Santos",
+    "Felipe Dias"
+   ]
+  },
+  {
+   "src": "images/fotos/fut7-redegol.webp",
+   "legenda": "Sergipano de Fut7 Sub-17, 2023",
+   "comp": "sergipano-s17-2023",
+   "emPe": [
+    "Willer",
+    "João Lucas",
+    "Ian Bessa",
+    "Bernardo",
+    "Joaquim",
+    "Paulino",
+    "Ribeiro"
+   ],
+   "agachados": [
+    "Alberto",
+    "Smith",
+    "Darlysson",
+    "Gabriel Costa",
+    "Wendel",
+    "Juninho",
+    "Robertinho"
+   ],
+   "comissao": [
+    "Felipe Dias",
+    "Geovani Santos"
+   ]
+  },
+  {
+   "src": "images/fotos/fut7-oratorio.webp",
+   "legenda": "Sergipano de Fut7 Sub-17, 2023",
+   "comp": "sergipano-s17-2023",
+   "emPe": [
+    "Ribeiro",
+    "Willer",
+    "Joaquim",
+    "Robertinho",
+    "Bernardo",
+    "João Lucas",
+    "Ian Bessa",
+    "Paulino"
+   ],
+   "agachados": [
+    "Darlysson",
+    "JV Feitosa",
+    "Juninho",
+    "Alberto",
+    "Wendel",
+    "Smith",
+    "João Vitor"
+   ],
+   "comissao": [
+    "Felipe Dias"
+   ]
+  },
+  {
+   "src": "images/fotos/fut7-fsefut7.webp",
+   "legenda": "Fut7 em competição da federação"
+  },
+  {
+   "src": "images/fotos/fut7-sergipano-2023.webp",
+   "legenda": "Fut7 no Sergipano de 2023"
+  },
+  {
+   "src": "images/fotos/fut7-vermelho-branco.webp",
+   "legenda": "Fut7 com o uniforme vermelho e branco"
+  },
+  {
+   "src": "images/fotos/fut7-noite.webp",
+   "legenda": "Botelho Cup Adulto, 2023",
+   "comp": "botelhocup-2023",
+   "emPe": [
+    "Geovani Santos",
+    "Daniel Souza",
+    "Isaac William",
+    "Luan Jonatas",
+    "Felipe Mota"
+   ],
+   "agachados": [
+    "Pedrinho",
+    "Felipe Dias",
+    "Falcone"
+   ],
+   "comissao": []
+  },
+  {
+   "src": "images/fotos/futsal-equipe.webp",
+   "legenda": "Equipe de futsal"
+  },
+  {
+   "src": "images/news/titulo-2022.webp",
+   "legenda": "Campeões da Taça Redegol Sub-16, 2022"
+  },
+  {
+   "src": "images/fotos/time-2022.webp",
+   "legenda": "Elenco campeão de 2022"
+  },
+  {
+   "src": "images/fotos/fut7-equipe.webp",
+   "legenda": "Equipe de Fut7 na Taça Redegol"
+  },
+  {
+   "src": "images/fotos/futsal-roda.webp",
+   "legenda": "Roda do time antes do jogo"
+  },
+  {
+   "src": "images/historia.webp",
+   "legenda": "Jovens do RCA no campo"
+  },
+  {
+   "src": "images/news/time-quadra.webp",
+   "legenda": "Aquecimento do time"
+  },
+  {
+   "src": "images/fotos/premio-campeao.webp",
+   "legenda": "Campeão Sub-16"
+  },
+  {
+   "src": "images/fotos/premio-jogador.webp",
+   "legenda": "Melhor jogador"
+  },
+  {
+   "src": "images/fotos/premio-goleiro.webp",
+   "legenda": "Melhor goleiro"
+  },
+  {
+   "src": "images/fotos/premio-treinador.webp",
+   "legenda": "Melhor treinador"
+  }
+ ],
  "governanca": [
   {
    "grupo": "Estatutos e regulamentos",
@@ -896,16 +1066,155 @@ window.RCA_DATA = {
  "loja": {
   "_ajuda": "Para cada produto: preencha 'preco' (número, ex.: 149.9), coloque a foto em pages/images/loja/ e escreva o nome do arquivo em 'imagem', e troque 'ativo' para true. Produtos com ativo:false não aparecem no site. 'esgotado':true mostra o produto sem permitir pedido.",
   "produtos": [
-   { "id": "camisa-titular", "ativo": false, "categoria": "Uniformes", "nome": "Camisa Titular", "descricao": "Uniforme oficial de jogo", "preco": null, "tamanhos": ["P", "M", "G", "GG", "XG"], "imagem": "images/loja/camisa-titular.jpg", "esgotado": false },
-   { "id": "camisa-reserva", "ativo": false, "categoria": "Uniformes", "nome": "Camisa Reserva", "descricao": "Segundo uniforme oficial", "preco": null, "tamanhos": ["P", "M", "G", "GG", "XG"], "imagem": "images/loja/camisa-reserva.jpg", "esgotado": false },
-   { "id": "camisa-goleiro", "ativo": false, "categoria": "Uniformes", "nome": "Camisa de Goleiro", "descricao": "Uniforme oficial de goleiro", "preco": null, "tamanhos": ["P", "M", "G", "GG"], "imagem": "images/loja/camisa-goleiro.jpg", "esgotado": false },
-   { "id": "camisa-infantil", "ativo": false, "categoria": "Uniformes", "nome": "Camisa Infantil", "descricao": "Versão infantil do uniforme titular", "preco": null, "tamanhos": ["4", "6", "8", "10", "12", "14"], "imagem": "images/loja/camisa-infantil.jpg", "esgotado": false },
-   { "id": "short-oficial", "ativo": false, "categoria": "Uniformes", "nome": "Short Oficial", "descricao": "Short do uniforme de jogo", "preco": null, "tamanhos": ["P", "M", "G", "GG"], "imagem": "images/loja/short-oficial.jpg", "esgotado": false },
-   { "id": "camisa-treino", "ativo": false, "categoria": "Treino", "nome": "Camisa de Treino", "descricao": "Para treinar com o manto do clube", "preco": null, "tamanhos": ["P", "M", "G", "GG"], "imagem": "images/loja/camisa-treino.jpg", "esgotado": false },
-   { "id": "agasalho", "ativo": false, "categoria": "Treino", "nome": "Jaqueta / Agasalho", "descricao": "Agasalho oficial do RCA", "preco": null, "tamanhos": ["P", "M", "G", "GG"], "imagem": "images/loja/agasalho.jpg", "esgotado": false },
-   { "id": "bone", "ativo": false, "categoria": "Acessórios", "nome": "Boné RCA", "descricao": "Boné com o escudo do clube", "preco": null, "tamanhos": [], "imagem": "images/loja/bone.jpg", "esgotado": false },
-   { "id": "bandeira", "ativo": false, "categoria": "Torcedor", "nome": "Bandeira RCA", "descricao": "Para levar à arquibancada", "preco": null, "tamanhos": [], "imagem": "images/loja/bandeira.jpg", "esgotado": false },
-   { "id": "caneca", "ativo": false, "categoria": "Torcedor", "nome": "Caneca RCA", "descricao": "Caneca com o escudo do clube", "preco": null, "tamanhos": [], "imagem": "images/loja/caneca.jpg", "esgotado": false }
+   {
+    "id": "camisa-titular",
+    "ativo": false,
+    "categoria": "Uniformes",
+    "nome": "Camisa Titular",
+    "descricao": "Uniforme oficial de jogo",
+    "preco": null,
+    "tamanhos": [
+     "P",
+     "M",
+     "G",
+     "GG",
+     "XG"
+    ],
+    "imagem": "images/loja/camisa-titular.jpg",
+    "esgotado": false
+   },
+   {
+    "id": "camisa-reserva",
+    "ativo": false,
+    "categoria": "Uniformes",
+    "nome": "Camisa Reserva",
+    "descricao": "Segundo uniforme oficial",
+    "preco": null,
+    "tamanhos": [
+     "P",
+     "M",
+     "G",
+     "GG",
+     "XG"
+    ],
+    "imagem": "images/loja/camisa-reserva.jpg",
+    "esgotado": false
+   },
+   {
+    "id": "camisa-goleiro",
+    "ativo": false,
+    "categoria": "Uniformes",
+    "nome": "Camisa de Goleiro",
+    "descricao": "Uniforme oficial de goleiro",
+    "preco": null,
+    "tamanhos": [
+     "P",
+     "M",
+     "G",
+     "GG"
+    ],
+    "imagem": "images/loja/camisa-goleiro.jpg",
+    "esgotado": false
+   },
+   {
+    "id": "camisa-infantil",
+    "ativo": false,
+    "categoria": "Uniformes",
+    "nome": "Camisa Infantil",
+    "descricao": "Versão infantil do uniforme titular",
+    "preco": null,
+    "tamanhos": [
+     "4",
+     "6",
+     "8",
+     "10",
+     "12",
+     "14"
+    ],
+    "imagem": "images/loja/camisa-infantil.jpg",
+    "esgotado": false
+   },
+   {
+    "id": "short-oficial",
+    "ativo": false,
+    "categoria": "Uniformes",
+    "nome": "Short Oficial",
+    "descricao": "Short do uniforme de jogo",
+    "preco": null,
+    "tamanhos": [
+     "P",
+     "M",
+     "G",
+     "GG"
+    ],
+    "imagem": "images/loja/short-oficial.jpg",
+    "esgotado": false
+   },
+   {
+    "id": "camisa-treino",
+    "ativo": false,
+    "categoria": "Treino",
+    "nome": "Camisa de Treino",
+    "descricao": "Para treinar com o manto do clube",
+    "preco": null,
+    "tamanhos": [
+     "P",
+     "M",
+     "G",
+     "GG"
+    ],
+    "imagem": "images/loja/camisa-treino.jpg",
+    "esgotado": false
+   },
+   {
+    "id": "agasalho",
+    "ativo": false,
+    "categoria": "Treino",
+    "nome": "Jaqueta / Agasalho",
+    "descricao": "Agasalho oficial do RCA",
+    "preco": null,
+    "tamanhos": [
+     "P",
+     "M",
+     "G",
+     "GG"
+    ],
+    "imagem": "images/loja/agasalho.jpg",
+    "esgotado": false
+   },
+   {
+    "id": "bone",
+    "ativo": false,
+    "categoria": "Acessórios",
+    "nome": "Boné RCA",
+    "descricao": "Boné com o escudo do clube",
+    "preco": null,
+    "tamanhos": [],
+    "imagem": "images/loja/bone.jpg",
+    "esgotado": false
+   },
+   {
+    "id": "bandeira",
+    "ativo": false,
+    "categoria": "Torcedor",
+    "nome": "Bandeira RCA",
+    "descricao": "Para levar à arquibancada",
+    "preco": null,
+    "tamanhos": [],
+    "imagem": "images/loja/bandeira.jpg",
+    "esgotado": false
+   },
+   {
+    "id": "caneca",
+    "ativo": false,
+    "categoria": "Torcedor",
+    "nome": "Caneca RCA",
+    "descricao": "Caneca com o escudo do clube",
+    "preco": null,
+    "tamanhos": [],
+    "imagem": "images/loja/caneca.jpg",
+    "esgotado": false
+   }
   ]
  },
  "cotas": [
@@ -973,5 +1282,41 @@ window.RCA_DATA = {
    "icon": "fa-brands fa-youtube",
    "texto": "RCAtv: as transmissões do clube."
   }
- ]
+ ],
+ "retratos": {
+  "ph-garcez": "images/atletas/ph-garcez.webp",
+  "albert-jr": "images/atletas/albert-jr.webp",
+  "russo": "images/atletas/russo.webp",
+  "joao-lucas": "images/atletas/joao-lucas.webp",
+  "joaquim": "images/atletas/joaquim.webp",
+  "robertinho": "images/atletas/robertinho.webp",
+  "pedrinho": "images/atletas/pedrinho.webp",
+  "smith": "images/atletas/smith.webp",
+  "rafael-aguiar": "images/atletas/rafael-aguiar.webp",
+  "juninho": "images/atletas/juninho.webp",
+  "joao-guilherme": "images/atletas/joao-guilherme.webp",
+  "willer": "images/atletas/willer.webp",
+  "ian-bessa": "images/atletas/ian-bessa.webp",
+  "bernardo": "images/atletas/bernardo.webp",
+  "paulino": "images/atletas/paulino.webp",
+  "ribeiro": "images/atletas/ribeiro.webp",
+  "alberto": "images/atletas/alberto.webp",
+  "darlysson": "images/atletas/darlysson.webp",
+  "gabriel-costa": "images/atletas/gabriel-costa.webp",
+  "wendel": "images/atletas/wendel.webp",
+  "cristian": "images/atletas/cristian.webp",
+  "isaac-william": "images/atletas/isaac-william.webp",
+  "felipe-mota": "images/atletas/felipe-mota.webp",
+  "luis-fabiano": "images/atletas/luis-fabiano.webp",
+  "matheusinho": "images/atletas/matheusinho.webp",
+  "daniel-souza": "images/atletas/daniel-souza.webp",
+  "geovani-santos": "images/atletas/geovani-santos.webp",
+  "luan-jonatas": "images/atletas/luan-jonatas.webp",
+  "felipe-dias": "images/atletas/felipe-dias.webp",
+  "falcone": "images/atletas/falcone.webp",
+  "gustavo-amorim": "images/atletas/gustavo-amorim.webp",
+  "jv-feitosa": "images/atletas/jv-feitosa.webp",
+  "lucas-silveira": "images/atletas/lucas-silveira.webp",
+  "joao-vitor": "images/atletas/joao-vitor.webp"
+ }
 };

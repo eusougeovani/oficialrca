@@ -190,7 +190,8 @@
     const rank = k => 1 + D.jogadores.filter(q => q[k] > p[k]).length;
     el.innerHTML = `<div class="split split--top"><div>${avatar(p, 'av--xl')}</div><div>
       <div class="stats">${[['pj', 'jogos'], ['gm', 'gols'], ['ast', 'assistências']].map(([k, l]) => `<div class="stat"><b>${p[k]}</b><span>${l}, ${rank(k)}º no clube</span></div>`).join('')}</div>
-      <p class="intro">${p.bio ? esc(p.bio) : `Este perfil ainda não tem foto nem história. É você, ${esc(p.nome)}? Mande pra gente.`}</p><br>
+      <p class="intro">${p.bio ? esc(p.bio) : `Este perfil ainda não tem ${p.foto ? '' : 'foto nem '}história. É você, ${esc(p.nome)}? Mande pra gente.`}</p><br>
+      ${(D.galeria || []).some(g => [...(g.emPe || []), ...(g.agachados || [])].includes(p.nome)) ? `<p><a class="more" href="${pg('estatisticas')}#a=${slug(p.nome)}">Ver as fotos e competições de ${esc(p.nome)}</a></p><br>` : ''}
       <div class="row">${p.bio ? '' : `<a class="btn btn--orange btn--sm" href="${wa(`Olá! Sou ${p.nome} e quero completar meu perfil no site do RCA.`)}" ${ext}>Completar meu perfil</a>`}<button class="btn btn--line btn--sm" type="button" data-copy>Copiar link do perfil</button></div>
       </div></div>`;
   };
@@ -229,12 +230,21 @@
       `<div><div><b>${esc(d.t)}</b><small>${esc(d.d)}</small></div>${d.arquivo ? `<a class="more" href="${esc(d.arquivo)}" download>Baixar PDF</a>` : '<small>Em preparação</small>'}</div>`).join('')}</div></details>`).join('');
   };
 
+  /* quem aparece em cada foto, da esquerda para a direita */
+  const who = g => {
+    if (!g.comp) return '';
+    const group = (t, l, link) => l.length ? `<p><b>${t}:</b> ${l.map(n => link ? `<a href="${pg('estatisticas')}#a=${slug(n)}">${esc(n)}</a>` : esc(n)).join(', ')}</p>` : '';
+    return `<h2>${esc(g.legenda)}</h2>${group('Em pé', g.emPe, true)}${group('Agachados', g.agachados, true)}${group('Comissão', g.comissao)}<p class="note">Nomes da esquerda para a direita. Quem falta ainda não foi identificado.</p>`;
+  };
+
   R.gallery = el => {
     el.innerHTML = `<div class="gallery">${D.galeria.map((g, i) => `<figure><button type="button" data-i="${i}" aria-label="Ampliar foto"><img class="photo" src="${asset(g.src)}" alt="${esc(g.legenda)}" loading="lazy"></button><figcaption>${esc(g.legenda)}</figcaption></figure>`).join('')}</div>
-      <dialog><button class="btn btn--light btn--sm" type="button">Fechar</button><img alt=""></dialog>`;
+      <dialog><button class="btn btn--light btn--sm" type="button">Fechar</button><img alt=""><div class="quem"></div></dialog>`;
     const dlg = $('dialog', el);
-    el.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { const g = D.galeria[b.dataset.i]; $('img', dlg).src = asset(g.src); $('img', dlg).alt = g.legenda; dlg.showModal(); } });
-    dlg.addEventListener('click', () => dlg.close());
+    el.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { const g = D.galeria[b.dataset.i]; $('img', dlg).src = asset(g.src); $('img', dlg).alt = g.legenda; $('.quem', dlg).innerHTML = who(g); dlg.showModal(); } });
+    dlg.addEventListener('click', e => { if (!e.target.closest('.quem')) dlg.close(); });
+    const hash = location.hash.slice(1);
+    if (hash) $(`[data-i="${D.galeria.findIndex(g => g.src.endsWith('/' + hash))}"]`, el)?.click();
   };
 
   R.tiers = el => {

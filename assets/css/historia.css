@@ -74,3 +74,11 @@ body:has(.modal[open]){overflow:hidden}
 .modal .plain--btn button{position:static;margin:0 auto 0 0;color:var(--navy)}
 .pitch figcaption small{display:block;font-style:normal;font-weight:500;font-stretch:100%;text-transform:none;color:var(--muted)}
 .pitch{display:flex;flex-direction:column;justify-content:flex-end}
+
+.perfil{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.perfil .modal__sub{margin-bottom:0}
+.retrato{width:96px;height:120px;object-fit:cover;border-radius:4px;flex:none}
+.retrato--mini{width:28px;height:35px;margin-right:8px;vertical-align:middle}
+.nasfotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.nasfotos img{width:100%;aspect-ratio:4/3;object-fit:cover;margin:0}
+.nasfotos span{display:block;font-size:.85rem;color:var(--muted);margin-top:4px}
