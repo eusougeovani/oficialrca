@@ -426,7 +426,7 @@ window.RCA_DATA = {
    "nome": "JV Feitosa",
    "pos": "Pivô",
    "pj": 12,
-   "gm": 1,
+   "gm": 2,
    "ast": 0,
    "foto": "images/atletas/jv-feitosa.webp"
   },
@@ -479,7 +479,7 @@ window.RCA_DATA = {
    "nome": "Willer",
    "pos": "Pivô",
    "pj": 10,
-   "gm": 1,
+   "gm": 0,
    "ast": 0,
    "foto": "images/atletas/willer.webp"
   },
@@ -709,6 +709,16 @@ window.RCA_DATA = {
   }
  },
  "galeria": [
+  {
+   "src": "images/fotos/trofeu-redegol-s16-2022.webp",
+   "legenda": "Troféu da Taça Redegol de Fut7, título do Sub-16 em 2022",
+   "camp": "redegol-s16-2022"
+  },
+  {
+   "src": "images/fotos/vice-redegol-brasil-s17-2023.webp",
+   "legenda": "Vice-campeão da Taça Redegol Brasil Sub-17, 2023",
+   "camp": "redegol-brasil-s17-2023"
+  },
   {
    "src": "images/fotos/futsal-sergipano-2022.webp",
    "legenda": "Futsal no Campeonato Sergipano de 2022"

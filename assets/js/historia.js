@@ -74,7 +74,7 @@
       const t = tally(c.jogos);
       return `<button type="button" class="camp camp--p${Math.min(ordem[c.pos], 3)}" data-camp="${c.id}">
         ${c.foto ? `<img src="images/times/${c.foto}.webp" alt="" loading="lazy">` : `<span class="camp__nophoto"><img src="images/marca.png" alt=""></span>`}
-        <span class="camp__body"><strong>${esc(c.nome)}</strong><span>${esc(c.cat)}, ${c.ano}</span><em>${esc(c.pos)}</em>
+        <span class="camp__body">${emblema(c)}<strong>${esc(c.nome)}</strong><span>${esc(c.cat)}, ${c.ano}</span><em>${esc(c.pos)}</em>
         <span class="streak" aria-label="${t.V} vitórias, ${t.E} empates, ${t.D} derrotas">${c.jogos.map(j => `<i class="ved__${res(j)}" title="${RES[res(j)]} contra ${esc(H.adv[j.o].n)}"></i>`).join('')}</span></span></button>`;
     }).join('');
   }
@@ -125,6 +125,11 @@
     history.replaceState(null, '', '#' + hash);
     $('h2', body).focus();
   }
+  /* emblema da competição, quando temos o oficial */
+  const emblema = c => {
+    const n = c.id.startsWith('futsal-') ? `futsal${c.ano}` : c.id.startsWith('sergipano-') ? 'fsefut7' : c.id.startsWith('redegol-brasil') ? 'redegol-brasil' : c.id.startsWith('redegol-') ? 'redegol' : c.id.startsWith('brasileiro-') ? 'brasileiro' : '';
+    return n ? `<img class="emblema" src="images/competicoes/${n}.webp" alt="" loading="lazy">` : '';
+  };
   const head = (title, sub) => `<h2 tabindex="-1">${esc(title)}</h2><p class="modal__sub">${esc(sub)}</p>`;
 
   function showCamp(id) {
@@ -132,12 +137,13 @@
     const t = tally(c.jogos), max = c.art[0]?.[1] || 1;
     const capa = c.foto ? `images/times/${c.foto}.webp` : FOTOS.find(f => f.comp === c.id)?.src;
     open(`${capa ? `<img class="modal__photo" src="${capa}" alt="Time do RCA no ${esc(cname(c))}">` : ''}
-      ${head(cname(c), `${c.pos}. ${MOD[c.m]}, ${c.org}.`)}
+      ${emblema(c)}${head(cname(c), `${c.pos}. ${MOD[c.m]}, ${c.org}.`)}
       ${figures([[t.j, 'jogos'], [t.V, 'vitórias'], [t.E, 'empates'], [t.D, 'derrotas'], [t.gp, 'gols pró'], [t.gc, 'gols contra']])}
       ${c.link ? `<p><a class="btn btn--orange btn--sm" href="${c.link}">Ver a campanha com os vídeos dos gols</a></p>` : ''}
       <h3>Jogos</h3><ul class="games">${c.jogos.map((j, i) => matchRow(j, j.f + (j.d ? `, ${j.d}` : ''), sumula(c.id, i))).join('')}</ul>
       ${c.art.length ? `<h3>Gols</h3><ol class="rank">${c.art.map(([n, v]) => `<li style="--w:${v / max * 100}%">${link(n)}<b>${v}</b></li>`).join('')}</ol>` : ''}
       ${c.mvp ? `<p class="mvp">Melhor jogador do RCA na competição: ${link(c.mvp)}</p>` : ''}
+      ${(D.galeria || []).filter(f => f.camp === c.id).map(f => `<figure class="registro"><img src="${f.src}" alt="${esc(f.legenda)}" loading="lazy"><figcaption>${esc(f.legenda)}</figcaption></figure>`).join('')}
       ${c.premios ? `<h3>Premiações</h3><ul class="plain">${c.premios.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
       ${c.tabela ? `<h3>Grupo</h3><div class="hscroll"><table class="grp"><thead><tr><th scope="col">Time</th><th scope="col">J</th><th scope="col">V</th><th scope="col">E</th><th scope="col">D</th><th scope="col">SG</th><th scope="col">Pts</th></tr></thead><tbody>${c.tabela.map(([n, ...v]) => `<tr${n === 'RCA' ? ' class="me"' : ''}><th scope="row">${esc(n)}</th>${[v[0], v[1], v[2], v[3], v[4], v[5]].map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
       ${c.elenco ? `<h3>Convocados</h3><dl class="squad">${c.elenco.map(([p, s]) => `<dt>${p}</dt><dd>${s.split(', ').map(x => { const [num, ...n] = x.split(' '); return `<span>${num} ${link(n.join(' '))}</span>`; }).join('')}</dd>`).join('')}<dt>Comissão</dt><dd><span>Felipe Dias (técnico)</span><span>Geovani Santos (auxiliar)</span></dd></dl>` : ''}`, 'c=' + id);

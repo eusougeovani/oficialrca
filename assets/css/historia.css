@@ -88,3 +88,8 @@ body:has(.modal[open]){overflow:hidden}
 .sumula p span{white-space:nowrap}
 .sumula summary{cursor:pointer;font-weight:700;text-decoration:underline}
 .sumula p{margin:8px 0 0;line-height:1.7}
+.emblema{width:52px;height:52px;object-fit:contain;margin-bottom:8px}
+.modal img.emblema{width:72px;height:72px;margin-bottom:10px}
+.registro{margin:24px 0 0}
+.registro img{width:100%;max-width:480px}
+.registro figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
