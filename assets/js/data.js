@@ -426,7 +426,7 @@ window.RCA_DATA = {
    "nome": "JV Feitosa",
    "pos": "Pivô",
    "pj": 12,
-   "gm": 2,
+   "gm": 1,
    "ast": 0,
    "foto": "images/atletas/jv-feitosa.webp"
   },
@@ -479,7 +479,7 @@ window.RCA_DATA = {
    "nome": "Willer",
    "pos": "Pivô",
    "pj": 10,
-   "gm": 0,
+   "gm": 1,
    "ast": 0,
    "foto": "images/atletas/willer.webp"
   },
