@@ -286,3 +286,5 @@ dialog:not(.modal) button{margin:0 0 10px auto;display:flex}
 .quem p{margin:4px 0;font-size:.95rem}
 .quem a{text-decoration:underline}
 dialog:has(.quem:not(:empty)) img{max-height:58vh}
+
+.simbolos{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;margin-top:24px}.simbolos>div{flex:1;min-width:min(100%,300px)}

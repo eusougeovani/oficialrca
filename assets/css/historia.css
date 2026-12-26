@@ -31,10 +31,6 @@
 .name{font-weight:700;color:var(--navy);text-align:left;padding:6px 0}.name:hover{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px}
 .hfield{width:100%;max-width:380px;min-height:46px;padding:0 14px;border:2px solid var(--line);border-radius:4px;background:#fff}
 .names{display:flex;flex-wrap:wrap;gap:0 22px;max-height:220px;overflow:auto;margin-top:14px}
-.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.advs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 28px;margin-top:20px}
-.advs button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
-.advs button:hover b{text-decoration:underline;text-decoration-color:var(--orange)}
 .adv__name{display:flex;flex-direction:column;margin-right:auto;min-width:0}.adv__name small,.game__who small{color:var(--muted)}
 .adv__ved{display:flex;gap:3px}.adv__ved i{width:28px;height:28px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.85rem}
 .crest{width:40px;height:40px;border-radius:50%;flex:none;border:1px solid var(--line);background:#faf8f5}
@@ -57,7 +53,6 @@ body:has(.modal[open]){overflow:hidden}
 #fichaBody h2{font-size:clamp(1.9rem,5vw,2.6rem)}
 #fichaBody h3{margin:30px 0 8px}
 .modal__sub{color:var(--muted);margin:6px 0 20px}
-.modal__photo{width:100%;margin-bottom:20px}
 .modal__vs{display:flex;gap:16px;align-items:center;margin-bottom:14px}.modal__vs .crest{width:64px;height:64px}
 #fichaBody .figs{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:12px}#fichaBody .figs dd{font-size:2.3rem}
 .game{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -65,10 +60,8 @@ body:has(.modal[open]){overflow:hidden}
 .rtag--V{background:#17714a;color:#fff}.rtag--E{background:#c6ccd8}.rtag--D{background:#b3362f;color:#fff}
 .game__who{display:flex;flex-direction:column;margin-right:auto;min-width:0;flex:1;line-height:1.3}
 .game__score{font-stretch:68%;font-style:italic;font-weight:850;font-size:1.6rem;white-space:nowrap}.game__score i{font-size:.65em;padding:0 5px;color:var(--muted)}
-.mvp{margin-top:18px;font-weight:700}
 .hscroll{overflow-x:auto}
 .grp{width:100%;border-collapse:collapse}.grp th,.grp td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}.grp th[scope=row],.grp th:first-child{text-align:left}.grp .me{background:#fdebd0}
-.squad dt{font-weight:800;margin-top:12px}.squad dd{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}
 #hist section{scroll-margin-top:calc(var(--top,0px) + 56px)}
 .modal img{margin:0;max-height:none}
 .modal .plain--btn button{position:static;margin:0 auto 0 0;color:var(--navy)}
@@ -78,10 +71,6 @@ body:has(.modal[open]){overflow:hidden}
 .perfil{display:flex;gap:16px;align-items:center;margin-bottom:20px}
 .perfil .modal__sub{margin-bottom:0}
 .retrato{width:96px;height:120px;object-fit:cover;border-radius:4px;flex:none}
-.retrato--mini{width:28px;height:35px;margin-right:8px;vertical-align:middle}
-.nasfotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.nasfotos img{width:100%;aspect-ratio:4/3;object-fit:cover;margin:0}
-.nasfotos span{display:block;font-size:.85rem;color:var(--muted);margin-top:4px}
 .game{flex-wrap:wrap}
 .sumula{flex-basis:100%;font-size:.9rem}
 .sumula .name{display:inline;padding:0}
@@ -89,7 +78,36 @@ body:has(.modal[open]){overflow:hidden}
 .sumula summary{cursor:pointer;font-weight:700;text-decoration:underline}
 .sumula p{margin:8px 0 0;line-height:1.7}
 .emblema{width:52px;height:52px;object-fit:contain;margin-bottom:8px}
-.modal img.emblema{width:72px;height:72px;margin-bottom:10px}
-.registro{margin:24px 0 0}
-.registro img{width:100%;max-width:480px}
-.registro figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+
+/* caixa de pesquisa (atletas e confrontos) */
+.caixa{background:#fff;border:2px solid var(--line);border-radius:6px;padding:clamp(16px,3vw,28px);margin-top:24px}
+.caixa>h3{margin-bottom:12px}
+.caixa .hfield{max-width:420px}
+.caixa .names{border-top:1px solid var(--line);padding-top:8px;max-height:240px}
+.combo{position:relative;max-width:420px}
+.combo label{display:block;font-weight:800;margin-bottom:6px}
+.combo__list{position:absolute;left:0;right:0;top:100%;max-height:300px;overflow:auto;background:#fff;border:2px solid var(--navy);border-radius:4px;box-shadow:0 12px 28px rgba(7,19,43,.22);z-index:15}
+.combo__list li{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;border-bottom:1px solid var(--line)}
+.combo__list li b{margin-right:auto}.combo__list small{color:var(--muted)}
+.combo__list li:hover,.combo__list li[aria-selected="true"]{background:#fdebd0}
+.combo__list .crest{width:30px;height:30px}
+#advDados{margin-top:24px;min-height:80px}
+#advDados .modal__vs{flex-wrap:wrap}#advDados h3{margin:0}
+.vazio{color:var(--muted)}
+/* convocados e ficha do atleta: formato único */
+.squad{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 18px;margin:8px 0 14px}
+.squad li{display:flex;align-items:center;gap:8px;min-height:40px;border-bottom:1px solid var(--line)}
+.squad li>span{width:1.8em;color:var(--muted);font-weight:800}
+.posicao{margin-top:8px}
+.ficha{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 10px;border-top:2px solid var(--navy)}
+.ficha div{display:flex;flex-direction:column;padding:10px 4px;border-bottom:1px solid var(--line)}
+.ficha dt{color:var(--muted);font-size:.95rem}
+.ficha dd{font-stretch:68%;font-style:italic;font-weight:850;font-size:2.3rem;line-height:1.1;color:var(--navy)}
+@media(min-width:640px){.ficha{grid-template-columns:repeat(6,1fr)}}
+.comps th[scope=row] button{text-align:left;font-weight:700;text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}
+.comps th,.comps td{background:#fff;color:var(--ink)}
+.comps thead th{color:var(--muted);font-size:.85rem;border-bottom:2px solid var(--navy)}
+.comps th[scope=row] button{color:var(--navy)}
+@media(max-width:520px){.comps{font-size:.88rem}.comps th,.comps td{padding:8px 3px}.comps thead th{font-size:.72rem;white-space:normal}}
+.comps th[scope=row],.comps th[scope=row] button{white-space:normal}
+@media(max-width:520px){.comps thead th:last-child{width:4.2em}}
