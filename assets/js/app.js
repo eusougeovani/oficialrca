@@ -60,7 +60,7 @@
           <li class="nav__extra"><a href="${pg('seja-rca')}">Quero jogar</a></li></ul></nav>
       </header>`);
 
-    const col = (t, list) => `<div><h4>${t}</h4><ul>${list.map(([p, l]) => `<li><a href="${pg(p)}">${l}</a></li>`).join('')}</ul></div>`;
+    const col = (t, list) => `<div><h4>${t}</h4><ul>${list.map(([p, l]) => `<li><a href="${p ? pg(p) : home}">${l}</a></li>`).join('')}</ul></div>`;
     const logos = list => `<div class="logos">${list.map(s => { const t = s.url ? 'a' : 'div';
       return `<${t} ${s.url ? `href="${esc(s.url)}" ${ext}` : ''}><img src="${asset(s.logo)}" alt="${esc(s.nome)}" loading="lazy" width="150" height="84"></${t}>`; }).join('')}</div>`;
     body.insertAdjacentHTML('beforeend', `
@@ -74,10 +74,10 @@
         <p class="logos-title">Patrocinadores</p>${logos(D.patrocinadores)}
         <p class="logos-title">Parceiros</p>${logos(D.parceiros)}
         <div class="footer__cols">
-          ${col('Clube', [['clube', 'Nossa história'], ['clube', 'Diretoria e símbolos'], ['governanca', 'Transparência'], ['fotos', 'Fotos']])}
-          ${col('Futebol', [['equipes', 'Equipes'], ['calendario', 'Jogos e tabela'], ['estatisticas', 'História e números'], ['2022', 'Título de 2022']])}
-          ${col('Participe', [['seja-rca', 'Quero jogar'], ['patrocinadores', 'Seja patrocinador'], ['loja', 'Loja']])}
-          ${col('Acompanhe', [['noticias', 'Notícias'], ['contato', 'Contato']])}
+          ${col('Clube', [['', 'Início'], ['clube', 'O clube'], ['governanca', 'Transparência'], ['contato', 'Contato']])}
+          ${col('Futebol', [['equipes', 'Equipes'], ['calendario', 'Jogos'], ['estatisticas', 'História e números'], ['2022', 'Campeões de 2022']])}
+          ${col('Acompanhe', [['noticias', 'Notícias'], ['fotos', 'Fotos']])}
+          ${col('Participe', [['seja-rca', 'Quero jogar'], ['patrocinadores', 'Apoie o RCA'], ['loja', 'Loja']])}
         </div>
         <div class="footer__end"><span>© ${new Date().getFullYear()} Real Clube Atlético, Aracaju/SE. ${esc(D.clube.lema)}.</span>
           <span>Desenvolvido por <a href="https://eusougeovani.vercel.app/" ${ext}>GeoCODE Programmer</a></span></div>
