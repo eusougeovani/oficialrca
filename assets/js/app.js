@@ -296,13 +296,41 @@
     save();
   };
 
-  /* capa com troca manual */
+  /* capa: troca sozinha; dá para pausar, clicar nos traços ou arrastar */
   function slides() {
-    const list = $$('.slide'), dots = $$('.dots button');
-    dots.forEach((d, i) => d.addEventListener('click', () => {
-      list.forEach((s, k) => s.classList.toggle('on', k === i));
-      dots.forEach((x, k) => x.setAttribute('aria-current', String(k === i)));
-    }));
+    const list = $$('.slide'), dots = $$('.dots button'), hero = $('.hero');
+    if (!hero || list.length < 2) return;
+    const TEMPO = 6000;
+    let atual = 0, timer = 0, pausado = false, foco = false, x = null;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'dots__pausa';
+    $('.dots .wrap').append(btn);
+    const agendar = () => {
+      clearTimeout(timer);
+      if (!pausado && !foco && !document.hidden) timer = setTimeout(() => ir(atual + 1), TEMPO);
+    };
+    const ir = i => {
+      atual = (i + list.length) % list.length;
+      list.forEach((s, k) => s.classList.toggle('on', k === atual));
+      dots.forEach((d, k) => d.setAttribute('aria-current', String(k === atual)));
+      agendar();
+    };
+    const rotulo = () => {
+      btn.setAttribute('aria-label', pausado ? 'Retomar a troca de destaques' : 'Pausar a troca de destaques');
+      btn.classList.toggle('parado', pausado);
+    };
+    dots.forEach((d, i) => d.addEventListener('click', () => ir(i)));
+    btn.addEventListener('click', () => { pausado = !pausado; foco = false; rotulo(); agendar(); });
+    // quem navega por teclado não perde o botão que está lendo
+    hero.addEventListener('focusin', e => { if (e.target !== btn && e.target.matches(':focus-visible')) { foco = true; agendar(); } });
+    hero.addEventListener('focusout', e => { if (!hero.contains(e.relatedTarget)) { foco = false; agendar(); } });
+    hero.addEventListener('touchstart', e => { x = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener('touchend', e => {
+      const d = x === null ? 0 : e.changedTouches[0].clientX - x; x = null;
+      if (Math.abs(d) > 50) ir(atual + (d < 0 ? 1 : -1));
+    }, { passive: true });
+    document.addEventListener('visibilitychange', agendar);
+    rotulo(); agendar();
   }
 
   /* formulários que abrem o WhatsApp com a mensagem pronta */
