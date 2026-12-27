@@ -23,7 +23,7 @@
   const figures = l => `<dl class="figs">${l.map(([v, k]) => `<div><dd>${v}</dd><dt>${k}</dt></div>`).join('')}</dl>`;
 
   /* atletas: une os nomes usados nas súmulas */
-  const ALIAS = { 'amorim': 'Gustavo Amorim', 'jv': 'JV Feitosa', 'silveira': 'Lucas Silveira', 'bessa': 'Ian Bessa', 'gui andrade': 'Guilherme Andrade', 'gui gui': 'João Guilherme', 'gui correia': 'João Guilherme', 'jg correia': 'João Guilherme', 'erick junior': 'Juninho', 'roberto cesar': 'Robertinho' };
+  const ALIAS = { 'amorim': 'Gustavo Amorim', 'jv': 'JV Feitosa', 'silveira': 'Lucas Silveira', 'bessa': 'Ian Bessa', 'gui andrade': 'Guilherme Andrade', 'gui gui': 'João Guilherme', 'gui correia': 'João Guilherme', 'jg correia': 'João Guilherme', 'erick junior': 'Juninho', 'roberto cesar': 'Robertinho', 'amorim': 'Gustavo Amorim', 'ribeirinho': 'Ribeiro', 'rafael': 'Rafael Aguiar', 'adriano rodrigues': 'Adriano', 'argos prado': 'Argos', 'alisson alimito': 'Alisson Ribeiro', 'antonio melquiades': 'Antônio Barbosa', 'kaiky rafael': 'Kaiky Mota', 'luiggi rios': 'Luiggi Gabriel', 'luiggi': 'Luiggi Gabriel', 'miguel': 'Miguel Luiz', 'lobo': 'Rafael Lobo', 'joao victor sales': 'JV Sales' };
   const COMPLETO = { juninho: 'Erick Junior', robertinho: 'Roberto Cesar' };
   const RETRATOS = D.retratos || {};
   const FOTOS = (D.galeria || []).filter(f => f.comp);
@@ -37,6 +37,8 @@
     if (c.mvp) athlete(c.mvp).mvp.push(c);
     (c.elenco || []).forEach(([pos, s]) => s.split(', ').forEach(x => { const [num, ...n] = x.split(' '); athlete(n.join(' ')).elenco.push([c, num, pos.replace(/s$/, '')]); }));
   });
+  H.camp.forEach(c => (c.conv || []).forEach(([num, n, gol]) => { const a = athlete(n); a.elenco.push([c, num, gol ? 'Goleiro' : '']); }));
+  Object.entries(H.atletas).forEach(([n, v]) => { athlete(n).pdf = v; });
   FOTOS.forEach(f => [...f.emPe, ...f.agachados].forEach(athlete));
   const SUM = window.RCA_SUMULAS || {};
   Object.entries(SUM).forEach(([id, jogos]) => Object.values(jogos).forEach(s => s.rel.forEach(([num, n]) => {
@@ -54,7 +56,7 @@
     const linha = (t, v) => v ? `<p><b>${t}:</b> ${v}</p>` : '';
     return `<details class="sumula"><summary>Súmula</summary>${linha('Gols do RCA', gols.join(', '))}${linha('Cartão amarelo', count(s.am))}${linha('Cartão vermelho', count(s.vm))}${linha('Relacionados', s.rel.map(([num, n]) => `<span>${num} ${link(n)}</span>`).join(', '))}</details>`;
   };
-  const link = n => `<button type="button" class="name" data-atleta="${slug(who(n))}">${esc(n)}</button>`;
+  const link = n => `<button type="button" class="name" data-atleta="${slug(who(n))}">${esc(who(n))}</button>`;
   const cname = c => `${c.nome} ${c.cat} ${c.ano}`;
 
   /* ---------- blocos ---------- */
@@ -189,7 +191,9 @@
     const sums = Object.values(SUM[c.id] || {}).filter(s => s.rel.length);
     const fotos = FOTOS.filter(f => f.comp === c.id);
     let nota = '';
-    if (c.elenco) c.elenco.forEach(([, s]) => s.split(', ').forEach(x => { const [num, ...n] = x.split(' '); add(n.join(' '), num); }));
+    const goleiros = new Set((c.conv || []).filter(x => x[2]).map(x => slug(who(x[1]))));
+    if (c.conv) c.conv.forEach(([num, n]) => add(n, num && String(num).padStart(2, '0')));
+    else if (c.elenco) c.elenco.forEach(([, s]) => s.split(', ').forEach(x => { const [num, ...n] = x.split(' '); add(n.join(' '), num); }));
     else {
       sums.forEach(s => s.rel.forEach(([num, n]) => add(n, num && String(num).padStart(2, '0'))));
       if (sums.length === c.jogos.length) nota = 'Lista montada pelas súmulas.';
@@ -199,38 +203,37 @@
         nota = 'Lista parcial: atletas com registro nesta competição.';
       }
     }
-    const comissao = c.elenco ? ['Felipe Dias (técnico)', 'Geovani Santos (auxiliar)'] : [...new Set(fotos.flatMap(f => f.comissao || []))];
+    const comissao = c.com ? c.com : c.elenco ? ['Felipe Dias (técnico)', 'Geovani Santos (auxiliar)'] : [...new Set(fotos.flatMap(f => f.comissao || []))];
     const l = [...lista.values()].sort((a, b) => (a.num ? +a.num : 999) - (b.num ? +b.num : 999) || a.nome.localeCompare(b.nome, 'pt-BR'));
     return `<h3>Convocados</h3>${nota && l.length ? `<p class="vazio">${nota}</p>` : ''}
-      ${l.length ? `<ul class="squad">${l.map(x => `<li><span>${x.num || '–'}</span>${link(x.nome)}</li>`).join('')}</ul>` : '<p class="vazio">Sem registro.</p>'}
+      ${l.length ? `<ul class="squad">${l.map(x => `<li><span>${x.num || '–'}</span>${link(x.nome)}${goleiros.has(slug(x.nome)) ? '<small>goleiro</small>' : ''}</li>`).join('')}</ul>` : '<p class="vazio">Sem registro.</p>'}
       <p><b>Comissão:</b> ${comissao.length ? comissao.map(esc).join(', ') : '<span class="vazio">sem registro</span>'}</p>`;
   }
 
   function showAtleta(k) {
     const a = athletes.get(k); if (!a) return;
-    const g = a.geral, total = a.gols.reduce((s, [, v]) => s + v, 0);
+    const g = a.geral, [pj, gm, ast, mvp] = a.pdf || [];
     const played = new Map();
-    const row = c => played.get(c.id) || played.set(c.id, { c, num: new Set(), gols: 0, mvp: false }).get(c.id);
-    a.elenco.forEach(([c, num]) => row(c).num.add(num));
+    const row = c => played.get(c.id) || played.set(c.id, { c, num: new Set(), jogos: 0, gols: 0, mvp: false }).get(c.id);
+    a.elenco.forEach(([c, num]) => { const x = row(c); if (num) x.num.add(+num); });
     a.gols.forEach(([c, v]) => { row(c).gols += v; });
     a.mvp.forEach(c => { row(c).mvp = true; });
     let am = 0, vm = 0;
     Object.entries(a.sum || {}).forEach(([id, s]) => {
       const x = row(H.camp.find(c => c.id === id));
-      if (!x.num.size) s.num.forEach(n => x.num.add(n));
+      if (!x.num.size) s.num.forEach(n => x.num.add(+n));
+      x.jogos = s.n; /* no Fut7 todo relacionado entra em campo */
       am += s.am; vm += s.vm;
     });
-    FOTOS.filter(f => [...f.emPe, ...f.agachados].some(n => slug(who(n)) === k)).forEach(f => { const c = H.camp.find(c => c.id === f.comp); if (c) row(c); });
-    const posElenco = a.elenco.map(e => e[2]).find(p => p !== 'Inscrito');
-    /* melhor da partida: soma do ranking por jogo */
-    const mvp = ['futsal', 'fut7'].flatMap(m => H.rank[m].mvp).filter(([n]) => slug(who(n)) === k).reduce((s, [, v]) => s + v, 0);
+    FOTOS.filter(f => [...f.emPe, ...f.agachados].some(n => slug(who(n)) === k)).forEach(f => { const c = H.camp.find(c => c.id === f.comp); if (c && !c.conv) row(c); });
+    const posElenco = a.elenco.map(e => e[2]).find(p => p && p !== 'Inscrito');
     const v = x => x ?? '–';
-    const campos = [[v(g?.pj), 'Jogos'], [v(g ? g.gm : total || null), 'Gols'], [v(g?.ast), 'Assistências'], [a.sum ? am : '–', 'Amarelo'], [a.sum ? vm : '–', 'Vermelho'], [mvp || '–', 'MVP']];
+    const campos = [[v(pj), 'Jogos'], [v(gm), 'Gols'], [v(ast), 'Assistências'], [a.sum ? am : '–', 'Amarelo'], [a.sum ? vm : '–', 'Vermelho'], [v(mvp), 'MVP']];
     const linhas = [...played.values()].sort((x, y) => x.c.ano - y.c.ano);
     open(`<div class="perfil">${retrato(k)}<div><h2 tabindex="-1">${esc(a.nome)}</h2>${COMPLETO[k] ? `<p class="modal__sub">${esc(COMPLETO[k])}</p>` : ''}<p class="posicao"><b>Posição:</b> ${esc(g?.pos || posElenco || 'não informada')}</p></div></div>
       <dl class="ficha">${campos.map(([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('')}</dl>
       <p class="vazio">– significa sem registro. MVP conta as vezes como melhor da partida; cartões vêm das súmulas.</p>
-      <h3>Por competição</h3>${linhas.length ? `<div class="hscroll"><table class="grp comps"><thead><tr><th scope="col">Competição</th><th scope="col">Camisa</th><th scope="col">Gols</th><th scope="col">Melhor do RCA</th></tr></thead><tbody>${linhas.map(x => `<tr><th scope="row"><button type="button" data-camp="${x.c.id}">${esc(cname(x.c))}</button></th><td>${[...x.num].join(', ') || '–'}</td><td>${x.gols || '–'}</td><td>${x.mvp ? 'Sim' : '–'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="vazio">Sem registro.</p>'}`, 'a=' + k);
+      <h3>Por competição</h3>${linhas.length ? `<div class="hscroll"><table class="grp comps"><thead><tr><th scope="col">Competição</th><th scope="col">Camisa</th><th scope="col">Jogos</th><th scope="col">Gols</th><th scope="col">Melhor do RCA</th></tr></thead><tbody>${linhas.map(x => `<tr><th scope="row"><button type="button" data-camp="${x.c.id}">${esc(cname(x.c))}</button></th><td>${[...x.num].join(', ') || '–'}</td><td>${x.jogos || '–'}</td><td>${x.gols || '–'}</td><td>${x.mvp ? 'Sim' : '–'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="vazio">Sem registro.</p>'}`, 'a=' + k);
   }
 
   /* ---------- eventos ---------- */

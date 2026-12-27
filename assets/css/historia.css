@@ -111,3 +111,9 @@ body:has(.modal[open]){overflow:hidden}
 @media(max-width:520px){.comps{font-size:.88rem}.comps th,.comps td{padding:8px 3px}.comps thead th{font-size:.72rem;white-space:normal}}
 .comps th[scope=row],.comps th[scope=row] button{white-space:normal}
 @media(max-width:520px){.comps thead th:last-child{width:4.2em}}
+
+.squad li small{margin-left:auto;color:var(--muted);font-size:.78rem}
+@media(max-width:400px){.comps th,.comps td{padding:8px 2px}.comps thead th{font-size:.68rem}.comps th[scope=row] button{font-size:.82rem}}
+@media(max-width:340px){.comps th[scope=row] button{font-size:.76rem}.comps thead th{font-size:.62rem}.comps th,.comps td{padding:8px 1px}}
+.perfil>div{min-width:0}
+@media(max-width:360px){#fichaBody .perfil h2{font-size:1.5rem;overflow-wrap:anywhere}}
