@@ -756,8 +756,8 @@ window.RCA_DATA = {
   },
   {
    "src": "images/fotos/futsal-azul-faixa.webp",
-   "legenda": "Sergipano de Futsal Sub-18, 2023",
-   "comp": "futsal-s18-2023",
+   "legenda": "Sergipano de Futsal Sub-19, 2023",
+   "comp": "futsal-s19-2023",
    "emPe": [
     "Cristian",
     "Joaquim",
@@ -777,8 +777,8 @@ window.RCA_DATA = {
   },
   {
    "src": "images/fotos/futsal-quadra-coberta.webp",
-   "legenda": "Sergipano de Futsal Sub-18, 2023",
-   "comp": "futsal-s18-2023",
+   "legenda": "Sergipano de Futsal Sub-19, 2023",
+   "comp": "futsal-s19-2023",
    "emPe": [
     "Cristian",
     "Luan Jonatas",
