@@ -274,6 +274,7 @@ window.RCA_DATA = {
  "jogadores": [
   {
    "nome": "Joaquim",
+   "num": 10,
    "pos": "Armador",
    "pj": 49,
    "gm": 25,
@@ -282,6 +283,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "João Lucas",
+   "num": 8,
    "pos": "Fixo",
    "pj": 38,
    "gm": 6,
@@ -290,6 +292,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Robertinho",
+   "num": 11,
    "pos": "Ala",
    "pj": 34,
    "gm": 13,
@@ -298,6 +301,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Juninho",
+   "num": 14,
    "pos": "Ala/Fixo",
    "pj": 31,
    "gm": 2,
@@ -306,6 +310,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Rafael Aguiar",
+   "num": 19,
    "pos": "Ala/Fixo",
    "pj": 24,
    "gm": 8,
@@ -314,6 +319,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Smith",
+   "num": 5,
    "pos": "Fixo",
    "pj": 24,
    "gm": 0,
@@ -322,6 +328,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Paulino",
+   "num": 29,
    "pos": "Fixo",
    "pj": 20,
    "gm": 1,
@@ -330,6 +337,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Falcone",
+   "num": 20,
    "pos": "Armador",
    "pj": 19,
    "gm": 7,
@@ -338,6 +346,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Cristian",
+   "num": 21,
    "pos": "Goleiro",
    "pj": 18,
    "gm": 1,
@@ -346,6 +355,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Bernardo",
+   "num": 18,
    "pos": "Ala",
    "pj": 17,
    "gm": 2,
@@ -354,6 +364,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Gustavo Amorim",
+   "num": 17,
    "pos": "Meia",
    "pj": 17,
    "gm": 3,
@@ -362,6 +373,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Ribeiro",
+   "num": 39,
    "pos": "Goleiro",
    "pj": 17,
    "gm": 1,
@@ -370,6 +382,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Ian Bessa",
+   "num": 9,
    "pos": "Pivô",
    "pj": 16,
    "gm": 10,
@@ -378,6 +391,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Caio Guilherme",
+   "num": 1,
    "pos": "Goleiro",
    "pj": 15,
    "gm": 0,
@@ -385,6 +399,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Isaac William",
+   "num": 6,
    "pos": "Ala",
    "pj": 14,
    "gm": 6,
@@ -393,6 +408,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "João Vitor",
+   "num": 28,
    "pos": "Ala",
    "pj": 14,
    "gm": 0,
@@ -401,6 +417,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Luan Jonatas",
+   "num": 16,
    "pos": "Fixo",
    "pj": 14,
    "gm": 0,
@@ -409,6 +426,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Luiz Felipe",
+   "num": 12,
    "pos": "Pivô",
    "pj": 14,
    "gm": 7,
@@ -416,6 +434,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Pedrinho",
+   "num": 7,
    "pos": "Ala",
    "pj": 14,
    "gm": 4,
@@ -424,6 +443,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "JV Feitosa",
+   "num": 16,
    "pos": "Pivô",
    "pj": 12,
    "gm": 2,
@@ -432,6 +452,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Matheusinho",
+   "num": 15,
    "pos": "Ala",
    "pj": 12,
    "gm": 2,
@@ -440,6 +461,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Albert JR",
+   "num": 9,
    "pos": "Pivô",
    "pj": 11,
    "gm": 6,
@@ -448,6 +470,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Felipe Mota",
+   "num": 8,
    "pos": "Ala/Fixo",
    "pj": 11,
    "gm": 1,
@@ -456,6 +479,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Victor Gabriel",
+   "num": 4,
    "pos": "Ala",
    "pj": 11,
    "gm": 9,
@@ -463,6 +487,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Gustavo Tubarão",
+   "num": 2,
    "pos": "Pivô",
    "pj": 10,
    "gm": 1,
@@ -470,6 +495,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Kauã Mecenas",
+   "num": 77,
    "pos": "Ala",
    "pj": 10,
    "gm": 4,
@@ -477,6 +503,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Willer",
+   "num": 7,
    "pos": "Pivô",
    "pj": 10,
    "gm": 0,
@@ -485,6 +512,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Gustavinho",
+   "num": 69,
    "pos": "Ala",
    "pj": 9,
    "gm": 2,
@@ -492,6 +520,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Luis Fabiano",
+   "num": 99,
    "pos": "Pivô",
    "pj": 9,
    "gm": 10,
@@ -500,6 +529,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Sobral",
+   "num": 9,
    "pos": "Ala",
    "pj": 9,
    "gm": 0,
@@ -507,6 +537,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Victor Alves",
+   "num": 99,
    "pos": "Ala",
    "pj": 9,
    "gm": 1,
@@ -514,6 +545,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Russo",
+   "num": 15,
    "pos": "Ala",
    "pj": 8,
    "gm": 2,
@@ -522,6 +554,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Gabriel Costa",
+   "num": 99,
    "pos": "Ala",
    "pj": 7,
    "gm": 5,
@@ -530,6 +563,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "João Guilherme",
+   "num": 2,
    "pos": "Ala",
    "pj": 7,
    "gm": 5,
@@ -538,6 +572,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Guilherme Andrade",
+   "num": 7,
    "pos": "Ala",
    "pj": 7,
    "gm": 3,
@@ -545,6 +580,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Biel",
+   "num": 18,
    "pos": "Ala",
    "pj": 6,
    "gm": 0,
@@ -552,6 +588,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Daniel Souza",
+   "num": 5,
    "pos": "Ala",
    "pj": 6,
    "gm": 1,
@@ -560,6 +597,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Davi",
+   "num": 28,
    "pos": "Goleiro",
    "pj": 6,
    "gm": 0,
@@ -567,6 +605,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Marcus Vinicius",
+   "num": 3,
    "pos": "Pivô",
    "pj": 6,
    "gm": 3,
@@ -574,6 +613,7 @@ window.RCA_DATA = {
   },
   {
    "nome": "Ryan",
+   "num": 26,
    "pos": "Ala",
    "pj": 6,
    "gm": 2,

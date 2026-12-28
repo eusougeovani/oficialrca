@@ -55,8 +55,9 @@
     const gols = Object.entries(s.gols).map(([n, v]) => `${link(n)}${v > 1 ? ` (${v})` : ''}`);
     if (s.contra) gols.push(plural(s.contra, 'gol contra', 'gols contra'));
     const linha = (t, v) => v ? `<p><b>${t}:</b> ${v}</p>` : '';
-    return `<details class="sumula"><summary>Súmula</summary>${linha('Gols do RCA', gols.join(', '))}${linha('Cartão amarelo', count(s.am))}${linha('Cartão vermelho', count(s.vm))}${linha('Relacionados', s.rel.map(([num, n]) => `<span>${num} ${link(n)}</span>`).join(', '))}</details>`;
+    return `<details class="sumula"><summary>Súmula</summary>${linha('Gols do RCA', gols.join(', '))}${linha('Cartão amarelo', count(s.am))}${linha('Cartão vermelho', count(s.vm))}${linha('Relacionados', s.rel.map(([, n]) => `<span>${camisa(n)} ${link(n)}</span>`).join(', '))}</details>`;
   };
+  const camisa = n => H.camisa?.[who(n)] ?? '';
   const link = n => `<button type="button" class="name" data-atleta="${slug(who(n))}">${esc(who(n))}</button>`;
   const cname = c => `${c.nome} ${c.cat} ${c.ano}`;
 
@@ -206,6 +207,7 @@
     }
     (c.conf || []).forEach(n => add(n));
     const comissao = c.com ? c.com : c.elenco ? ['Felipe Dias (técnico)', 'Geovani Santos (auxiliar)'] : [...new Set(fotos.flatMap(f => f.comissao || []))];
+    lista.forEach(x => { x.num = camisa(x.nome); });
     const l = [...lista.values()].sort((a, b) => (a.num ? +a.num : 999) - (b.num ? +b.num : 999) || a.nome.localeCompare(b.nome, 'pt-BR'));
     return `<h3>Convocados</h3>${nota && l.length ? `<p class="vazio">${nota}</p>` : ''}
       ${l.length ? `<ul class="squad">${l.map(x => `<li><span>${x.num || '–'}</span>${link(x.nome)}${goleiros.has(slug(x.nome)) ? '<small>goleiro</small>' : ''}</li>`).join('')}</ul>` : '<p class="vazio">Sem registro.</p>'}
@@ -234,10 +236,10 @@
     const v = x => x ?? '–';
     const campos = [[v(pj), 'Jogos'], [v(gm), 'Gols'], [v(ast), 'Assistências'], [a.sum ? am : '–', 'Amarelo'], [a.sum ? vm : '–', 'Vermelho'], [v(mvp), 'MVP']];
     const linhas = [...played.values()].sort((x, y) => x.c.ano - y.c.ano);
-    open(`<div class="perfil">${retrato(k)}<div><h2 tabindex="-1">${esc(a.nome)}</h2>${COMPLETO[k] ? `<p class="modal__sub">${esc(COMPLETO[k])}</p>` : ''}<p class="posicao"><b>Posição:</b> ${esc(g?.pos || posElenco || 'não informada')}</p></div></div>
+    open(`<div class="perfil">${retrato(k)}<div><h2 tabindex="-1">${esc(a.nome)}</h2>${COMPLETO[k] ? `<p class="modal__sub">${esc(COMPLETO[k])}</p>` : ''}<p class="posicao"><b>Posição:</b> ${esc(g?.pos || posElenco || 'não informada')}</p>${camisa(a.nome) ? `<p class="posicao"><b>Camisa:</b> ${camisa(a.nome)}</p>` : ''}</div></div>
       <dl class="ficha">${campos.map(([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('')}</dl>
       <p class="vazio">– significa sem registro. MVP conta as vezes como melhor da partida; cartões vêm das súmulas.</p>
-      <h3>Por competição</h3>${linhas.length ? `<div class="hscroll"><table class="grp comps"><thead><tr><th scope="col">Competição</th><th scope="col">Camisa</th><th scope="col">Jogos</th><th scope="col">Gols</th><th scope="col">Melhor do RCA</th></tr></thead><tbody>${linhas.map(x => `<tr><th scope="row"><button type="button" data-camp="${x.c.id}">${esc(cname(x.c))}</button></th><td>${[...x.num].join(', ') || '–'}</td><td>${x.jogos || '–'}</td><td>${x.gols || '–'}</td><td>${x.mvp ? 'Sim' : '–'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="vazio">Sem registro.</p>'}`, 'a=' + k);
+      <h3>Por competição</h3>${linhas.length ? `<div class="hscroll"><table class="grp comps"><thead><tr><th scope="col">Competição</th><th scope="col">Jogos</th><th scope="col">Gols</th><th scope="col">Melhor do RCA</th></tr></thead><tbody>${linhas.map(x => `<tr><th scope="row"><button type="button" data-camp="${x.c.id}">${esc(cname(x.c))}</button></th><td>${x.jogos || '–'}</td><td>${x.gols || '–'}</td><td>${x.mvp ? 'Sim' : '–'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="vazio">Sem registro.</p>'}`, 'a=' + k);
   }
 
   /* ---------- eventos ---------- */
