@@ -20,11 +20,11 @@ window.RCA_DATA = {
   "canalWhatsApp": ""
  },
  "numeros": {
-  "jogos": 85,
+  "jogos": 86,
   "vitorias": 33,
   "gols": 190,
   "titulos": 1,
-  "aproveitamento": "41,5%"
+  "aproveitamento": "41,1%"
  },
  "jogos": [],
  "noticias": [
