@@ -23,7 +23,7 @@
   const figures = l => `<dl class="figs">${l.map(([v, k]) => `<div><dd>${v}</dd><dt>${k}</dt></div>`).join('')}</dl>`;
 
   /* atletas: une os nomes usados nas súmulas */
-  const ALIAS = { 'amorim': 'Gustavo Amorim', 'jv': 'JV Feitosa', 'silveira': 'Lucas Silveira', 'bessa': 'Ian Bessa', 'gui andrade': 'Guilherme Andrade', 'gui gui': 'João Guilherme', 'gui correia': 'João Guilherme', 'jg correia': 'João Guilherme', 'erick junior': 'Juninho', 'roberto cesar': 'Robertinho', 'amorim': 'Gustavo Amorim', 'ribeirinho': 'Ribeiro', 'rafael': 'Rafael Aguiar', 'adriano rodrigues': 'Adriano', 'argos prado': 'Argos', 'alisson alimito': 'Alisson Ribeiro', 'antonio melquiades': 'Antônio Barbosa', 'kaiky rafael': 'Kaiky Mota', 'luiggi rios': 'Luiggi Gabriel', 'luiggi': 'Luiggi Gabriel', 'miguel': 'Miguel Luiz', 'lobo': 'Rafael Lobo', 'joao victor sales': 'JV Sales', 'daniel portilho': 'Carioca', 'guilherme oliveira': 'Guica', 'igor leonardo': 'Igor' };
+  const ALIAS = { 'amorim': 'Gustavo Amorim', 'jv': 'JV Feitosa', 'silveira': 'Lucas Silveira', 'bessa': 'Ian Bessa', 'gui andrade': 'Guilherme Andrade', 'gui gui': 'João Guilherme', 'gui correia': 'João Guilherme', 'jg correia': 'João Guilherme', 'erick junior': 'Juninho', 'roberto cesar': 'Robertinho', 'amorim': 'Gustavo Amorim', 'ribeirinho': 'Ribeiro', 'rafael': 'Rafael Aguiar', 'adriano rodrigues': 'Adriano', 'argos prado': 'Argos', 'alisson alimito': 'Alisson Ribeiro', 'antonio melquiades': 'Antônio Barbosa', 'kaiky rafael': 'Kaiky Mota', 'luiggi rios': 'Luiggi Gabriel', 'luiggi': 'Luiggi Gabriel', 'miguel': 'Miguel Luiz', 'lobo': 'Rafael Lobo', 'joao victor sales': 'JV Sales', 'daniel portilho': 'Carioca', 'guilherme oliveira': 'Guica', 'igor leonardo': 'Igor', 'matheus menezes': 'Russo' };
   const COMPLETO = { juninho: 'Erick Junior', robertinho: 'Roberto Cesar' };
   const RETRATOS = D.retratos || {};
   const FOTOS = (D.galeria || []).filter(f => f.comp);
@@ -201,10 +201,10 @@
       else {
         c.art.forEach(([n]) => add(n)); if (c.mvp) add(c.mvp);
         fotos.forEach(f => [...f.emPe, ...f.agachados].forEach(n => add(n)));
-        (c.conf || []).forEach(n => add(n));
         nota = 'Lista parcial: atletas com registro nesta competição.';
       }
     }
+    (c.conf || []).forEach(n => add(n));
     const comissao = c.com ? c.com : c.elenco ? ['Felipe Dias (técnico)', 'Geovani Santos (auxiliar)'] : [...new Set(fotos.flatMap(f => f.comissao || []))];
     const l = [...lista.values()].sort((a, b) => (a.num ? +a.num : 999) - (b.num ? +b.num : 999) || a.nome.localeCompare(b.nome, 'pt-BR'));
     return `<h3>Convocados</h3>${nota && l.length ? `<p class="vazio">${nota}</p>` : ''}
