@@ -32,7 +32,7 @@
   const NAV = [
     ['Clube', 'clube', ['clube', 'governanca', 'fotos']],
     ['Equipes', 'equipes', ['equipes', '2022']],
-    ['História', 'estatisticas', ['estatisticas', 'jogador']],
+    ['Estatísticas', 'estatisticas', ['estatisticas', 'jogador']],
     ['Jogos', 'calendario', ['calendario']],
     ['Notícias', 'noticias', ['noticias', 'noticia']],
     ['Apoie', 'patrocinadores', ['patrocinadores']],
@@ -75,7 +75,7 @@
         <p class="logos-title">Parceiros</p>${logos(D.parceiros)}
         <div class="footer__cols">
           ${col('Clube', [['', 'Início'], ['clube', 'O clube'], ['governanca', 'Transparência'], ['contato', 'Contato']])}
-          ${col('Futebol', [['equipes', 'Equipes'], ['calendario', 'Jogos'], ['estatisticas', 'História e números'], ['2022', 'Campeões de 2022']])}
+          ${col('Futebol', [['equipes', 'Equipes'], ['calendario', 'Jogos'], ['estatisticas', 'Estatísticas'], ['2022', 'Campeões de 2022']])}
           ${col('Acompanhe', [['noticias', 'Notícias'], ['fotos', 'Fotos']])}
           ${col('Participe', [['seja-rca', 'Quero jogar'], ['patrocinadores', 'Apoie o RCA'], ['loja', 'Loja']])}
         </div>

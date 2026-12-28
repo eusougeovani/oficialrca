@@ -1,4 +1,4 @@
-/* Página "História e números": tudo é calculado a partir de historico.js e data.js */
+/* Página "Estatísticas": tudo é calculado a partir de historico.js e data.js */
 (() => {
   'use strict';
   const H = window.RCA_HIST, D = window.RCA_DATA, root = document.getElementById('hist');
