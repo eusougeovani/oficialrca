@@ -23,7 +23,7 @@
   const figures = l => `<dl class="figs">${l.map(([v, k]) => `<div><dd>${v}</dd><dt>${k}</dt></div>`).join('')}</dl>`;
 
   /* atletas: une os nomes usados nas súmulas */
-  const ALIAS = { 'amorim': 'Gustavo Amorim', 'jv': 'JV Feitosa', 'silveira': 'Lucas Silveira', 'bessa': 'Ian Bessa', 'gui andrade': 'Guilherme Andrade', 'gui gui': 'João Guilherme', 'gui correia': 'João Guilherme', 'jg correia': 'João Guilherme', 'erick junior': 'Juninho', 'roberto cesar': 'Robertinho', 'amorim': 'Gustavo Amorim', 'ribeirinho': 'Ribeiro', 'rafael': 'Rafael Aguiar', 'adriano rodrigues': 'Adriano', 'argos prado': 'Argos', 'alisson alimito': 'Alisson Ribeiro', 'antonio melquiades': 'Antônio Barbosa', 'kaiky rafael': 'Kaiky Mota', 'luiggi rios': 'Luiggi Gabriel', 'luiggi': 'Luiggi Gabriel', 'miguel': 'Miguel Luiz', 'lobo': 'Rafael Lobo', 'joao victor sales': 'JV Sales' };
+  const ALIAS = { 'amorim': 'Gustavo Amorim', 'jv': 'JV Feitosa', 'silveira': 'Lucas Silveira', 'bessa': 'Ian Bessa', 'gui andrade': 'Guilherme Andrade', 'gui gui': 'João Guilherme', 'gui correia': 'João Guilherme', 'jg correia': 'João Guilherme', 'erick junior': 'Juninho', 'roberto cesar': 'Robertinho', 'amorim': 'Gustavo Amorim', 'ribeirinho': 'Ribeiro', 'rafael': 'Rafael Aguiar', 'adriano rodrigues': 'Adriano', 'argos prado': 'Argos', 'alisson alimito': 'Alisson Ribeiro', 'antonio melquiades': 'Antônio Barbosa', 'kaiky rafael': 'Kaiky Mota', 'luiggi rios': 'Luiggi Gabriel', 'luiggi': 'Luiggi Gabriel', 'miguel': 'Miguel Luiz', 'lobo': 'Rafael Lobo', 'joao victor sales': 'JV Sales', 'daniel portilho': 'Carioca', 'guilherme oliveira': 'Guica', 'igor leonardo': 'Igor' };
   const COMPLETO = { juninho: 'Erick Junior', robertinho: 'Roberto Cesar' };
   const RETRATOS = D.retratos || {};
   const FOTOS = (D.galeria || []).filter(f => f.comp);
@@ -38,6 +38,7 @@
     (c.elenco || []).forEach(([pos, s]) => s.split(', ').forEach(x => { const [num, ...n] = x.split(' '); athlete(n.join(' ')).elenco.push([c, num, pos.replace(/s$/, '')]); }));
   });
   H.camp.forEach(c => (c.conv || []).forEach(([num, n, gol]) => { const a = athlete(n); a.elenco.push([c, num, gol ? 'Goleiro' : '']); }));
+  H.camp.forEach(c => (c.conf || []).forEach(n => athlete(n).elenco.push([c, '', ''])));
   Object.entries(H.atletas).forEach(([n, v]) => { athlete(n).pdf = v; });
   FOTOS.forEach(f => [...f.emPe, ...f.agachados].forEach(athlete));
   const SUM = window.RCA_SUMULAS || {};
@@ -200,6 +201,7 @@
       else {
         c.art.forEach(([n]) => add(n)); if (c.mvp) add(c.mvp);
         fotos.forEach(f => [...f.emPe, ...f.agachados].forEach(n => add(n)));
+        (c.conf || []).forEach(n => add(n));
         nota = 'Lista parcial: atletas com registro nesta competição.';
       }
     }
@@ -226,6 +228,8 @@
       am += s.am; vm += s.vm;
     });
     FOTOS.filter(f => [...f.emPe, ...f.agachados].some(n => slug(who(n)) === k)).forEach(f => { const c = H.camp.find(c => c.id === f.comp); if (c && !c.conv) row(c); });
+    /* jogos por competição já distribuídos (ver build/part.py) */
+    Object.entries(H.jg?.[a.nome] || {}).forEach(([id, n]) => { row(H.camp.find(c => c.id === id)).jogos = n; });
     const posElenco = a.elenco.map(e => e[2]).find(p => p && p !== 'Inscrito');
     const v = x => x ?? '–';
     const campos = [[v(pj), 'Jogos'], [v(gm), 'Gols'], [v(ast), 'Assistências'], [a.sum ? am : '–', 'Amarelo'], [a.sum ? vm : '–', 'Vermelho'], [v(mvp), 'MVP']];
