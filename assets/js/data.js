@@ -1302,6 +1302,18 @@ window.RCA_DATA = {
       "ativo": true
     },
     {
+      "nome": "Federação de Sergipe de Futebol 7 (FSF7)",
+      "logo": "images/federacoes/fsf7.webp",
+      "url": "",
+      "ativo": true
+    },
+    {
+      "nome": "Federação das Escolinhas de Futebol (FEF)",
+      "logo": "images/federacoes/fef.webp",
+      "url": "",
+      "ativo": true
+    },
+    {
       "nome": "Confederação Brasileira de Futebol 7 (CBF7)",
       "logo": "images/federacoes/cbf7.webp",
       "url": "",
@@ -1336,6 +1348,7 @@ window.RCA_DATA = {
     "grandprix-s14-2023": "grandprix",
     "aracajucup-s20-2023": "aracaju-cup",
     "botelhocup-2023": "botelho-cup",
-    "tvatalaia-2023": "tv-atalaia"
+    "tvatalaia-2023": "tv-atalaia",
+    "sergipano-s20-2023": "fef"
   }
 };
