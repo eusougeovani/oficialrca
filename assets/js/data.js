@@ -1287,5 +1287,55 @@ window.RCA_DATA = {
   "ultimoJogo": {
     "competicao": "redegol-s16-2023",
     "jogo": 3
+  },
+  "filiacoes": [
+    {
+      "nome": "Federação Sergipana de Futsal (FSFS)",
+      "logo": "images/federacoes/fsfs.webp",
+      "url": "",
+      "ativo": true
+    },
+    {
+      "nome": "Federação Sergipana de Fut7 (FSEFUT7)",
+      "logo": "images/federacoes/fsefut7.webp",
+      "url": "",
+      "ativo": true
+    },
+    {
+      "nome": "Confederação Brasileira de Futebol 7 (CBF7)",
+      "logo": "images/federacoes/cbf7.webp",
+      "url": "",
+      "ativo": true
+    },
+    {
+      "nome": "Confederação Brasileira de Futsal (CBFS)",
+      "logo": "images/federacoes/cbfs.webp",
+      "url": "",
+      "ativo": false
+    },
+    {
+      "nome": "Federação Sergipana de Futebol (FSF)",
+      "logo": "images/federacoes/fsf.webp",
+      "url": "",
+      "ativo": false
+    }
+  ],
+  "emblemas": {
+    "futsal-s16-2022": "futsal2022-s16",
+    "futsal-s17-2022": "futsal2022",
+    "futsal-s16-2023": "futsal2023",
+    "futsal-s17-2023": "futsal2023",
+    "futsal-s18-2023": "futsal2023",
+    "futsal-s19-2023": "futsal2023",
+    "redegol-s16-2022": "redegol",
+    "redegol-s18-2022": "redegol",
+    "redegol-s16-2023": "redegol",
+    "redegol-brasil-s17-2023": "redegol-brasil",
+    "sergipano-s17-2023": "fsefut7-bases",
+    "brasileiro-s17-2023": "brasileiro",
+    "grandprix-s14-2023": "grandprix",
+    "aracajucup-s20-2023": "aracaju-cup",
+    "botelhocup-2023": "botelho-cup",
+    "tvatalaia-2023": "tv-atalaia"
   }
 };

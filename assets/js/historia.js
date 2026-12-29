@@ -166,7 +166,7 @@
   }
   /* emblema da competição, quando temos o oficial */
   const emblema = c => {
-    const n = c.id.startsWith('futsal-') ? `futsal${c.ano}` : c.id.startsWith('sergipano-') ? 'fsefut7' : c.id.startsWith('redegol-brasil') ? 'redegol-brasil' : c.id.startsWith('redegol-') ? 'redegol' : c.id.startsWith('brasileiro-') ? 'brasileiro' : '';
+    const n = window.RCA_DATA?.emblemas?.[c.id];
     return n ? `<img class="emblema" src="images/competicoes/${n}.webp" alt="" loading="lazy">` : '';
   };
   const head = (title, sub) => `<h2 tabindex="-1">${esc(title)}</h2><p class="modal__sub">${esc(sub)}</p>`;

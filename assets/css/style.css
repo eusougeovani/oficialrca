@@ -441,3 +441,12 @@ dialog:has(.quem:not(:empty)) img{max-height:58vh}
 @media(max-width:1100px){.wiki{grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"toc toc" "text box"}.wiki__toc{position:static;max-height:none}.wiki__toc ol{columns:3}}
 @media(max-width:900px){.wiki{grid-template-columns:minmax(0,1fr);grid-template-areas:"box" "toc" "text";gap:22px}.wiki__toc ol{columns:2}.feito{grid-template-columns:1fr}}
 @media(max-width:640px){.central__grid,.wiki__two{grid-template-columns:1fr}.feito__jogos li{grid-template-columns:34px 1fr}.feito__jogos b{grid-column:2;text-align:left}}
+
+/* emblemas das competições e filiações */
+.emb{display:inline-block;width:40px;height:40px;object-fit:contain;vertical-align:middle;margin-right:10px;flex:none}
+.mc__c .emb{float:left}
+.feito .emb{display:block;width:96px;height:96px;margin:0 0 12px}
+.logos--fed{gap:14px}
+.logos--fed a,.logos--fed div{width:96px;height:96px;background:#fff;border-radius:4px;padding:10px}
+.logos--fed img{width:76px;height:76px;max-height:76px;object-fit:contain}
+.wiki__text figure.is-logo img{width:180px;aspect-ratio:auto;object-fit:contain}

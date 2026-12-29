@@ -72,6 +72,8 @@
         <div class="footer__name"><a href="${home}"><strong>Real Clube<br>Atlético</strong></a>${social()}</div>
         <p class="logos-title">Patrocinadores</p>${logos(D.patrocinadores)}
         <p class="logos-title">Parceiros</p>${logos(D.parceiros)}
+        ${(D.filiacoes || []).some(f => f.ativo) ? `<p class="logos-title">Filiações</p><div class="logos logos--fed">${D.filiacoes.filter(f => f.ativo).map(f => { const t = f.url ? 'a' : 'div';
+          return `<${t} ${f.url ? `href="${esc(f.url)}" ${ext}` : ''} title="${esc(f.nome)}"><img src="${asset(f.logo)}" alt="${esc(f.nome)}" loading="lazy" width="76" height="76"></${t}>`; }).join('')}</div>` : ''}
         <div class="footer__cols">
           ${MENU.map(([t, list]) => col(t, visible(list))).join('')}
         </div>

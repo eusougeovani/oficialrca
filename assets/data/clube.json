@@ -45,6 +45,10 @@
         "Futsal, Fut7 e Futebol"
       ],
       [
+        "Filiações",
+        "FSFS, FSEFUT7 e CBF7"
+      ],
+      [
         "Lema",
         "Respeito, Comunhão e Ambição"
       ],
@@ -83,7 +87,12 @@
           "titulo": "2019: O nascimento de um sonho",
           "paragrafos": [
             "Em setembro, em Aracaju, os irmãos Geovani Santos e Joaquim de França fundam o clube para disputar o BrasileirãoAJU de Futebol 7. Com sete jogadores, chega às semifinais do Sub-14 e do Sub-18."
-          ]
+          ],
+          "imagem": {
+            "arquivo": "images/competicoes/brasileirao-aju.webp",
+            "legenda": "BrasileirãoAJU, a primeira competição do clube",
+            "logo": true
+          }
         },
         {
           "titulo": "2020–21: Resiliência na pandemia",

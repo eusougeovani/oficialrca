@@ -32,7 +32,7 @@
     }
   };
 
-  const corpo = s => `${s.imagem ? `<figure><img src="${esc(s.imagem.arquivo)}" alt="" loading="lazy"><figcaption>${esc(s.imagem.legenda)}</figcaption></figure>` : ''}
+  const corpo = s => `${s.imagem ? `<figure${s.imagem.logo ? ' class="is-logo"' : ''}><img src="${esc(s.imagem.arquivo)}" alt="" loading="lazy"><figcaption>${esc(s.imagem.legenda)}</figcaption></figure>` : ''}
     ${ps(s.paragrafos)}${s.lista ? `<ul class="wiki__list">${s.lista.map(i => `<li>${md(i)}</li>`).join('')}</ul>` : ''}
     ${s.tabela ? table(s.tabela.colunas, s.tabela.linhas.map(r => r.map(md))) : ''}${s.auto && H && AUTO[s.auto] ? AUTO[s.auto]() : ''}
     ${(s.subsecoes || []).map(x => `<h3>${esc(x.titulo)}</h3>${corpo(x)}`).join('')}`;

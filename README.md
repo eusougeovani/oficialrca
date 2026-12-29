@@ -98,6 +98,7 @@ Acesse `http://localhost:8000`.
 | Página O Clube, ficha e diretoria | `assets/data/clube.json` |
 | Jogos, notícias, elenco, patrocinadores, fotos, loja | `assets/js/data.js` |
 | Texto completo de uma notícia | `assets/js/articles.js` |
+| Filiações do rodapé e emblema de cada competição | `assets/js/data.js` (`filiacoes` e `emblemas`) |
 | Competições, resultados e marcas dos atletas | `assets/js/historico.js` |
 | Detalhes de cada partida | `assets/js/sumulas.js` |
 

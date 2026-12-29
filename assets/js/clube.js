@@ -13,6 +13,7 @@
   const RES = { V: 'Vitória', E: 'Empate', D: 'Derrota' };
   const res = j => j.wo || (j.p > j.c ? 'V' : j.p < j.c ? 'D' : 'E');
   const cname = c => `${c.nome} ${c.cat} ${c.ano}`;
+  const emb = c => D.emblemas?.[c.id] ? `<img class="emb" src="${P}images/competicoes/${D.emblemas[c.id]}.webp" alt="" loading="lazy">` : '';
   const stats = (p) => `${P}estatisticas.html${p}`;
   const camps = () => [...H.camp].reverse().sort((a, b) => b.ano - a.ano);
   const crest = id => H.adv[id].e ? `<img src="${P}images/escudos/${id}.webp" alt="" loading="lazy" width="44" height="44">` : `<span class="crest-t" aria-hidden="true">${esc(H.adv[id].n[0])}</span>`;
@@ -60,7 +61,7 @@
     const feito = meus.filter(x => x.placar != null).pop();
     const u = D.ultimoJogo, c = H.camp.find(x => x.id === u?.competicao), g = c?.jogos[u.jogo];
     if (feito) ultimo = `<div class="mc">${agendado(feito, feito.placar)}</div>`;
-    else if (g) ultimo = `<a class="mc" href="${stats('#c=' + c.id)}"><span class="mc__c">${esc(cname(c))}</span><span class="mc__f">${esc(g.f)}${g.d ? `, ${esc(g.d)}/${c.ano}` : ''}</span>
+    else if (g) ultimo = `<a class="mc" href="${stats('#c=' + c.id)}"><span class="mc__c">${emb(c)}${esc(cname(c))}</span><span class="mc__f">${esc(g.f)}${g.d ? `, ${esc(g.d)}/${c.ano}` : ''}</span>
       <span class="mc__s"><span>${logo}RCA</span><b>${g.wo ? 'W.O.' : `${g.p} x ${g.c}`}</b><span>${crest(g.o)}${esc(H.adv[g.o].n)}</span></span><span class="mc__r mc__r--${res(g)}">${RES[res(g)]}</span></a>`;
     const p = meus.find(x => x.placar == null && x.data >= hoje);
     const proximo = p ? `<div class="mc">${agendado(p, 'x')}</div>` : `<div class="mc mc--vazio"><p><b>Aguardando definição do calendário</b>A data do próximo jogo aparece aqui assim que for confirmada.</p></div>`;
@@ -113,7 +114,7 @@
   R.trophies = el => {
     el.innerHTML = feitos().map(c => `<article class="feito" id="${c.id}">
       ${c.foto ? `<img class="photo" src="images/times/${c.foto}.webp" alt="Time do RCA na ${esc(cname(c))}" loading="lazy">` : ''}
-      <div><h2>${esc(c.pos)}</h2><h3>${esc(cname(c))}</h3>
+      <div>${emb(c)}<h2>${esc(c.pos)}</h2><h3>${esc(cname(c))}</h3>
       <ul class="feito__jogos">${c.jogos.map(j => `<li><span class="mc__r mc__r--${res(j)}" title="${RES[res(j)]}">${res(j)}</span><span>${esc(j.f)}</span><b>RCA ${j.wo ? 'W.O.' : `${j.p} x ${j.c}`} ${esc(H.adv[j.o].n)}</b></li>`).join('')}</ul>
       ${c.premios ? `<p><b>Premiações:</b> ${c.premios.map(esc).join('; ')}.</p>` : ''}
       ${c.mvp ? `<p><b>Melhor do RCA na competição:</b> ${esc(c.mvp)}.</p>` : ''}
@@ -141,7 +142,7 @@
     el.innerHTML = chips(MODS, '', 'Modalidade') + chips([['', 'Todos os anos'], ...anos.map(a => [String(a), a])], '', 'Ano') + '<div></div>';
     const out = el.lastElementChild;
     const draw = () => {
-      out.innerHTML = camps().filter(c => (!s.Modalidade || c.m === s.Modalidade) && (!s.Ano || String(c.ano) === s.Ano)).map((c, i) => `<details class="res" ${i ? '' : 'open'}><summary><span>${esc(cname(c))}</span><small>${esc(c.pos)}, ${n(c.jogos.length, 'jogo', 'jogos')}</small></summary>
+      out.innerHTML = camps().filter(c => (!s.Modalidade || c.m === s.Modalidade) && (!s.Ano || String(c.ano) === s.Ano)).map((c, i) => `<details class="res" ${i ? '' : 'open'}><summary><span>${emb(c)}${esc(cname(c))}</span><small>${esc(c.pos)}, ${n(c.jogos.length, 'jogo', 'jogos')}</small></summary>
         <ul>${c.jogos.map(j => `<li><span class="mc__r mc__r--${res(j)}" title="${RES[res(j)]}">${res(j)}</span><span class="res__f">${esc(j.f)}${j.d ? ', ' + esc(j.d) : ''}</span><span class="res__s">RCA <b>${j.wo ? 'W.O.' : `${j.p} x ${j.c}`}</b> ${esc(H.adv[j.o].n)}</span></li>`).join('')}</ul>
         <p><a class="more" href="${stats('#c=' + c.id)}">Ver gols e convocados</a></p></details>`).join('') || '<p class="note">Nenhuma competição com esse filtro.</p>';
     };
