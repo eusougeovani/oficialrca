@@ -29,23 +29,23 @@
   const chips = (list, active = list[0]) => list.map(c => `<button type="button" class="chip" data-v="${esc(c)}" aria-pressed="${c === active}">${esc(c)}</button>`).join('');
 
   /* ---------- cabeçalho e rodapé ---------- */
-  const NAV = [
-    ['Clube', 'clube', ['clube', 'governanca', 'fotos']],
-    ['Equipes', 'equipes', ['equipes', '2022']],
-    ['Estatísticas', 'estatisticas', ['estatisticas', 'jogador']],
-    ['Jogos', 'calendario', ['calendario']],
-    ['Notícias', 'noticias', ['noticias', 'noticia']],
-    ['Apoie', 'patrocinadores', ['patrocinadores']],
-    ['Loja', 'loja', ['loja']],
-    ['Contato', 'contato', ['contato']]
+  const MENU = [
+    ['Clube', [['clube', 'O clube'], ['historia', 'História'], ['comissao', 'Comissão técnica'], ['governanca', 'Transparência']]],
+    ['Futebol', [['atletas', 'Atletas', ['jogador']], ['equipes', 'Equipes'], ['calendario', 'Jogos e resultados'], ['estatisticas', 'Estatísticas'], ['titulos', 'Títulos', ['2022']]]],
+    ['Mídia', [['noticias', 'Notícias', ['noticia']], ['fotos', 'Fotos'], ['tv', 'TV RCA']]],
+    ['Participe', [['seja-rca', 'Quero jogar'], ['patrocinadores', 'Apoie o RCA'], ['loja', 'Loja'], ['contato', 'Contato']]]
   ];
   const hasShop = () => (D.loja?.produtos || []).some(p => p.ativo !== false);   // Loja só entra no menu com produto ativo
   const social = () => `<div class="social">${['instagram', 'tiktok', 'youtube', 'threads'].map(n =>
     `<a href="${D.clube.social[n]}" ${ext} aria-label="${n}">${icon(n)}</a>`).join('')}<a href="${wa()}" ${ext} aria-label="WhatsApp">${icon('whatsapp')}</a></div>`;
 
   function layout() {
-    const links = NAV.filter(n => n[1] !== 'loja' || hasShop()).map(([t, p, ids]) =>
-      `<li><a href="${pg(p)}" ${ids.includes(PAGE) ? 'aria-current="page"' : ''}>${t}</a></li>`).join('');
+    const visible = list => list.filter(([p]) => p !== 'loja' || hasShop());
+    const links = MENU.map(([t, list], i) => {
+      const on = list.some(([p, , alias = []]) => p === PAGE || alias.includes(PAGE));
+      return `<li class="nav__group"><button type="button" aria-expanded="false" aria-controls="sub${i}" ${on ? 'data-on' : ''}>${t}</button><ul class="nav__sub" id="sub${i}">${visible(list).map(([p, l, alias = []]) =>
+        `<li><a href="${pg(p)}" ${p === PAGE || alias.includes(PAGE) ? 'aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></li>`;
+    }).join('');
     body.insertAdjacentHTML('afterbegin', `
       <a class="skip" href="#main">Pular para o conteúdo</a>
       <header class="header" id="header">
@@ -56,8 +56,7 @@
           <a class="btn btn--orange btn--sm" href="${pg('seja-rca')}">Quero jogar</a>
           <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">${icon('menu')}</button>
         </div></div>
-        <nav class="header__nav" id="menu" aria-label="Principal"><ul class="wrap nav">${links}
-          <li class="nav__extra"><a href="${pg('seja-rca')}">Quero jogar</a></li></ul></nav>
+        <nav class="header__nav" id="menu" aria-label="Principal"><ul class="wrap nav">${links}</ul></nav>
       </header>`);
 
     const col = (t, list) => `<div><h4>${t}</h4><ul>${list.map(([p, l]) => `<li><a href="${p ? pg(p) : home}">${l}</a></li>`).join('')}</ul></div>`;
@@ -70,20 +69,27 @@
         <small>${D.clube.canalWhatsApp ? 'Você será levado ao canal do RCA no WhatsApp.' : 'Abre uma conversa com o clube para confirmar sua entrada.'}</small></form>
       </div></section>
       <footer class="footer"><div class="wrap">
-        <div class="footer__name"><strong>Real Clube<br>Atlético</strong>${social()}</div>
+        <div class="footer__name"><a href="${home}"><strong>Real Clube<br>Atlético</strong></a>${social()}</div>
         <p class="logos-title">Patrocinadores</p>${logos(D.patrocinadores)}
         <p class="logos-title">Parceiros</p>${logos(D.parceiros)}
         <div class="footer__cols">
-          ${col('Clube', [['', 'Início'], ['clube', 'O clube'], ['governanca', 'Transparência'], ['contato', 'Contato']])}
-          ${col('Futebol', [['equipes', 'Equipes'], ['calendario', 'Jogos'], ['estatisticas', 'Estatísticas'], ['2022', 'Campeões de 2022']])}
-          ${col('Acompanhe', [['noticias', 'Notícias'], ['fotos', 'Fotos']])}
-          ${col('Participe', [['seja-rca', 'Quero jogar'], ['patrocinadores', 'Apoie o RCA'], ['loja', 'Loja']])}
+          ${MENU.map(([t, list]) => col(t, visible(list))).join('')}
         </div>
         <div class="footer__end"><span>© ${new Date().getFullYear()} Real Clube Atlético, Aracaju/SE. ${esc(D.clube.lema)}.</span>
           <span>Desenvolvido por <a href="https://eusougeovani.vercel.app/" ${ext}>GeoCODE Programmer</a></span></div>
       </div></footer>`);
 
     const header = $('#header'), burger = $('.burger');
+    const groups = $$('.nav__group > button');
+    const open = b => groups.forEach(x => x.setAttribute('aria-expanded', x === b));
+    groups.forEach(b => {
+      b.addEventListener('click', e => open(e.pointerType !== 'mouse' && b.getAttribute('aria-expanded') === 'true' ? null : b));
+      b.parentNode.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(b); });
+      b.parentNode.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') open(null); });
+      b.parentNode.addEventListener('focusout', e => { if (!b.parentNode.contains(e.relatedTarget)) b.setAttribute('aria-expanded', false); });
+    });
+    document.addEventListener('keydown', e => { const g = e.key === 'Escape' && groups.find(x => x.getAttribute('aria-expanded') === 'true'); if (g) { open(null); g.focus(); } });
+    document.addEventListener('click', e => { if (!e.target.closest('.nav__group')) open(null); });
     const menu = on => { header.classList.toggle('open', on); burger.setAttribute('aria-expanded', on); burger.setAttribute('aria-label', on ? 'Fechar menu' : 'Abrir menu'); burger.innerHTML = icon(on ? 'close' : 'menu'); };
     burger.addEventListener('click', () => menu(!header.classList.contains('open')));
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && header.classList.contains('open')) { menu(false); burger.focus(); } });

@@ -23,13 +23,16 @@
 <body data-root="../" data-page="calendario">
 <main id="main">
 <section class="title"><div class="wrap"><h1>Jogos</h1><p>Agenda, resultados e tabela do RCA.</p></div><img class="title__mark" src="images/marca.png" alt=""></section>
-<nav class="subnav" aria-label="Nesta página"><div class="wrap"><a href="#agenda">Agenda</a><a href="#tabela">Classificação</a><a href="#transmissao">Onde assistir</a></div></nav>
-<section class="section " id="agenda"><div class="wrap"><div class="head"><div><h2>Agenda e resultados</h2></div></div><div data-render="matches"></div></div></section>
+<nav class="subnav" aria-label="Nesta página"><div class="wrap"><a href="#agenda">Agenda</a><a href="#resultados">Resultados</a><a href="#tabela">Classificação</a><a href="#transmissao">Onde assistir</a></div></nav>
+<section class="section " id="agenda"><div class="wrap"><div class="head"><div><h2>Agenda</h2></div></div><div data-render="matches"></div></div></section>
+<section class="section " id="resultados"><div class="wrap"><div class="head"><div><h2>Resultados</h2><p>Todos os jogos disputados, por competição.</p></div></div><div data-club="results"></div></div></section>
 <section class="section section--mist" id="tabela"><div class="wrap"><div class="head"><div><h2>Classificação</h2></div></div><div data-render="standings"></div></div></section>
 <section class="section " id="transmissao"><div class="wrap"><div class="head"><div><h2>Onde assistir</h2><p>O clube transmite os jogos nas próprias redes.</p></div></div><div class="row"><a class="btn btn--navy" href="https://www.instagram.com/oficialrca/" target="_blank" rel="noopener">Instagram</a><a class="btn btn--navy" href="https://www.tiktok.com/@oficialrca" target="_blank" rel="noopener">TikTok</a><a class="btn btn--navy" href="https://www.youtube.com/@oficialrca" target="_blank" rel="noopener">YouTube</a></div></div></section>
 
 </main>
 <script src="../assets/js/data.js"></script>
 <script src="../assets/js/app.js"></script>
+<script src="../assets/js/historico.js"></script>
+<script src="../assets/js/clube.js"></script>
 </body>
 </html>
