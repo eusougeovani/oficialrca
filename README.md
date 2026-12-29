@@ -1,64 +1,171 @@
-# RCA · Real Clube Atlético — site oficial
+# Real Clube Atlético (RCA) · Site oficial
 
-Site institucional do Real Clube Atlético (futsal, fut7 e feminino · Aracaju/SE).
-HTML5 + CSS3 + JavaScript ES6+ puro, sem build. Publicação estática (Vercel).
+Site institucional do **Real Clube Atlético**, projeto de Aracaju/SE, fundado em 2019, que dá a jovens a oportunidade de disputar Futsal, Fut7 e Futebol, no masculino e no feminino.
 
-## Estrutura
+O site apresenta o clube a atletas, famílias, torcedores e possíveis apoiadores, e reúne o histórico de competições, atletas e conquistas.
 
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript_ES6+-F7DF1E?logo=javascript&logoColor=black)
+![PWA](https://img.shields.io/badge/PWA-instal%C3%A1vel-5A0FC8)
+![Vercel](https://img.shields.io/badge/deploy-Vercel-000000?logo=vercel&logoColor=white)
+
+## Sumário
+
+- [Funcionalidades](#funcionalidades)
+- [Tecnologias](#tecnologias)
+- [Como rodar localmente](#como-rodar-localmente)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Como atualizar o conteúdo](#como-atualizar-o-conteúdo)
+- [Publicação](#publicação)
+- [Privacidade dos atletas](#privacidade-dos-atletas)
+- [Créditos e direitos](#créditos-e-direitos)
+
+## Funcionalidades
+
+- **Central de jogos** com o último jogo e o próximo agendado.
+- **Atletas** com busca, filtro por modalidade, ordenação e ficha individual.
+- **Estatísticas** interativas por competição, atleta e adversário.
+- **Títulos**, comissão técnica e todos os resultados por temporada.
+- **O Clube** em formato de enciclopédia, editável por um arquivo JSON.
+- **Notícias, fotos e vídeos** (TV RCA).
+- **Participação:** inscrição de atletas, apoio, contato e loja com pedido pelo WhatsApp.
+- **PWA:** pode ser instalado no celular e tem cache para uso offline básico.
+- Layout responsivo, para computador e celular.
+
+## Tecnologias
+
+| Camada | Escolha |
+|---|---|
+| Interface | HTML5, CSS3 e JavaScript ES6+, sem frameworks |
+| Dados | Arquivos `.js` e `.json` versionados no repositório |
+| Tipografia | Archivo, hospedada no próprio site |
+| Hospedagem | Vercel (site estático) |
+
+Não há etapa de build nem dependências para instalar.
+
+## Como rodar localmente
+
+O projeto precisa ser servido por HTTP. Abrir o `index.html` direto do computador não carrega a página **O Clube**, que lê um arquivo JSON.
+
+```bash
+git clone https://github.com/eusougeovani/oficialrca.git
+cd oficialrca
+python3 -m http.server 8000
 ```
-index.html              Home
-pages/equipes.html      Futsal, Fut7 e Futebol (masculino e feminino)
-pages/seja-rca.html     Inscrição ("Quero jogar")
-pages/calendario.html   Agenda, classificação e onde assistir
-pages/clube.html        Projeto, história, diretoria, símbolos e hino
-pages/estatisticas.html Atletas, títulos, campanhas e recordes
-pages/*.html            Notícias, apoio, contato, transparência, fotos, loja
-assets/css/style.css    Design system único
-assets/js/data.js       Dados editáveis
-assets/js/app.js        Cabeçalho, rodapé e renderização
-assets/fonts/           Archivo (hospedada no próprio site)
-vercel.json             Redireciona os endereços antigos para as páginas novas
+
+Acesse `http://localhost:8000`.
+
+> Os redirecionamentos do `vercel.json` não são aplicados pelo servidor local. Para testá-los, use `vercel dev` ou uma publicação de pré-visualização.
+
+## Estrutura do projeto
+
+```text
+.
+├── index.html               Página inicial
+├── 404.html                 Página não encontrada
+├── pages/                   Páginas internas
+│   ├── clube.html           História, símbolos, números e diretoria
+│   ├── atletas.html         Lista de atletas
+│   ├── estatisticas.html    Estatísticas interativas
+│   ├── titulos.html         Conquistas
+│   ├── calendario.html      Agenda, resultados e classificação
+│   ├── ...                  Notícias, fotos, TV, apoio, contato, loja etc.
+│   ├── images/              Escudos, fotos, atletas e patrocinadores
+│   └── videos/              Gols e capas dos vídeos
+├── assets/
+│   ├── css/                 style.css (design system) e historia.css
+│   ├── data/clube.json      Conteúdo da página O Clube
+│   ├── fonts/               Archivo
+│   └── js/
+│       ├── data.js          Dados gerais do site
+│       ├── articles.js      Texto das notícias
+│       ├── historico.js     Competições, jogos e marcas
+│       ├── sumulas.js       Relacionados, gols e cartões por partida
+│       ├── app.js           Cabeçalho, menu, rodapé e blocos comuns
+│       ├── clube.js         Central de jogos, atletas, títulos e comissão
+│       ├── historia.js      Página de estatísticas
+│       └── wiki.js          Página O Clube
+├── sw.js · manifest.json    PWA
+├── sitemap.xml · robots.txt SEO
+└── vercel.json              Cache e redirecionamentos
 ```
 
-## Como atualizar (tudo em `assets/js/data.js`)
+## Como atualizar o conteúdo
 
-- **Jogos:** adicione em `jogos` →
-  `{ campeonato:'Super7 Sergipe', data:'2026-04-12', hora:'16h', casa:'RCA', fora:'Adversário', local:'Ginásio X', placar:'3 × 1' }` (omita `placar` para jogo futuro).
-- **Elenco:** `elenco.futsal | fut7 | futebol` → `masculino` ou `feminino` →
-  `{ num:10, nome:'Fulano', pos:'Ala', capitao:false, foto:'images/jogadores/fulano.jpg' }`.
-  `{ num:10, nome:'Fulano', pos:'Ala', gols:0, jogos:0, capitao:false }`.
-- **Notícias:** adicione o item em `noticias` e o texto (HTML) em `articles.js` com a mesma chave `id`. Foto em `pages/images/news/`.
-- **Diretoria:** preencha `nome` nos cargos de `diretoria`.
-- **Documentos de governança:** coloque o PDF em `pages/docs/` e informe o caminho em `arquivo` (ex.: `"docs/estatuto.pdf"`).
-- **Patrocinadores:** logo em `pages/images/patrocinio/` + item em `patrocinadores`/`parceiros`.
-- **Fotos:** itens em `galeria`.
+| Para alterar | Edite |
+|---|---|
+| Página O Clube, ficha e diretoria | `assets/data/clube.json` |
+| Jogos, notícias, elenco, patrocinadores, fotos, loja | `assets/js/data.js` |
+| Texto completo de uma notícia | `assets/js/articles.js` |
+| Competições, resultados e marcas dos atletas | `assets/js/historico.js` |
+| Detalhes de cada partida | `assets/js/sumulas.js` |
 
-## Novos módulos (2027)
+### Agendar um jogo
 
-Tudo é configurado em `assets/js/data.js`.
+Em `data.js`, adicione um item à lista `jogos`:
 
-- **Calendário 2027:** `calendario2027` → `{ nome:'Sergipano Fut7', mes:'Abril', mod:'Fut7', status:'confirmado' }`. Vazio = aviso “calendário em definição”.
-- **Classificação:** `classificacao` → `{ competicao:'Sergipano Fut7 2027', atualizado:'2027-05-10', tabela:[{time:'RCA',v:3,e:1,d:0,gp:10,gc:3}], artilheiros:[{nome:'Fulano',time:'RCA',gols:5}] }`. Pontos, jogos e saldo são calculados sozinhos, e a linha do RCA fica destacada.
-- **Loja (pedido pelo WhatsApp):** `loja.produtos` →
-  `{ id:'camisa-titular', ativo:true, nome:'Camisa Titular', preco:149.9, categoria:'Uniformes', descricao:'Laranja oficial', tamanhos:['P','M','G','GG'], imagem:'images/loja/camisa.jpg', esgotado:false }`.
-  Já existem 10 produtos modelo com `ativo:false` (ocultos): preencha `preco`, coloque a foto em `pages/images/loja/` e mude para `ativo:true`.
-  `id` precisa ser único; `preco: null` mostra “Consulte”; `tamanhos` é opcional. O carrinho fica salvo no navegador do cliente e o pedido sai como mensagem pronta no WhatsApp do clube.
-- **Cotas de patrocínio:** `cotas` → nome, `valor` (texto livre, vazio = “Sob consulta”), `periodo`, `destaque` e `beneficios`.
-- **Perfil de jogador:** gerado automaticamente a partir de `jogadores` (`jogador.html?id=nome`). Campos opcionais por jogador: `foto` (ex.: `images/jogadores/joaquim.jpg`), `bio` e `num` (camisa).
-- **Lista de transmissão:** em `clube.canalWhatsApp` coloque o link do Canal/Comunidade do WhatsApp. Vazio = o botão abre uma conversa com o clube pedindo a inclusão.
-- **Plataformas de transmissão:** `plataformas` (Instagram, TikTok, YouTube).
+```json
+{
+  "campeonato": "Nome da competição",
+  "data": "2027-03-10",
+  "hora": "15:00",
+  "local": "Nome da arena",
+  "casa": "RCA",
+  "fora": "Adversário",
+  "placar": null
+}
+```
 
-Ao publicar mudanças em CSS/JS, aumente `VERSION` em `sw.js`.
+Depois da partida, troque `null` pelo resultado, como `"3 x 1"`. A Central de Jogos se atualiza sozinha. Enquanto a lista não tiver um jogo com placar, o último jogo exibido é o indicado em `ultimoJogo`.
 
-## Rodar localmente
-`python3 -m http.server 8000` e abra http://localhost:8000
+### Elenco da temporada
 
+Preencha `elenco` em `data.js`, por modalidade (`futsal`, `fut7`, `futebol`) e naipe (`masculino`, `feminino`):
 
-Observações: os números da home e do hero estão escritos em `index.html`. A Loja aparece no menu quando houver ao menos um produto com `ativo:true`.
+```json
+{ "num": 10, "nome": "Apelido", "pos": "Ala" }
+```
 
-## História e números (pages/estatisticas.html)
+O ano desse elenco é definido em `clube.temporada`. Nesse ano, a página inicial mostra os relacionados; sem relacionados, mostra os 10 atletas com mais jogos.
 
-Os dados ficam em `assets/js/historico.js`: `camp` (competições e jogos), `adv` (adversários), `rank`, `times`, `tecnicos` e `cidades`.
-Para registrar um jogo, acrescente em `camp[].jogos`: `{"f":"1ª rodada","o":"nc","p":3,"c":1}` (W.O.: `"wo":"V"` ou `"D"`; shoot-outs: `"pen":[3,2]`).
-Totais, confrontos e resumos são calculados a partir dos jogos. Os rankings (`rank`) e os totais por atleta (`data.js > jogadores`) são editados à mão.
-Depois de publicar mudanças, aumente `VERSION` no `sw.js`.
+### Registrar resultados no histórico
+
+Em `historico.js`, cada competição de `camp` tem uma lista `jogos`:
+
+```json
+{ "f": "1ª rodada", "o": "id-do-adversario", "p": 3, "c": 1 }
+```
+
+`p` e `c` são os gols pró e contra, e o adversário precisa estar cadastrado em `adv`. Use `"wo": "V"` ou `"D"` para W.O. e `"pen": [3, 2]` para shoot-outs.
+
+Os totais por atleta, o ranking de técnicos e os números gerais do clube (`numeros`, em `data.js`) **não são recalculados**: atualize-os junto com os jogos.
+
+### Outros itens
+
+- **Notícias:** cadastre em `noticias` (`data.js`) e escreva o texto em `articles.js` com o mesmo `id`. Fotos em `pages/images/news/`.
+- **Patrocinadores:** logo em `pages/images/patrocinio/` e item em `patrocinadores` ou `parceiros`.
+- **Loja:** em `loja.produtos`, informe preço e foto e mude `ativo` para `true`. A loja só aparece no menu com algum produto ativo.
+- **Documentos de transparência:** salve o PDF em `pages/docs/` e informe o caminho em `governanca`.
+
+## Publicação
+
+1. Faça o commit e o push para o repositório conectado à Vercel.
+2. Ao alterar CSS, JavaScript ou dados, aumente `VERSION` em `sw.js` para renovar o cache dos visitantes.
+3. Depois da publicação, confira a página inicial, **O Clube** e **Estatísticas**.
+
+## Privacidade dos atletas
+
+Muitos atletas do RCA são menores de idade. Ao contribuir:
+
+- publique apenas o nome esportivo;
+- não envie ao repositório fichas de inscrição, documentos, datas de nascimento ou telefones de atletas;
+- só publique fotos e vídeos com autorização de uso de imagem, dada pelo responsável no caso de menores.
+
+## Créditos e direitos
+
+Desenvolvido por **GeoCODE Programmer** (Geovani Santos).
+
+Nome, escudo, fotos e vídeos do Real Clube Atlético são do clube e de seus respectivos titulares. As marcas de patrocinadores, parceiros e adversários pertencem aos seus donos. O uso desse material depende de autorização.
+
+**Contato:** [@oficialrca](https://www.instagram.com/oficialrca/)
