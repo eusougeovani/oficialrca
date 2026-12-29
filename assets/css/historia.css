@@ -117,3 +117,5 @@ body:has(.modal[open]){overflow:hidden}
 @media(max-width:340px){.comps th[scope=row] button{font-size:.76rem}.comps thead th{font-size:.62rem}.comps th,.comps td{padding:8px 1px}}
 .perfil>div{min-width:0}
 @media(max-width:360px){#fichaBody .perfil h2{font-size:1.5rem;overflow-wrap:anywhere}}
+
+.ved__N,.rtag--N{background:#e6e9f0;color:var(--night)}

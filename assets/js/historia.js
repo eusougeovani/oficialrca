@@ -8,17 +8,19 @@
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const slug = s => norm(s).replace(/[^a-z0-9]+/g, '-');
   const MOD = { futsal: 'Futsal', fut7: 'Fut7' };
-  const RES = { V: 'Vitória', E: 'Empate', D: 'Derrota' };
-  const res = j => j.wo || (j.p > j.c ? 'V' : j.p < j.c ? 'D' : 'E');
-  const tally = list => list.reduce((t, j) => { t.j++; t[res(j)]++; t.gp += j.p || 0; t.gc += j.c || 0; return t; }, { j: 0, V: 0, E: 0, D: 0, gp: 0, gc: 0 });
+  const RES = { V: 'Vitória', E: 'Empate', D: 'Derrota', N: 'Sem placar registrado' };
+  const res = j => j.nd ? 'N' : j.wo || (j.p > j.c ? 'V' : j.p < j.c ? 'D' : 'E');
+  const tally = list => list.reduce((t, j) => { t.j++; if (j.nd) { t.nd++; return t; } t[res(j)]++; t.gp += j.p || 0; t.gc += j.c || 0; return t; }, { j: 0, V: 0, E: 0, D: 0, gp: 0, gc: 0, nd: 0 });
+  const rotulo = r => r === 'N' ? '–' : r;
+  const contra = j => j.nd ? 'Adversário sem registro' : H.adv[j.o].n;
   const state = { m: '', ano: '', rank: 'jogos', q: '', adv: '' };
   H.camp.forEach(c => c.jogos.forEach(g => { g.m = c.m; }));
   const camps = () => H.camp.filter(c => !state.m || c.m === state.m);
   const matches = list => list.flatMap(c => c.jogos.map(j => ({ ...j, camp: c })));
-  const badge = id => { const a = H.adv[id]; return a.e ? `<img class="crest" src="images/escudos/${id}.webp" alt="" loading="lazy" width="36" height="36">` : `<span class="crest crest--t" aria-hidden="true">${esc(a.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</span>`; };
-  const score = j => j.wo ? 'W.O.' : `${j.p}<i>x</i>${j.c}`;
-  const extra = j => [j.wo && `${j.wo === 'V' ? 'a favor do RCA' : 'para o adversário'}${j.m === 'fut7' ? ' (vale 2 x 0)' : ''}`, j.pen && `shoot-outs ${j.pen[0]} x ${j.pen[1]}`, j.idas && `ida e volta: ${j.idas.map(x => x.join(' x ')).join(' e ')}`].filter(Boolean).join(', ');
-  const matchRow = (j, sub, extraHtml = '') => `<li class="game"><span class="rtag rtag--${res(j)}" title="${RES[res(j)]}">${res(j)}<span class="sr"> ${RES[res(j)]}</span></span>${badge(j.o)}<span class="game__who"><b>${esc(H.adv[j.o].n)}</b><small>${esc(sub)}${extra(j) ? ', ' + esc(extra(j)) : ''}</small></span><span class="game__score">${score(j)}</span>${extraHtml}</li>`;
+  const badge = id => { if (!id) return '<span class="crest crest--t" aria-hidden="true">?</span>'; const a = H.adv[id]; return a.e ? `<img class="crest" src="images/escudos/${id}.webp" alt="" loading="lazy" width="36" height="36">` : `<span class="crest crest--t" aria-hidden="true">${esc(a.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</span>`; };
+  const score = j => j.nd ? '–' : j.wo ? 'W.O.' : `${j.p}<i>x</i>${j.c}`;
+  const extra = j => [j.fim && 'eliminados nesta fase', j.wo && `${j.wo === 'V' ? 'a favor do RCA' : 'para o adversário'}${j.m === 'fut7' ? ' (vale 2 x 0)' : ''}`, j.pen && `shoot-outs ${j.pen[0]} x ${j.pen[1]}`, j.idas && `ida e volta: ${j.idas.map(x => x.join(' x ')).join(' e ')}`].filter(Boolean).join(', ');
+  const matchRow = (j, sub, extraHtml = '') => `<li class="game"><span class="rtag rtag--${res(j)}" title="${RES[res(j)]}">${rotulo(res(j))}<span class="sr"> ${RES[res(j)]}</span></span>${badge(j.o)}<span class="game__who"><b>${esc(contra(j))}</b><small>${esc(sub)}${extra(j) ? ', ' + esc(extra(j)) : ''}</small></span><span class="game__score">${score(j)}</span>${extraHtml}</li>`;
   const bar = t => `<div class="ved" role="img" aria-label="${t.V} vitórias, ${t.E} empates, ${t.D} derrotas">${['V', 'E', 'D'].map(r => t[r] ? `<span class="ved__${r}" style="flex:${t[r]}">${t[r]}</span>` : '').join('')}</div>`;
   const figures = l => `<dl class="figs">${l.map(([v, k]) => `<div><dd>${v}</dd><dt>${k}</dt></div>`).join('')}</dl>`;
 
@@ -65,8 +67,8 @@
   function resumo() {
     const list = camps(), t = tally(matches(list));
     const titles = list.filter(c => c.pos === 'Campeão').length;
-    $('#resumo').innerHTML = figures([[t.j, 'jogos'], [t.V, 'vitórias'], [t.gp, 'gols marcados'], [list.length, 'competições'], [titles, titles === 1 ? 'título' : 'títulos'], [(100 * (t.V * 3 + t.E) / (t.j * 3 || 1)).toFixed(1).replace('.', ',') + '%', 'aproveitamento']])
-      + bar(t) + `<p class="hnote">${t.V} vitórias, ${t.E} empates, ${t.D} derrotas e ${t.gc} gols sofridos. Placares de W.O. não entram na conta de gols.</p>`;
+    $('#resumo').innerHTML = figures([[t.j, 'jogos'], [t.V, 'vitórias'], [t.gp, 'gols marcados'], [list.length, 'competições'], [titles, titles === 1 ? 'título' : 'títulos'], [(100 * (t.V * 3 + t.E) / ((t.j - t.nd) * 3 || 1)).toFixed(1).replace('.', ',') + '%', 'aproveitamento']])
+      + bar(t) + `<p class="hnote">${t.V} vitórias, ${t.E} empates, ${t.D} derrotas e ${t.gc} gols sofridos. Placares de W.O. não entram na conta de gols.${t.nd ? ` Os ${t.nd} jogos sem placar registrado contam só no total de jogos.` : ''}</p>`;
   }
 
   function campanhas() {
@@ -79,7 +81,7 @@
       return `<button type="button" class="camp camp--p${Math.min(ordem[c.pos], 3)}" data-camp="${c.id}">
         ${c.foto ? `<img src="images/times/${c.foto}.webp" alt="" loading="lazy">` : `<span class="camp__nophoto"><img src="images/marca.png" alt=""></span>`}
         <span class="camp__body">${emblema(c)}<strong>${esc(c.nome)}</strong><span>${esc(c.cat)}, ${c.ano}</span><em>${esc(c.pos)}</em>
-        <span class="streak" aria-label="${t.V} vitórias, ${t.E} empates, ${t.D} derrotas">${c.jogos.map(j => `<i class="ved__${res(j)}" title="${RES[res(j)]} contra ${esc(H.adv[j.o].n)}"></i>`).join('')}</span></span></button>`;
+        <span class="streak" aria-label="${t.V} vitórias, ${t.E} empates, ${t.D} derrotas">${c.jogos.map(j => `<i class="ved__${res(j)}" title="${RES[res(j)]}, ${esc(contra(j))}"></i>`).join('')}</span></span></button>`;
     }).join('');
   }
 
@@ -101,7 +103,7 @@
 
   const h2h = () => {
     const m = new Map();
-    matches(camps()).forEach(j => (j.idas ? j.idas.map(([p, c], i) => ({ ...j, p, c, idas: null, f: `${j.f} (${i ? 'volta' : 'ida'})` })) : [j]).forEach(g => { (m.get(g.o) || m.set(g.o, []).get(g.o)).push(g); }));
+    matches(camps()).filter(j => !j.nd).forEach(j => (j.idas ? j.idas.map(([p, c], i) => ({ ...j, p, c, idas: null, f: `${j.f} (${i ? 'volta' : 'ida'})` })) : [j]).forEach(g => { (m.get(g.o) || m.set(g.o, []).get(g.o)).push(g); }));
     return [...m].map(([id, l]) => ({ id, l, ...tally(l) }));
   };
   const qAdv = $('#qAdv'), advOpts = $('#advOpts');
@@ -175,7 +177,7 @@
     const c = H.camp.find(x => x.id === id); if (!c) return;
     const t = tally(c.jogos), max = c.art[0]?.[1] || 1;
     open(`${head(cname(c), `${c.pos}. ${MOD[c.m]}, ${c.org}.`)}
-      ${figures([[t.j, 'jogos'], [t.V, 'vitórias'], [t.E, 'empates'], [t.D, 'derrotas'], [t.gp, 'gols pró'], [t.gc, 'gols contra']])}
+      ${t.nd === t.j ? `<p class="vazio">${t.j} jogos disputados. Adversários e placares não foram registrados.</p>` : figures([[t.j, 'jogos'], [t.V, 'vitórias'], [t.E, 'empates'], [t.D, 'derrotas'], [t.gp, 'gols pró'], [t.gc, 'gols contra']])}
       ${c.link ? `<p><a class="btn btn--orange btn--sm" href="${c.link}">Ver a campanha com os vídeos dos gols</a></p>` : ''}
       <h3>Jogos</h3><ul class="games">${c.jogos.map((j, i) => matchRow(j, j.f + (j.d ? `, ${j.d}` : ''), sumula(c.id, i))).join('')}</ul>
       <h3>Gols</h3>${c.art.length ? `<ol class="rank">${c.art.map(([n, v]) => `<li style="--w:${v / max * 100}%">${link(n)}<b>${v}</b></li>`).join('')}</ol>` : '<p class="vazio">Sem registro.</p>'}

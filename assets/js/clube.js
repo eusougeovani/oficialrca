@@ -10,8 +10,8 @@
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const slug = s => norm(s).replace(/[^a-z0-9]+/g, '-');
   const MOD = { futsal: 'Futsal', fut7: 'Fut7' };
-  const RES = { V: 'Vitória', E: 'Empate', D: 'Derrota' };
-  const res = j => j.wo || (j.p > j.c ? 'V' : j.p < j.c ? 'D' : 'E');
+  const RES = { V: 'Vitória', E: 'Empate', D: 'Derrota', N: 'Sem placar registrado' };
+  const res = j => j.nd ? 'N' : j.wo || (j.p > j.c ? 'V' : j.p < j.c ? 'D' : 'E');
   const cname = c => `${c.nome} ${c.cat} ${c.ano}`;
   const emb = c => D.emblemas?.[c.id] ? `<img class="emb" src="${P}images/competicoes/${D.emblemas[c.id]}.webp" alt="" loading="lazy">` : '';
   const stats = (p) => `${P}estatisticas.html${p}`;
@@ -143,7 +143,7 @@
     const out = el.lastElementChild;
     const draw = () => {
       out.innerHTML = camps().filter(c => (!s.Modalidade || c.m === s.Modalidade) && (!s.Ano || String(c.ano) === s.Ano)).map((c, i) => `<details class="res" ${i ? '' : 'open'}><summary><span>${emb(c)}${esc(cname(c))}</span><small>${esc(c.pos)}, ${n(c.jogos.length, 'jogo', 'jogos')}</small></summary>
-        <ul>${c.jogos.map(j => `<li><span class="mc__r mc__r--${res(j)}" title="${RES[res(j)]}">${res(j)}</span><span class="res__f">${esc(j.f)}${j.d ? ', ' + esc(j.d) : ''}</span><span class="res__s">RCA <b>${j.wo ? 'W.O.' : `${j.p} x ${j.c}`}</b> ${esc(H.adv[j.o].n)}</span></li>`).join('')}</ul>
+        <ul>${c.jogos.map(j => `<li><span class="mc__r mc__r--${res(j)}" title="${RES[res(j)]}">${j.nd ? '–' : res(j)}</span><span class="res__f">${esc(j.f)}${j.d ? ', ' + esc(j.d) : ''}${j.fim ? ', eliminados' : ''}</span><span class="res__s">${j.nd ? 'Adversário e placar sem registro' : `RCA <b>${j.wo ? 'W.O.' : `${j.p} x ${j.c}`}</b> ${esc(H.adv[j.o].n)}`}</span></li>`).join('')}</ul>
         <p><a class="more" href="${stats('#c=' + c.id)}">Ver gols e convocados</a></p></details>`).join('') || '<p class="note">Nenhuma competição com esse filtro.</p>';
     };
     onChip(el, (v, grupo) => { s[grupo] = v; draw(); });

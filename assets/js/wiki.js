@@ -10,14 +10,14 @@
   const ps = l => (l || []).map(p => `<p>${md(p)}</p>`).join('');
   const table = (cols, rows) => `<div class="scroll"><table><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const atleta = n => `<a href="estatisticas.html#a=${slug(n)}">${esc(n)}</a>`;
-  const res = j => j.wo || (j.p > j.c ? 'V' : j.p < j.c ? 'D' : 'E');
+  const res = j => j.nd ? 'N' : j.wo || (j.p > j.c ? 'V' : j.p < j.c ? 'D' : 'E');
 
   const AUTO = {
     titulos: () => table(['Competição', 'Categoria', 'Ano'], H.camp.filter(c => c.pos === 'Campeão').map(c => [esc(c.nome), esc(c.cat), c.ano])),
     temporadas: () => table(['Ano', 'Jogos', 'V', 'E', 'D', 'Gols pró', 'Gols contra'], [...new Set(H.camp.map(c => c.ano))].sort().map(ano => {
       const l = H.camp.filter(c => c.ano === ano).flatMap(c => c.jogos);
       const n = r => l.filter(j => res(j) === r).length, soma = k => l.reduce((t, j) => t + (j[k] || 0), 0);
-      return [ano, l.length, n('V'), n('E'), n('D'), soma('p'), soma('c')];
+      return l.every(j => j.nd) ? [ano, l.length, '–', '–', '–', '–', '–'] : [ano, l.length, n('V'), n('E'), n('D'), soma('p'), soma('c')];
     })),
     atletas: () => `<div class="wiki__two">${[[1, 'Gols'], [0, 'Jogos']].map(([i, t]) => table(['Atleta', t], Object.entries(H.atletas)
       .sort((a, b) => b[1][i] - a[1][i] || a[0].localeCompare(b[0], 'pt-BR')).slice(0, 10).map(([n, v]) => [atleta(n), v[i]]))).join('')}</div>`,
@@ -26,7 +26,7 @@
       .sort((a, b) => b[2] - a[2])),
     adversarios: () => {
       const m = new Map();
-      H.camp.forEach(c => c.jogos.forEach(j => { const x = m.get(j.o) || m.set(j.o, { J: 0, V: 0, E: 0, D: 0 }).get(j.o); x.J++; x[res(j)]++; }));
+      H.camp.forEach(c => c.jogos.filter(j => !j.nd).forEach(j => { const x = m.get(j.o) || m.set(j.o, { J: 0, V: 0, E: 0, D: 0 }).get(j.o); x.J++; x[res(j)]++; }));
       return table(['Adversário', 'Jogos', 'V', 'E', 'D'], [...m].sort((a, b) => b[1].J - a[1].J).slice(0, 8)
         .map(([id, x]) => [`<a href="estatisticas.html#x=${id}">${esc(H.adv[id].n)}</a>`, x.J, x.V, x.E, x.D]));
     }
