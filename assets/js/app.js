@@ -30,7 +30,7 @@
 
   /* ---------- cabeçalho e rodapé ---------- */
   const MENU = [
-    ['Clube', [['clube', 'O clube'], ['historia', 'História'], ['comissao', 'Comissão técnica'], ['governanca', 'Transparência']]],
+    ['Clube', [['clube', 'O clube'], ['comissao', 'Comissão técnica'], ['governanca', 'Transparência']]],
     ['Futebol', [['atletas', 'Atletas', ['jogador']], ['equipes', 'Equipes'], ['calendario', 'Jogos e resultados'], ['estatisticas', 'Estatísticas'], ['titulos', 'Títulos', ['2022']]]],
     ['Mídia', [['noticias', 'Notícias', ['noticia']], ['fotos', 'Fotos'], ['tv', 'TV RCA']]],
     ['Participe', [['seja-rca', 'Quero jogar'], ['patrocinadores', 'Apoie o RCA'], ['loja', 'Loja'], ['contato', 'Contato']]]
@@ -208,13 +208,6 @@
   };
   R.records = el => { el.innerHTML = D.recordes.map(r => `<div><span class="k">${esc(r.v)}</span><div><b>${esc(r.k)}</b><small>${esc(r.d)}</small></div></div>`).join(''); };
   R.titles = el => { el.innerHTML = D.titulos.map(t => `<div><span class="k">${t.ano}</span><div><b>${esc(t.nome)}</b><small>${esc(t.cat)}, ${esc(t.org)}</small></div><span class="sc">Campeão</span></div>`).join(''); };
-  R.timeline = el => { el.innerHTML = D.timeline.map(t => `<div><span class="k">${esc(t.ano)}</span><div><b>${esc(t.titulo)}</b><small>${esc(t.texto)}</small></div></div>`).join(''); };
-  R.board = el => {
-    const all = Object.values(D.diretoria).flat(), filled = all.filter(p => p.nome), open = all.filter(p => !p.nome);
-    el.innerHTML = `<div class="players">${filled.map(p => `<div class="pcard">${avatar(p)}<div><b>${esc(p.nome)}</b><small>${esc(p.cargo)}</small></div></div>`).join('')}</div>
-      ${open.length ? `<p class="intro" style="margin-top:24px">Vagas abertas na diretoria: ${open.map(p => esc(p.cargo)).join('; ')}.</p><p style="margin-top:12px"><a class="more" href="${wa('Olá! Quero ajudar na diretoria do RCA.')}" ${ext}>Quero ajudar a gerir o clube</a></p>` : ''}`;
-  };
-
   R.standings = el => {
     const list = D.classificacao || [];
     if (!list.length) { el.innerHTML = empty('Tabela ainda não disponível', `A classificação e os artilheiros aparecem aqui quando o RCA entrar em campeonato.`, `<a class="btn btn--line btn--sm" href="${pg('estatisticas')}">Ver campanhas anteriores</a>`); return; }

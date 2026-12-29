@@ -48,22 +48,40 @@
 
   const R = {};
 
-  /* último jogo de cada campanha */
-  R.lastGames = el => {
-    const draw = m => rail(camps().filter(c => !m || c.m === m).map(c => {
-      const j = c.jogos[c.jogos.length - 1];
-      return `<li><a class="mc" href="${stats('#c=' + c.id)}"><span class="mc__c">${esc(cname(c))}</span><span class="mc__f">${esc(j.f)}${j.d ? ', ' + esc(j.d) : ''}</span>
-        <span class="mc__s"><span><img src="${P}images/icon-192.png" alt="" width="44" height="44">RCA</span><b>${j.wo ? 'W.O.' : `${j.p} x ${j.c}`}</b><span>${crest(j.o)}${esc(H.adv[j.o].n)}</span></span>
-        <span class="mc__r mc__r--${res(j)}">${RES[res(j)]}${j.pen ? `, ${j.pen[0]} x ${j.pen[1]} nos shoot-outs` : ''}</span></a></li>`;
-    }).join(''), 'Último jogo de cada campanha');
-    el.innerHTML = chips(MODS, '', 'Modalidade') + '<div></div>';
-    const out = el.lastElementChild; out.innerHTML = draw('');
-    onChip(el, v => { out.innerHTML = draw(v); });
+  /* central: o último jogo realizado e o próximo agendado */
+  R.matchCenter = el => {
+    const hoje = new Date().toLocaleDateString('en-CA'), br = iso => iso.split('-').reverse().join('/');
+    const meus = [...(D.jogos || [])].sort((a, b) => a.data.localeCompare(b.data));
+    const logo = `<img src="${P}images/icon-192.png" alt="" width="44" height="44">`;
+    const time = nome => `<span>${/\brca\b|real clube/i.test(nome) ? logo : `<span class="crest-t" aria-hidden="true">${esc(nome[0])}</span>`}${esc(nome)}</span>`;
+    const agendado = (x, placar) => `<span class="mc__c">${esc(x.campeonato)}</span><span class="mc__f">${br(x.data)}${x.hora ? ' às ' + esc(x.hora) : ''}${x.local ? ', ' + esc(x.local) : ''}</span>
+      <span class="mc__s">${time(x.casa)}<b>${esc(placar)}</b>${time(x.fora)}</span>`;
+    let ultimo = '<p>Sem jogo registrado.</p>';
+    const feito = meus.filter(x => x.placar != null).pop();
+    const u = D.ultimoJogo, c = H.camp.find(x => x.id === u?.competicao), g = c?.jogos[u.jogo];
+    if (feito) ultimo = `<div class="mc">${agendado(feito, feito.placar)}</div>`;
+    else if (g) ultimo = `<a class="mc" href="${stats('#c=' + c.id)}"><span class="mc__c">${esc(cname(c))}</span><span class="mc__f">${esc(g.f)}${g.d ? `, ${esc(g.d)}/${c.ano}` : ''}</span>
+      <span class="mc__s"><span>${logo}RCA</span><b>${g.wo ? 'W.O.' : `${g.p} x ${g.c}`}</b><span>${crest(g.o)}${esc(H.adv[g.o].n)}</span></span><span class="mc__r mc__r--${res(g)}">${RES[res(g)]}</span></a>`;
+    const p = meus.find(x => x.placar == null && x.data >= hoje);
+    const proximo = p ? `<div class="mc">${agendado(p, 'x')}</div>` : `<div class="mc mc--vazio"><p><b>Aguardando definição do calendário</b>A data do próximo jogo aparece aqui assim que for confirmada.</p></div>`;
+    el.innerHTML = `<div class="central__grid"><div><h3>Último jogo</h3>${ultimo}</div><div><h3>Próximo jogo</h3>${proximo}</div></div>`;
   };
 
+  /* capa: relacionados nas competições do ano; sem competição no ano, os 10 principais */
   R.athleteRail = el => {
-    const list = athletes().filter(a => a.pj).sort((a, b) => b.pj - a.pj).slice(0, 14);
-    const draw = m => rail(list.filter(a => !m || a.mods.includes(m)).map(card).join(''), 'Atletas');
+    const ano = new Date().getFullYear(), todos = athletes();
+    const ids = new Set(H.camp.filter(c => c.ano === ano).map(c => c.id));
+    const doAno = new Set([
+      ...Object.entries(H.jg).filter(([, v]) => Object.keys(v).some(i => ids.has(i))).map(([x]) => x),
+      ...H.camp.filter(c => ids.has(c.id)).flatMap(c => [...(c.conv || []).map(x => x[1]), ...(c.conf || [])]),
+      /* o elenco de data.js é o da temporada indicada em clube.temporada */
+      ...(Number(D.clube.temporada) === ano ? Object.values(D.elenco || {}).flatMap(m => Object.values(m).flat().map(p => p.nome)) : [])]);
+    const lista = [...doAno].map(nome => todos.find(a => a.nome === nome) || { nome, k: slug(nome), pos: '', mods: [] });
+    const principais = m => todos.filter(a => a.pj && (!m || a.mods.includes(m))).sort((a, b) => b.pj - a.pj || b.gm - a.gm).slice(0, 10);
+    const sub = el.closest('section').querySelector('.head p');
+    if (sub) sub.textContent = doAno.size ? `Relacionados para as competições de ${ano}.` : 'Os 10 que mais vestiram a camisa do clube.';
+    if (doAno.size) { el.innerHTML = rail(lista.map(card).join(''), 'Atletas'); return; }
+    const draw = m => rail(principais(m).map(card).join(''), 'Atletas');
     el.innerHTML = chips(MODS, '', 'Modalidade') + '<div></div>';
     const out = el.lastElementChild; out.innerHTML = draw('');
     onChip(el, v => { out.innerHTML = draw(v); });
@@ -87,21 +105,19 @@
   };
 
   /* conquistas */
-  const feitos = () => camps().filter(c => ['Campeão', 'Vice-campeão', '3º lugar'].includes(c.pos))
-    .sort((a, b) => ['Campeão', 'Vice-campeão', '3º lugar'].indexOf(a.pos) - ['Campeão', 'Vice-campeão', '3º lugar'].indexOf(b.pos));
+  const ORDEM = ['Campeão', 'Vice-campeão', '3º lugar'];
+  const feitos = () => camps().filter(c => ORDEM.includes(c.pos)).sort((a, b) => ORDEM.indexOf(a.pos) - ORDEM.indexOf(b.pos));
   R.honors = el => {
-    const semi = H.camp.filter(c => c.pos === 'Semifinal').length;
-    el.innerHTML = `<ul class="honors">${feitos().map((c, i) => `<li class="${i ? '' : 'is-gold'}"><a href="${stats('#c=' + c.id)}"><strong>${esc(c.pos)}</strong><span>${esc(c.nome)}</span><small>${esc(c.cat)}, ${c.ano}</small></a></li>`).join('')}
-      <li><a href="${P}titulos.html#campanhas"><strong>${semi} semifinais</strong><span>Futsal e Fut7</span><small>2022 e 2023</small></a></li></ul>`;
+    el.innerHTML = `<ul class="honors">${feitos().map((c, i) => `<li class="${i ? '' : 'is-gold'}"><a href="${P}titulos.html#${c.id}"><strong>${esc(c.pos)}</strong><span>${esc(c.nome)}</span><small>${esc(c.cat)}, ${c.ano}</small></a></li>`).join('')}</ul>`;
   };
-  R.placements = el => {
-    const ord = ['Campeão', 'Vice-campeão', '3º lugar', 'Semifinal', '5º lugar', 'Quartas de final', 'Fase de grupos'];
-    el.innerHTML = `<div class="scroll"><table><thead><tr><th>Competição</th><th>Ano</th><th>Modalidade</th><th>Chegou a</th><th>Melhor do RCA</th></tr></thead><tbody>${camps().sort((a, b) => ord.indexOf(a.pos) - ord.indexOf(b.pos) || b.ano - a.ano).map(c =>
-      `<tr><td><a class="more" href="${stats('#c=' + c.id)}">${esc(c.nome)}</a><small>${esc(c.cat)}</small></td><td>${c.ano}</td><td>${MOD[c.m]}</td><td>${c.pos === 'Campeão' ? '<b>Campeão</b>' : esc(c.pos)}</td><td>${c.mvp ? `<a href="${stats('#a=' + slug(c.mvp))}">${esc(c.mvp)}</a>` : '–'}</td></tr>`).join('')}</tbody></table></div>`;
-  };
-  R.awards = el => {
-    el.innerHTML = H.camp.filter(c => c.premios).map(c => `<h3>${esc(cname(c))}</h3><div class="list">${c.premios.map(p => { const [k, v] = p.split(': ');
-      return `<div><span class="k">${c.ano}</span><div><b>${esc(v || k)}</b><small>${v ? esc(k) : ''}</small></div></div>`; }).join('')}</div>`).join('');
+  R.trophies = el => {
+    el.innerHTML = feitos().map(c => `<article class="feito" id="${c.id}">
+      ${c.foto ? `<img class="photo" src="images/times/${c.foto}.webp" alt="Time do RCA na ${esc(cname(c))}" loading="lazy">` : ''}
+      <div><h2>${esc(c.pos)}</h2><h3>${esc(cname(c))}</h3>
+      <ul class="feito__jogos">${c.jogos.map(j => `<li><span class="mc__r mc__r--${res(j)}" title="${RES[res(j)]}">${res(j)}</span><span>${esc(j.f)}</span><b>RCA ${j.wo ? 'W.O.' : `${j.p} x ${j.c}`} ${esc(H.adv[j.o].n)}</b></li>`).join('')}</ul>
+      ${c.premios ? `<p><b>Premiações:</b> ${c.premios.map(esc).join('; ')}.</p>` : ''}
+      ${c.mvp ? `<p><b>Melhor do RCA na competição:</b> ${esc(c.mvp)}.</p>` : ''}
+      ${c.link ? `<p><a class="btn btn--navy btn--sm" href="2022.html">Ver a campanha com os vídeos</a></p>` : ''}</div></article>`).join('');
   };
 
   /* comissão técnica */
@@ -139,5 +155,5 @@
   };
 
   $$('[data-club]').forEach(el => R[el.dataset.club]?.(el));
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if (location.hash && !location.hash.includes('=')) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 })();

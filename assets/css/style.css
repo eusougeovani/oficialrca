@@ -396,3 +396,48 @@ dialog:has(.quem:not(:empty)) img{max-height:58vh}
   .finder label,.finder select,.finder input{width:100%;min-width:0}
   .res li{grid-template-columns:34px 1fr}.res__s{grid-column:2;text-align:left}
 }
+
+/* central de jogos */
+.central__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.central__grid>div{display:flex;flex-direction:column;gap:10px}
+.central__grid .mc{width:100%;flex:1}
+.mc--vazio{background:transparent;color:#fff;border:2px dashed rgba(255,255,255,.4);justify-content:center;align-items:center;text-align:center;min-height:200px}
+.mc--vazio b{display:block;font-stretch:72%;font-style:italic;font-weight:850;text-transform:uppercase;font-size:1.5rem;line-height:1.1;margin-bottom:8px}
+.mc--vazio p{max-width:34ch;color:#c3cbdd}.mc--vazio p b{color:#fff}
+.rail__list{scrollbar-width:none}.rail__list::-webkit-scrollbar{display:none}
+
+/* títulos */
+.feito{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:start;padding:40px 0;border-bottom:1px solid var(--line)}
+.feito:first-child{padding-top:0}
+.feito h3{margin:4px 0 14px}.feito p{margin-top:14px}
+.feito__jogos li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.feito__jogos .mc__r{margin:0}.feito__jogos b{text-align:right}
+
+/* página do clube, no formato de enciclopédia */
+.wiki{display:grid;grid-template-columns:200px minmax(0,1fr) 300px;grid-template-areas:"toc text box";gap:36px;align-items:start;padding:40px 0 72px}
+.wiki>.note{grid-column:1/-1}.wiki>.empty{grid-column:1/-1}
+.wiki__toc{grid-area:toc;position:sticky;top:132px;max-height:calc(100vh - 150px);overflow:auto}
+.wiki__toc summary{font-weight:800;color:var(--navy);padding-bottom:8px;border-bottom:3px solid var(--orange);cursor:pointer}
+.wiki__toc li a{display:block;padding:7px 0;font-size:.92rem;border-bottom:1px solid var(--line)}.wiki__toc li a:hover{color:var(--orange-d)}
+.wiki__text{grid-area:text;min-width:0}
+.wiki__lead p{font-size:1.1rem}
+.wiki__text p{margin:12px 0;max-width:75ch}
+.wiki__text a{color:#14448f;text-decoration:underline;text-underline-offset:3px}
+.wiki__text a.btn{text-decoration:none}
+.wiki__text h2{font-size:2rem;margin-top:44px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.wiki__text h3{font-size:1.3rem;margin-top:26px}
+.wiki__text .scroll{margin:16px 0;border:1px solid var(--line)}
+.wiki__text td{padding:8px 12px}
+.wiki__text figure{margin:16px 0}.wiki__text figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.wiki__text figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+.wiki__list{list-style:disc;padding-left:20px}
+.wiki__two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.wiki__box{grid-area:box;background:var(--mist);border-top:6px solid var(--orange);padding:20px}
+.wiki__box>img{width:170px;height:auto;margin:0 auto 16px}
+.wiki__box dl>div{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.92rem}
+.wiki__box dt{font-weight:800;color:var(--navy)}.wiki__box a{text-decoration:underline}
+.wiki__cores{display:flex;gap:6px}.wiki__cores i{width:28px;height:20px;border:1px solid #b9c0ce}
+
+@media(max-width:1100px){.wiki{grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"toc toc" "text box"}.wiki__toc{position:static;max-height:none}.wiki__toc ol{columns:3}}
+@media(max-width:900px){.wiki{grid-template-columns:minmax(0,1fr);grid-template-areas:"box" "toc" "text";gap:22px}.wiki__toc ol{columns:2}.feito{grid-template-columns:1fr}}
+@media(max-width:640px){.central__grid,.wiki__two{grid-template-columns:1fr}.feito__jogos li{grid-template-columns:34px 1fr}.feito__jogos b{grid-column:2;text-align:left}}

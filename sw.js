@@ -1,6 +1,6 @@
 /* Service worker do RCA: cache leve para uso offline básico. Aumente VERSION ao publicar mudanças. */
-const VERSION = 'rca-v30';
-const CORE = ['/', '/index.html', '/assets/css/style.css', '/assets/js/app.js', '/assets/js/data.js', '/assets/js/clube.js', '/assets/js/historico.js', '/pages/images/icon-192.png', '/assets/fonts/archivo-latin-wdth-normal.woff2', '/assets/fonts/archivo-latin-wdth-italic.woff2'];
+const VERSION = 'rca-v31';
+const CORE = ['/', '/index.html', '/assets/css/style.css', '/assets/js/app.js', '/assets/js/data.js', '/assets/js/clube.js', '/assets/js/wiki.js', '/assets/data/clube.json', '/assets/js/historico.js', '/pages/images/icon-192.png', '/assets/fonts/archivo-latin-wdth-normal.woff2', '/assets/fonts/archivo-latin-wdth-italic.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

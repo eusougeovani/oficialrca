@@ -36,13 +36,8 @@
    "permanent": false
   },
   {
-   "source": "/pages/titulos.html",
-   "destination": "/pages/estatisticas.html#titulos",
-   "permanent": false
-  },
-  {
    "source": "/pages/jogadores.html",
-   "destination": "/pages/estatisticas.html#atletas",
+   "destination": "/pages/atletas.html",
    "permanent": false
   },
   {
@@ -67,7 +62,7 @@
   },
   {
    "source": "/pages/rcatv.html",
-   "destination": "/pages/calendario.html#transmissao",
+   "destination": "/pages/tv.html",
    "permanent": false
   },
   {

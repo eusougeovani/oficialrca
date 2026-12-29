@@ -1,0 +1,228 @@
+{
+  "_como_editar": "Textos entre aspas podem ser alterados à vontade. Para criar um link use [texto](endereço). Cada item de 'secoes' vira um tópico no sumário. 'auto' indica conteúdo calculado sozinho a partir do histórico de jogos; não precisa digitar.",
+  "resumo": [
+    "O Real Clube Atlético (RCA) é um clube esportivo de Aracaju, Sergipe, fundado em setembro de 2019 pelos irmãos Geovani Santos e Joaquim de França. Dá a jovens a chance de disputar Futsal, Fut7 e Futebol, no masculino e no feminino, de se destacar e de mostrar o seu potencial.",
+    "O primeiro título veio em 2022, com a [Taça Redegol de Fut7 Sub-16](2022.html). Depois de uma pausa em 2024, o clube anunciou em 2026 o planejamento da volta às competições em 2027."
+  ],
+  "ficha": {
+    "imagem": "images/escudo.png",
+    "legenda": "Escudo do clube",
+    "itens": [
+      [
+        "Nome",
+        "Real Clube Atlético"
+      ],
+      [
+        "Sigla",
+        "RCA"
+      ],
+      [
+        "Alcunhas",
+        "Realeza, Gigante Azul"
+      ],
+      [
+        "Fundação",
+        "Setembro de 2019"
+      ],
+      [
+        "Fundadores",
+        "Geovani Santos e Joaquim de França"
+      ],
+      [
+        "Sede",
+        "Aracaju, Sergipe"
+      ],
+      [
+        "Presidente",
+        "Geovani Santos"
+      ],
+      [
+        "Vice-presidente",
+        "Joaquim Santos"
+      ],
+      [
+        "Modalidades",
+        "Futsal, Fut7 e Futebol"
+      ],
+      [
+        "Lema",
+        "Respeito, Comunhão e Ambição"
+      ],
+      [
+        "Instagram",
+        "[@oficialrca](https://www.instagram.com/oficialrca/)"
+      ]
+    ],
+    "cores": [
+      "#0B1C3C",
+      "#ED8C0C",
+      "#FFFFFF"
+    ]
+  },
+  "secoes": [
+    {
+      "id": "projeto",
+      "titulo": "O projeto",
+      "paragrafos": [
+        "O RCA existe para que jovens possam disputar Futsal, Fut7 e Futebol, se destacar e mostrar o seu potencial.",
+        "Respeito com adversários, árbitros e companheiros. Comunhão, porque ninguém joga sozinho. Ambição para buscar sempre o próximo degrau."
+      ]
+    },
+    {
+      "id": "historia",
+      "titulo": "História",
+      "imagem": {
+        "arquivo": "images/historia.webp",
+        "legenda": "Jovens do RCA reunidos no campo"
+      },
+      "paragrafos": [
+        "O time nasceu para disputar o BrasileirãoAJU de Fut7, em que cada equipe representava um clube brasileiro. Geovani, apaixonado pelo azul, escolheu o Cruzeiro. O nome virou Real Cruzeiro e depois Real Clube Atlético. Em 2022, os próprios atletas passaram a chamar a equipe de RCA."
+      ],
+      "subsecoes": [
+        {
+          "titulo": "2019: O nascimento de um sonho",
+          "paragrafos": [
+            "Em setembro, em Aracaju, os irmãos Geovani Santos e Joaquim de França fundam o clube para disputar o BrasileirãoAJU de Futebol 7. Com sete jogadores, chega às semifinais do Sub-14 e do Sub-18."
+          ]
+        },
+        {
+          "titulo": "2020–21: Resiliência na pandemia",
+          "paragrafos": [
+            "Com o esporte parado, o clube migra para o digital e disputa campeonatos de Free Fire e eFootball, mantendo a comunidade ativa."
+          ]
+        },
+        {
+          "titulo": "2022: Estreia no futsal e o primeiro título",
+          "paragrafos": [
+            "Estreia no Campeonato Sergipano de Futsal e conquista da Taça Redegol Sub-16 de Fut7, em 23 de outubro, com campanha invicta e vitória nos shoot-outs sobre o Botelho Sport Program."
+          ]
+        },
+        {
+          "titulo": "2023: Expansão e desafio nacional",
+          "paragrafos": [
+            "Categorias do Sub-16 ao Sub-20 no futsal e no fut7. Disputa o Brasileiro de Fut7 Sub-17, em Maceió/AL, a primeira competição fora do estado."
+          ]
+        },
+        {
+          "titulo": "2024: Pausa estratégica",
+          "paragrafos": [
+            "Atividades pausadas para reestruturar o projeto e dar atenção a questões pessoais dos fundadores."
+          ]
+        },
+        {
+          "titulo": "2026: Planejamento do retorno",
+          "paragrafos": [
+            "O clube anuncia a volta ao esporte com foco na equipe adulta e reorganiza sua estrutura administrativa. O retorno às competições fica para 2027."
+          ]
+        },
+        {
+          "titulo": "2027: O retorno do gigante azul",
+          "paragrafos": [
+            "Meta: voltar às quadras e aos campos com elenco adulto, nova estrutura administrativa e calendário de competições a definir."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simbolos",
+      "titulo": "Símbolos",
+      "paragrafos": [
+        "O escudo é um círculo azul-marinho contornado em laranja, com as letras RCA em branco, a coroa da Realeza e o ano de fundação.",
+        "As cores oficiais são o azul-marinho (#0B1C3C), o laranja (#ED8C0C) e o branco.",
+        "[Baixar o escudo](images/escudo.png) ou [baixar a marca](images/marca.png)."
+      ]
+    },
+    {
+      "id": "titulos",
+      "titulo": "Títulos",
+      "auto": "titulos",
+      "paragrafos": [
+        "Detalhes das conquistas na página [Títulos](titulos.html)."
+      ]
+    },
+    {
+      "id": "temporadas",
+      "titulo": "Temporadas",
+      "auto": "temporadas"
+    },
+    {
+      "id": "idolos",
+      "titulo": "Artilheiros e recordistas de jogos",
+      "auto": "atletas"
+    },
+    {
+      "id": "recordes",
+      "titulo": "Recordes",
+      "auto": "recordes"
+    },
+    {
+      "id": "treinadores",
+      "titulo": "Treinadores",
+      "auto": "tecnicos",
+      "paragrafos": [
+        "Vitórias contam apenas na função de técnico."
+      ]
+    },
+    {
+      "id": "confrontos",
+      "titulo": "Adversários mais enfrentados",
+      "auto": "adversarios"
+    },
+    {
+      "id": "diretoria",
+      "titulo": "Diretoria",
+      "tabela": {
+        "colunas": [
+          "Cargo",
+          "Nome"
+        ],
+        "linhas": [
+          [
+            "Presidente Fundador",
+            "Geovani Santos"
+          ],
+          [
+            "Vice-Presidente Fundador",
+            "Joaquim Santos"
+          ],
+          [
+            "Diretor de Futsal",
+            "Vaga aberta"
+          ],
+          [
+            "Diretor de Fut7",
+            "Vaga aberta"
+          ],
+          [
+            "Diretor(a) do Feminino",
+            "Vaga aberta"
+          ],
+          [
+            "Diretor Administrativo e Financeiro",
+            "Vaga aberta"
+          ],
+          [
+            "Diretor de Comunicação e Marketing",
+            "Vaga aberta"
+          ],
+          [
+            "Diretor de Relacionamento com Atletas",
+            "Vaga aberta"
+          ]
+        ]
+      },
+      "paragrafos": [
+        "Quer ajudar a gerir o clube? [Fale com a diretoria](contato.html)."
+      ]
+    },
+    {
+      "id": "ligacoes",
+      "titulo": "Ligações externas",
+      "lista": [
+        "[Instagram](https://www.instagram.com/oficialrca/)",
+        "[TikTok](https://www.tiktok.com/@oficialrca)",
+        "[YouTube](https://www.youtube.com/@oficialrca)"
+      ]
+    }
+  ]
+}
