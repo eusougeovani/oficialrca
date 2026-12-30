@@ -335,7 +335,7 @@ window.RCA_DATA = {
    "num": 16,
    "pos": "Fixo",
    "pj": 14,
-   "gm": 0,
+   "gm": 4,
    "ast": 4,
    "foto": "images/atletas/luan-jonatas.webp"
   },

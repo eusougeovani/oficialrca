@@ -107,49 +107,33 @@
     matches(camps()).filter(j => j.o).forEach(j => (j.idas ? j.idas.map(([p, c], i) => ({ ...j, p, c, idas: null, f: `${j.f} (${i ? 'volta' : 'ida'})` })) : [j]).forEach(g => { (m.get(g.o) || m.set(g.o, []).get(g.o)).push(g); }));
     return [...m].map(([id, l]) => ({ id, l, ...tally(l) }));
   };
-  const qAdv = $('#qAdv'), advOpts = $('#advOpts');
-  let advAtivo = -1, advFiltro = '';
+  const qAdv = $('#qAdv'), advGrid = $('#advGrid');
   const nomeAdv = id => H.adv[id].n;
-  function opcoes() {
-    const q = norm(advFiltro);
-    const l = h2h().filter(x => norm(nomeAdv(x.id)).includes(q)).sort((a, b) => nomeAdv(a.id).localeCompare(nomeAdv(b.id), 'pt-BR'));
-    advAtivo = Math.min(advAtivo, l.length - 1);
-    advOpts.innerHTML = l.map((x, i) => `<li role="option" id="adv-${x.id}" data-adv="${x.id}" aria-selected="${i === advAtivo}">${badge(x.id)}<b>${esc(nomeAdv(x.id))}</b><small>${plural(x.j, 'jogo', 'jogos')}</small></li>`).join('') || '<li class="vazio">Nenhum adversário com esse nome.</li>';
-    const sel = advOpts.querySelector('[aria-selected="true"]');
-    if (sel) { qAdv.setAttribute('aria-activedescendant', sel.id); sel.scrollIntoView({ block: 'nearest' }); } else qAdv.removeAttribute('aria-activedescendant');
-  }
-  function lista(abrir) {
-    advOpts.hidden = !abrir; qAdv.setAttribute('aria-expanded', abrir);
-    if (abrir) opcoes();
-    else { advAtivo = -1; advFiltro = ''; qAdv.removeAttribute('aria-activedescendant'); qAdv.value = state.adv ? nomeAdv(state.adv) : ''; }
+  const achados = () => h2h().filter(x => norm(nomeAdv(x.id)).includes(norm(qAdv.value))).sort((a, b) => nomeAdv(a.id).localeCompare(nomeAdv(b.id), 'pt-BR'));
+  function escudos() {
+    const l = achados();
+    advGrid.innerHTML = l.map(x => `<li><button type="button" data-adv="${x.id}" aria-pressed="${state.adv === x.id}">${badge(x.id)}<span>${esc(nomeAdv(x.id))}</span></button></li>`).join('') || '<li class="vazio">Nenhum adversário com esse nome.</li>';
+    $('#advStatus').textContent = plural(l.length, 'adversário', 'adversários');
   }
   function adversarios() {
     const x = state.adv && h2h().find(y => y.id === state.adv);
-    if (advOpts.hidden) qAdv.value = state.adv ? nomeAdv(state.adv) : ''; else opcoes();
-    $('#advDados').innerHTML = !state.adv ? '<p class="vazio">Escolha um adversário para ver o retrospecto.</p>'
+    escudos();
+    $('#advDados').innerHTML = !state.adv ? '<p class="vazio">Toque em um escudo para ver o retrospecto.</p>'
       : !x ? `<p class="vazio">Sem jogos contra ${esc(nomeAdv(state.adv))} no ${MOD[state.m]}.</p>`
       : `<div class="modal__vs"><img src="images/icon-192.png" alt="RCA" width="64" height="64">${badge(x.id)}<h3>RCA x ${esc(nomeAdv(x.id))}</h3></div>
         ${figures([[x.j, 'jogos'], [x.V, 'vitórias'], [x.E, 'empates'], [x.D, 'derrotas'], [x.gp, 'gols pró'], [x.gc, 'gols contra']])}
         <ul class="games">${x.l.map(j => matchRow(j, `${cname(j.camp)}, ${j.f}`)).join('')}</ul>`;
   }
-  const escolher = id => { if (!H.adv[id]) return; state.adv = id; lista(false); adversarios(); history.replaceState(null, '', '#x=' + id); };
-  qAdv.addEventListener('focus', () => { lista(true); qAdv.select(); });
-  qAdv.addEventListener('click', () => { if (advOpts.hidden) lista(true); });
-  qAdv.addEventListener('input', () => { advFiltro = qAdv.value; advAtivo = 0; lista(true); });
-  qAdv.addEventListener('blur', () => lista(false));
-  qAdv.addEventListener('keydown', e => {
-    const n = advOpts.querySelectorAll('[data-adv]').length;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (advOpts.hidden) return lista(true);
-      if (n) { advAtivo = (advAtivo + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; opcoes(); }
-    } else if (e.key === 'Enter' && !advOpts.hidden) {
-      e.preventDefault();
-      const o = advOpts.querySelectorAll('[data-adv]')[Math.max(advAtivo, 0)]; if (o) escolher(o.dataset.adv);
-    } else if (e.key === 'Escape') { e.preventDefault(); lista(false); }
-  });
-  advOpts.addEventListener('pointerdown', e => e.preventDefault());
-  advOpts.addEventListener('click', e => { const o = e.target.closest('[data-adv]'); if (o) escolher(o.dataset.adv); });
+  const escolher = id => {
+    if (!H.adv[id]) return;
+    state.adv = id; adversarios(); history.replaceState(null, '', '#x=' + id);
+    advGrid.querySelector(`[data-adv="${id}"]`)?.focus({ preventScroll: true });
+    const d = $('#advDados');
+    if (d.getBoundingClientRect().top > innerHeight * .7) d.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  qAdv.addEventListener('input', () => { escudos(); advGrid.scrollTop = 0; });
+  qAdv.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const l = achados(); if (l.length) escolher(l[0].id); } });
+  advGrid.addEventListener('click', e => { const b = e.target.closest('[data-adv]'); if (b) escolher(b.dataset.adv); });
 
   function times() {
     $('#timesList').innerHTML = H.times.filter(t => !state.m || t.m === state.m).map(t => `<figure class="pitch pitch--${t.m}"><figcaption>${esc(t.t)}${t.nota ? '<small>Montado pelos números do ano</small>' : ''}</figcaption><div class="pitch__field">${[...t.l].reverse().map(row => `<div>${row.map(n => n[0] === '~' ? `<span class="name">${esc(n.slice(1))}</span>` : link(n)).join('')}</div>`).join('')}</div></figure>`).join('');
@@ -236,13 +220,13 @@
     /* jogos por competição já distribuídos (ver build/part.py) */
     Object.entries(H.jg?.[a.nome] || {}).forEach(([id, n]) => { row(H.camp.find(c => c.id === id)).jogos = n; });
     const posElenco = a.elenco.map(e => e[2]).find(p => p && p !== 'Inscrito');
-    const v = x => x ?? '–';
-    const campos = [[v(pj), 'Jogos'], [v(gm), 'Gols'], [v(ast), 'Assistências'], [a.sum ? am : '–', 'Amarelo'], [a.sum ? vm : '–', 'Vermelho'], [v(mvp), 'MVP']];
+    const v = x => x ?? 0;
+    const campos = [[pj ?? '–', 'Jogos'], [v(gm), 'Gols'], [v(ast), 'Assistências'], [am, 'Amarelo'], [vm, 'Vermelho'], [v(mvp), 'MVP']];
     const linhas = [...played.values()].sort((x, y) => x.c.ano - y.c.ano);
     open(`<div class="perfil">${retrato(k)}<div><h2 tabindex="-1">${esc(a.nome)}</h2>${COMPLETO[k] ? `<p class="modal__sub">${esc(COMPLETO[k])}</p>` : ''}<p class="posicao"><b>Posição:</b> ${esc(g?.pos || posElenco || 'não informada')}</p>${camisa(a.nome) ? `<p class="posicao"><b>Camisa:</b> ${camisa(a.nome)}</p>` : ''}</div></div>
       <dl class="ficha">${campos.map(([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('')}</dl>
-      <p class="vazio">– significa sem registro. MVP conta as vezes como melhor da partida; cartões vêm das súmulas.</p>
-      <h3>Por competição</h3>${linhas.length ? `<div class="hscroll"><table class="grp comps"><thead><tr><th scope="col">Competição</th><th scope="col">Jogos</th><th scope="col">Gols</th><th scope="col">Melhor do RCA</th></tr></thead><tbody>${linhas.map(x => `<tr><th scope="row"><button type="button" data-camp="${x.c.id}">${esc(cname(x.c))}</button></th><td>${x.jogos || '–'}</td><td>${x.gols || '–'}</td><td>${x.mvp ? 'Sim' : '–'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="vazio">Sem registro.</p>'}`, 'a=' + k);
+      <p class="vazio">MVP conta as vezes como melhor da partida.${pj == null || linhas.some(x => !x.jogos) ? ' O traço marca número de jogos ainda não informado.' : ''}</p>
+      <h3>Por competição</h3>${linhas.length ? `<div class="hscroll"><table class="grp comps"><thead><tr><th scope="col">Competição</th><th scope="col">Jogos</th><th scope="col">Gols</th><th scope="col">Melhor do RCA</th></tr></thead><tbody>${linhas.map(x => `<tr><th scope="row"><button type="button" data-camp="${x.c.id}">${esc(cname(x.c))}</button></th><td>${x.jogos || '–'}</td><td>${x.gols}</td><td>${x.mvp ? 'Sim' : 'Não'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="vazio">Sem registro.</p>'}`, 'a=' + k);
   }
 
   /* ---------- eventos ---------- */
