@@ -25,7 +25,7 @@
   const figures = l => `<dl class="figs">${l.map(([v, k]) => `<div><dd>${v}</dd><dt>${k}</dt></div>`).join('')}</dl>`;
 
   /* atletas: une os nomes usados nas súmulas */
-  const ALIAS = { 'amorim': 'Gustavo Amorim', 'jv': 'JV Feitosa', 'silveira': 'Lucas Silveira', 'bessa': 'Ian Bessa', 'gui andrade': 'Guilherme Andrade', 'gui gui': 'João Guilherme', 'gui correia': 'João Guilherme', 'jg correia': 'João Guilherme', 'erick junior': 'Juninho', 'roberto cesar': 'Robertinho', 'amorim': 'Gustavo Amorim', 'ribeirinho': 'Ribeiro', 'rafael': 'Rafael Aguiar', 'adriano rodrigues': 'Adriano', 'argos prado': 'Argos', 'alisson alimito': 'Alisson Ribeiro', 'antonio melquiades': 'Antônio Barbosa', 'kaiky rafael': 'Kaiky Mota', 'luiggi rios': 'Luiggi Gabriel', 'luiggi': 'Luiggi Gabriel', 'miguel': 'Miguel Luiz', 'lobo': 'Rafael Lobo', 'joao victor sales': 'JV Sales', 'daniel portilho': 'Carioca', 'guilherme oliveira': 'Guica', 'igor leonardo': 'Igor', 'matheus menezes': 'Russo' };
+  const ALIAS = { 'ryan teles': 'Ryan Telles', 'amorim': 'Gustavo Amorim', 'jv': 'JV Feitosa', 'silveira': 'Lucas Silveira', 'bessa': 'Ian Bessa', 'gui andrade': 'Guilherme Andrade', 'gui gui': 'João Guilherme', 'gui correia': 'João Guilherme', 'jg correia': 'João Guilherme', 'erick junior': 'Juninho', 'roberto cesar': 'Robertinho', 'amorim': 'Gustavo Amorim', 'ribeirinho': 'Ribeiro', 'rafael': 'Rafael Aguiar', 'adriano rodrigues': 'Adriano', 'argos prado': 'Argos', 'alisson alimito': 'Alisson Ribeiro', 'antonio melquiades': 'Antônio Barbosa', 'kaiky rafael': 'Kaiky Mota', 'luiggi rios': 'Luiggi Gabriel', 'luiggi': 'Luiggi Gabriel', 'miguel': 'Miguel Luiz', 'lobo': 'Rafael Lobo', 'joao victor sales': 'JV Sales', 'daniel portilho': 'Carioca', 'guilherme oliveira': 'Guica', 'igor leonardo': 'Igor', 'matheus menezes': 'Russo' };
   const COMPLETO = { juninho: 'Erick Junior', robertinho: 'Roberto Cesar' };
   const RETRATOS = D.retratos || {};
   const FOTOS = (D.galeria || []).filter(f => f.comp);
@@ -66,9 +66,10 @@
   /* ---------- blocos ---------- */
   function resumo() {
     const list = camps(), t = tally(matches(list));
+    const semPlacar = list.filter(c => c.jogos.every(j => j.nd)).reduce((s, c) => s + c.art.reduce((a, [, v]) => a + v, 0), 0);
     const titles = list.filter(c => c.pos === 'Campeão').length;
-    $('#resumo').innerHTML = figures([[t.j, 'jogos'], [t.V, 'vitórias'], [t.gp, 'gols marcados'], [list.length, 'competições'], [titles, titles === 1 ? 'título' : 'títulos'], [(100 * (t.V * 3 + t.E) / ((t.j - t.nd) * 3 || 1)).toFixed(1).replace('.', ',') + '%', 'aproveitamento']])
-      + bar(t) + `<p class="hnote">${t.V} vitórias, ${t.E} empates, ${t.D} derrotas e ${t.gc} gols sofridos. Placares de W.O. não entram na conta de gols.${t.nd ? ` Os ${t.nd} jogos sem placar registrado contam só no total de jogos.` : ''}</p>`;
+    $('#resumo').innerHTML = figures([[t.j, 'jogos'], [t.V, 'vitórias'], [t.gp + semPlacar, 'gols marcados'], [list.length, 'competições'], [titles, titles === 1 ? 'título' : 'títulos'], [(100 * (t.V * 3 + t.E) / ((t.j - t.nd) * 3 || 1)).toFixed(1).replace('.', ',') + '%', 'aproveitamento']])
+      + bar(t) + `<p class="hnote">${t.V} vitórias, ${t.E} empates, ${t.D} derrotas e ${t.gc} gols sofridos. Placares de W.O. não entram na conta de gols.${t.nd ? ` Os ${t.nd} jogos sem placar registrado contam no total de jogos${semPlacar ? `, e os ${semPlacar} gols registrados neles entram nos gols marcados` : ''}.` : ''}</p>`;
   }
 
   function campanhas() {

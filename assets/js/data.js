@@ -22,7 +22,7 @@ window.RCA_DATA = {
  "numeros": {
   "jogos": 94,
   "vitorias": 33,
-  "gols": 190,
+  "gols": 199,
   "titulos": 1,
   "aproveitamento": "41,1%"
  },
@@ -192,8 +192,8 @@ window.RCA_DATA = {
    "num": 10,
    "pos": "Armador",
    "pj": 57,
-   "gm": 25,
-   "ast": 12,
+   "gm": 29,
+   "ast": 13,
    "foto": "images/atletas/joaquim.webp"
   },
   {
@@ -379,7 +379,7 @@ window.RCA_DATA = {
    "num": 9,
    "pos": "Pivô",
    "pj": 15,
-   "gm": 6,
+   "gm": 8,
    "ast": 0,
    "foto": "images/atletas/albert-jr.webp"
   },
@@ -527,7 +527,7 @@ window.RCA_DATA = {
    "ast": 0
   },
   {
-   "nome": "Ryan",
+   "nome": "Ryan Telles",
    "num": 26,
    "pos": "Ala",
    "pj": 6,
