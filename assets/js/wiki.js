@@ -35,6 +35,7 @@
   const corpo = s => `${s.imagem ? `<figure${s.imagem.logo ? ' class="is-logo"' : ''}><img src="${esc(s.imagem.arquivo)}" alt="" loading="lazy"><figcaption>${esc(s.imagem.legenda)}</figcaption></figure>` : ''}
     ${ps(s.paragrafos)}${s.lista ? `<ul class="wiki__list">${s.lista.map(i => `<li>${md(i)}</li>`).join('')}</ul>` : ''}
     ${s.tabela ? table(s.tabela.colunas, s.tabela.linhas.map(r => r.map(md))) : ''}${s.auto && H && AUTO[s.auto] ? AUTO[s.auto]() : ''}
+    ${(s.uniformes || []).map(u => `<h3>${esc(u.ano)}, ${esc(u.fornecedor)}</h3><ul class="kits">${u.pecas.map(k => `<li><img src="${esc(k.imagem)}" alt="Uniforme de ${esc(k.nome.toLowerCase())} de ${esc(u.ano)}: ${esc(k.descricao)}" width="200" height="390" loading="lazy"><b>${esc(k.nome)}</b><span>${esc(k.descricao)}</span></li>`).join('')}</ul>`).join('')}
     ${(s.subsecoes || []).map(x => `<h3>${esc(x.titulo)}</h3>${corpo(x)}`).join('')}`;
 
   const montar = w => {

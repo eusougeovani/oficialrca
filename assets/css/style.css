@@ -452,3 +452,10 @@ dialog:has(.quem:not(:empty)) img{max-height:58vh}
 .wiki__text figure.is-logo img{width:180px;aspect-ratio:auto;object-fit:contain}
 
 .mc__r--N{background:#e6e9f0;color:var(--night)}
+
+.kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 8px}
+.kits li{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--mist);padding:18px 8px 14px;border-bottom:3px solid var(--navy)}
+.kits img{width:100%;max-width:140px;height:auto;margin-bottom:12px}
+.kits b{color:var(--navy);line-height:1.2}
+.kits span{font-size:.8rem;color:var(--muted);line-height:1.35;margin-top:4px}
+@media(max-width:420px){.kits{gap:6px}.kits li{padding:12px 4px}.kits b{font-size:.85rem}.kits span{font-size:.72rem}}

@@ -142,6 +142,22 @@
       ]
     },
     {
+      "id": "uniformes",
+      "titulo": "Uniformes",
+      "uniformes": [
+      { "ano": 2023, "fornecedor": "Aljed", "pecas": [
+        { "nome": "Jogador", "imagem": "images/uniformes/2023-jogador.svg", "descricao": "Azul-marinho com faixa dourada, calção branco" },
+        { "nome": "Goleiro", "imagem": "images/uniformes/2023-goleiro.svg", "descricao": "Preto com detalhes amarelos" },
+        { "nome": "Comissão técnica", "imagem": "images/uniformes/2023-comissao.svg", "descricao": "Branco com estampa cinza, calça preta" }
+      ] },
+      { "ano": 2022, "fornecedor": "RTI Sublimática", "pecas": [
+        { "nome": "Jogador", "imagem": "images/uniformes/2022-jogador.svg", "descricao": "Azul com pinceladas douradas, calção branco" },
+        { "nome": "Goleiro", "imagem": "images/uniformes/2022-goleiro.svg", "descricao": "Amarelo com listras brancas, calção azul" },
+        { "nome": "Comissão técnica", "imagem": "images/uniformes/2022-comissao.svg", "descricao": "Branco com faixa azul e amarela" }
+      ] }
+      ]
+    },
+    {
       "id": "titulos",
       "titulo": "Títulos",
       "auto": "titulos",

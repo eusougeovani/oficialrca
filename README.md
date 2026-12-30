@@ -144,6 +144,8 @@ Os totais por atleta, o ranking de técnicos e os números gerais do clube (`num
 
 ### Outros itens
 
+- **Uniformes:** desenhos em `pages/images/uniformes/` e legendas na seção `uniformes` de `clube.json`.
+
 - **Notícias:** cadastre em `noticias` (`data.js`) e escreva o texto em `articles.js` com o mesmo `id`. Fotos em `pages/images/news/`.
 - **Patrocinadores:** logo em `pages/images/patrocinio/` e item em `patrocinadores` ou `parceiros`.
 - **Loja:** em `loja.produtos`, informe preço e foto e mude `ativo` para `true`. A loja só aparece no menu com algum produto ativo.
