@@ -223,7 +223,7 @@
     const v = x => x ?? 0;
     const campos = [[pj ?? '–', 'Jogos'], [v(gm), 'Gols'], [v(ast), 'Assistências'], [am, 'Amarelo'], [vm, 'Vermelho'], [v(mvp), 'MVP']];
     const linhas = [...played.values()].sort((x, y) => x.c.ano - y.c.ano);
-    open(`<div class="perfil">${retrato(k)}<div><h2 tabindex="-1">${esc(a.nome)}</h2>${COMPLETO[k] ? `<p class="modal__sub">${esc(COMPLETO[k])}</p>` : ''}<p class="posicao"><b>Posição:</b> ${esc(g?.pos || posElenco || 'não informada')}</p>${camisa(a.nome) ? `<p class="posicao"><b>Camisa:</b> ${camisa(a.nome)}</p>` : ''}</div></div>
+    open(`<div class="perfil">${retrato(k)}<div><h2 tabindex="-1">${esc(a.nome)}</h2>${COMPLETO[k] ? `<p class="modal__sub">${esc(COMPLETO[k])}</p>` : ''}<p class="posicao"><b>Posição:</b> ${esc(g?.pos || posElenco || H.pos?.[a.nome] || 'não informada')}</p>${camisa(a.nome) ? `<p class="posicao"><b>Camisa:</b> ${camisa(a.nome)}</p>` : ''}</div></div>
       <dl class="ficha">${campos.map(([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('')}</dl>
       <p class="vazio">MVP conta as vezes como melhor da partida.${pj == null || linhas.some(x => !x.jogos) ? ' O traço marca número de jogos ainda não informado.' : ''}</p>
       <h3>Por competição</h3>${linhas.length ? `<div class="hscroll"><table class="grp comps"><thead><tr><th scope="col">Competição</th><th scope="col">Jogos</th><th scope="col">Gols</th><th scope="col">Melhor do RCA</th></tr></thead><tbody>${linhas.map(x => `<tr><th scope="row"><button type="button" data-camp="${x.c.id}">${esc(cname(x.c))}</button></th><td>${x.jogos || '–'}</td><td>${x.gols}</td><td>${x.mvp ? 'Sim' : 'Não'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="vazio">Sem registro.</p>'}`, 'a=' + k);

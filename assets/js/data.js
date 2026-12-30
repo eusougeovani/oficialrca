@@ -351,7 +351,7 @@ window.RCA_DATA = {
    "nome": "Pedrinho",
    "num": 7,
    "pos": "Ala",
-   "pj": 18,
+   "pj": 19,
    "gm": 4,
    "ast": 2,
    "foto": "images/atletas/pedrinho.webp"

@@ -34,6 +34,7 @@
   const athletes = () => {
     const pos = new Map((D.jogadores || []).map(p => [p.nome, p.pos]));
     H.camp.forEach(c => (c.conv || []).forEach(([, n, gol]) => { if (gol && !pos.get(n)) pos.set(n, 'Goleiro'); }));
+    Object.entries(H.pos || {}).forEach(([n, p]) => { if (!pos.get(n)) pos.set(n, p); });
     const names = new Set([...Object.keys(H.atletas), ...Object.keys(H.jg), ...Object.keys(H.camisa)]);
     /* inscritos que ainda não entraram em jogo ficam fora da lista */
     return [...names].filter(x => H.atletas[x] || H.jg[x] || x === 'Felipe Dias').map(nome => {
