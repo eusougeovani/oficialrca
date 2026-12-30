@@ -12,14 +12,14 @@
   const res = j => j.nd ? 'N' : j.wo || (j.p > j.c ? 'V' : j.p < j.c ? 'D' : 'E');
   const tally = list => list.reduce((t, j) => { t.j++; if (j.nd) { t.nd++; return t; } t[res(j)]++; t.gp += j.p || 0; t.gc += j.c || 0; return t; }, { j: 0, V: 0, E: 0, D: 0, gp: 0, gc: 0, nd: 0 });
   const rotulo = r => r === 'N' ? '–' : r;
-  const contra = j => j.nd ? 'Adversário sem registro' : H.adv[j.o].n;
+  const contra = j => j.o ? H.adv[j.o].n : 'Adversário sem registro';
   const state = { m: '', ano: '', rank: 'jogos', q: '', adv: '' };
   H.camp.forEach(c => c.jogos.forEach(g => { g.m = c.m; }));
   const camps = () => H.camp.filter(c => !state.m || c.m === state.m);
   const matches = list => list.flatMap(c => c.jogos.map(j => ({ ...j, camp: c })));
   const badge = id => { if (!id) return '<span class="crest crest--t" aria-hidden="true">?</span>'; const a = H.adv[id]; return a.e ? `<img class="crest" src="images/escudos/${id}.webp" alt="" loading="lazy" width="36" height="36">` : `<span class="crest crest--t" aria-hidden="true">${esc(a.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</span>`; };
   const score = j => j.nd ? '–' : j.wo ? 'W.O.' : `${j.p}<i>x</i>${j.c}`;
-  const extra = j => [j.fim && 'eliminados nesta fase', j.wo && `${j.wo === 'V' ? 'a favor do RCA' : 'para o adversário'}${j.m === 'fut7' ? ' (vale 2 x 0)' : ''}`, j.pen && `shoot-outs ${j.pen[0]} x ${j.pen[1]}`, j.idas && `ida e volta: ${j.idas.map(x => x.join(' x ')).join(' e ')}`].filter(Boolean).join(', ');
+  const extra = j => [j.est && 'placar estimado', j.fim && 'eliminados nesta fase', j.wo && `${j.wo === 'V' ? 'a favor do RCA' : 'para o adversário'}${j.m === 'fut7' ? ' (vale 2 x 0)' : ''}`, j.pen && `shoot-outs ${j.pen[0]} x ${j.pen[1]}`, j.idas && `ida e volta: ${j.idas.map(x => x.join(' x ')).join(' e ')}`].filter(Boolean).join(', ');
   const matchRow = (j, sub, extraHtml = '') => `<li class="game"><span class="rtag rtag--${res(j)}" title="${RES[res(j)]}">${rotulo(res(j))}<span class="sr"> ${RES[res(j)]}</span></span>${badge(j.o)}<span class="game__who"><b>${esc(contra(j))}</b><small>${esc(sub)}${extra(j) ? ', ' + esc(extra(j)) : ''}</small></span><span class="game__score">${score(j)}</span>${extraHtml}</li>`;
   const bar = t => `<div class="ved" role="img" aria-label="${t.V} vitórias, ${t.E} empates, ${t.D} derrotas">${['V', 'E', 'D'].map(r => t[r] ? `<span class="ved__${r}" style="flex:${t[r]}">${t[r]}</span>` : '').join('')}</div>`;
   const figures = l => `<dl class="figs">${l.map(([v, k]) => `<div><dd>${v}</dd><dt>${k}</dt></div>`).join('')}</dl>`;
@@ -104,7 +104,7 @@
 
   const h2h = () => {
     const m = new Map();
-    matches(camps()).filter(j => !j.nd).forEach(j => (j.idas ? j.idas.map(([p, c], i) => ({ ...j, p, c, idas: null, f: `${j.f} (${i ? 'volta' : 'ida'})` })) : [j]).forEach(g => { (m.get(g.o) || m.set(g.o, []).get(g.o)).push(g); }));
+    matches(camps()).filter(j => j.o).forEach(j => (j.idas ? j.idas.map(([p, c], i) => ({ ...j, p, c, idas: null, f: `${j.f} (${i ? 'volta' : 'ida'})` })) : [j]).forEach(g => { (m.get(g.o) || m.set(g.o, []).get(g.o)).push(g); }));
     return [...m].map(([id, l]) => ({ id, l, ...tally(l) }));
   };
   const qAdv = $('#qAdv'), advOpts = $('#advOpts');

@@ -17,7 +17,7 @@
     temporadas: () => table(['Ano', 'Jogos', 'V', 'E', 'D', 'Gols pró', 'Gols contra'], [...new Set(H.camp.map(c => c.ano))].sort().map(ano => {
       const l = H.camp.filter(c => c.ano === ano).flatMap(c => c.jogos);
       const n = r => l.filter(j => res(j) === r).length, soma = k => l.reduce((t, j) => t + (j[k] || 0), 0);
-      return l.every(j => j.nd) ? [ano, l.length, '–', '–', '–', H.camp.filter(c => c.ano === ano).flatMap(c => c.art).reduce((t, [, v]) => t + v, 0) || '–', '–'] : [ano, l.length, n('V'), n('E'), n('D'), soma('p'), soma('c')];
+      return l.every(j => j.nd) ? [ano, l.length, '–', '–', '–', H.camp.filter(c => c.ano === ano).flatMap(c => c.art).reduce((t, [, v]) => t + v, 0) || '–', '–'] : [ano, l.length, n('V'), n('E'), n('D'), soma('p') + H.camp.filter(c => c.ano === ano && c.jogos.every(j => j.nd)).flatMap(c => c.art).reduce((t, [, v]) => t + v, 0), soma('c')];
     })),
     atletas: () => `<div class="wiki__two">${[[1, 'Gols'], [0, 'Jogos']].map(([i, t]) => table(['Atleta', t], Object.entries(H.atletas)
       .sort((a, b) => b[1][i] - a[1][i] || a[0].localeCompare(b[0], 'pt-BR')).slice(0, 10).map(([n, v]) => [atleta(n), v[i]]))).join('')}</div>`,
@@ -26,7 +26,7 @@
       .sort((a, b) => b[2] - a[2])),
     adversarios: () => {
       const m = new Map();
-      H.camp.forEach(c => c.jogos.filter(j => !j.nd).forEach(j => { const x = m.get(j.o) || m.set(j.o, { J: 0, V: 0, E: 0, D: 0 }).get(j.o); x.J++; x[res(j)]++; }));
+      H.camp.forEach(c => c.jogos.filter(j => j.o).forEach(j => { const x = m.get(j.o) || m.set(j.o, { J: 0, V: 0, E: 0, D: 0 }).get(j.o); x.J++; x[res(j)]++; }));
       return table(['Adversário', 'Jogos', 'V', 'E', 'D'], [...m].sort((a, b) => b[1].J - a[1].J).slice(0, 8)
         .map(([id, x]) => [`<a href="estatisticas.html#x=${id}">${esc(H.adv[id].n)}</a>`, x.J, x.V, x.E, x.D]));
     }

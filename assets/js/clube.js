@@ -143,7 +143,7 @@
     const out = el.lastElementChild;
     const draw = () => {
       out.innerHTML = camps().filter(c => (!s.Modalidade || c.m === s.Modalidade) && (!s.Ano || String(c.ano) === s.Ano)).map((c, i) => `<details class="res" ${i ? '' : 'open'}><summary><span>${emb(c)}${esc(cname(c))}</span><small>${esc(c.pos)}, ${n(c.jogos.length, 'jogo', 'jogos')}</small></summary>
-        <ul>${c.jogos.map(j => `<li><span class="mc__r mc__r--${res(j)}" title="${RES[res(j)]}">${j.nd ? '–' : res(j)}</span><span class="res__f">${esc(j.f)}${j.d ? ', ' + esc(j.d) : ''}${j.fim ? ', eliminados' : ''}</span><span class="res__s">${j.nd ? 'Adversário e placar sem registro' : `RCA <b>${j.wo ? 'W.O.' : `${j.p} x ${j.c}`}</b> ${esc(H.adv[j.o].n)}`}</span></li>`).join('')}</ul>
+        <ul>${c.jogos.map(j => `<li><span class="mc__r mc__r--${res(j)}" title="${RES[res(j)]}">${j.nd ? '–' : res(j)}</span><span class="res__f">${esc(j.f)}${j.d ? ', ' + esc(j.d) : ''}${j.fim ? ', eliminados' : ''}${j.est ? ', placar estimado' : ''}</span><span class="res__s">${j.nd ? 'Adversário e placar sem registro' : `RCA <b>${j.wo ? 'W.O.' : `${j.p} x ${j.c}`}</b> ${esc(j.o ? H.adv[j.o].n : 'adversário sem registro')}`}</span></li>`).join('')}</ul>
         <p><a class="more" href="${stats('#c=' + c.id)}">Ver gols e convocados</a></p></details>`).join('') || '<p class="note">Nenhuma competição com esse filtro.</p>';
     };
     onChip(el, (v, grupo) => { s[grupo] = v; draw(); });

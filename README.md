@@ -138,7 +138,7 @@ Em `historico.js`, cada competição de `camp` tem uma lista `jogos`:
 { "f": "1ª rodada", "o": "id-do-adversario", "p": 3, "c": 1 }
 ```
 
-`p` e `c` são os gols pró e contra, e o adversário precisa estar cadastrado em `adv`. Use `"wo": "V"` ou `"D"` para W.O. e `"pen": [3, 2]` para shoot-outs. Jogo sem adversário e placar conhecidos usa `{ "f": "Semifinal", "nd": 1, "fim": 1 }` (`fim` marca a eliminação): ele conta no total de jogos e fica fora de vitórias, gols e aproveitamento.
+`p` e `c` são os gols pró e contra, e o adversário precisa estar cadastrado em `adv`. Use `"wo": "V"` ou `"D"` para W.O. e `"pen": [3, 2]` para shoot-outs. Jogo sem adversário e placar conhecidos usa `{ "f": "Semifinal", "nd": 1, "fim": 1 }` (`fim` marca a eliminação): ele conta no total de jogos e fica fora de vitórias, gols e aproveitamento. `"est": 1` mostra o aviso "placar estimado", e um jogo sem `o` aparece como adversário sem registro.
 
 Os totais por atleta, o ranking de técnicos e os números gerais do clube (`numeros`, em `data.js`) **não são recalculados**: atualize-os junto com os jogos.
 

@@ -21,10 +21,10 @@ window.RCA_DATA = {
  },
  "numeros": {
   "jogos": 94,
-  "vitorias": 33,
+  "vitorias": 35,
   "gols": 199,
   "titulos": 1,
-  "aproveitamento": "41,1%"
+  "aproveitamento": "41,9%"
  },
  "jogos": [],
  "noticias": [
