@@ -69,7 +69,7 @@
     const semPlacar = list.filter(c => c.jogos.every(j => j.nd)).reduce((s, c) => s + c.art.reduce((a, [, v]) => a + v, 0), 0);
     const titles = list.filter(c => c.pos === 'Campeão').length;
     $('#resumo').innerHTML = figures([[t.j, 'jogos'], [t.V, 'vitórias'], [t.gp + semPlacar, 'gols marcados'], [list.filter(c => !c.amistoso).length, 'competições'], [titles, titles === 1 ? 'título' : 'títulos'], [(100 * (t.V * 3 + t.E) / ((t.j - t.nd) * 3 || 1)).toFixed(1).replace('.', ',') + '%', 'aproveitamento']])
-      + bar(t) + `<p class="hnote">${t.V} vitórias, ${t.E} empates, ${t.D} derrotas e ${t.gc} gols sofridos. Placares de W.O. não entram na conta de gols.${t.nd ? ` Os ${t.nd} jogos sem placar registrado contam no total de jogos${semPlacar ? `, e os ${semPlacar} gols registrados neles entram nos gols marcados` : ''}.` : ''}</p>`;
+      + bar(t) + `<p class="hnote">${t.V} vitórias, ${t.E} empates, ${t.D} derrotas e ${t.gc} gols sofridos.${t.nd ? ` Os ${t.nd} jogos sem placar registrado contam no total de jogos${semPlacar ? `, e os ${semPlacar} gols registrados neles entram nos gols marcados` : ''}.` : ''}</p>`;
   }
 
   function campanhas() {
@@ -136,7 +136,7 @@
   advGrid.addEventListener('click', e => { const b = e.target.closest('[data-adv]'); if (b) escolher(b.dataset.adv); });
 
   function times() {
-    $('#timesList').innerHTML = H.times.filter(t => !state.m || t.m === state.m).map(t => `<figure class="pitch pitch--${t.m}"><figcaption>${esc(t.t)}${t.nota ? '<small>Montado pelos números do ano</small>' : ''}</figcaption><div class="pitch__field">${[...t.l].reverse().map(row => `<div>${row.map(n => n[0] === '~' ? `<span class="name">${esc(n.slice(1))}</span>` : link(n)).join('')}</div>`).join('')}</div></figure>`).join('');
+    $('#timesList').innerHTML = H.times.filter(t => !state.m || t.m === state.m).map(t => `<figure class="pitch pitch--${t.m}"><figcaption>${esc(t.t)}</figcaption><div class="pitch__field">${[...t.l].reverse().map(row => `<div>${row.map(n => n[0] === '~' ? `<span class="name">${esc(n.slice(1))}</span>` : link(n)).join('')}</div>`).join('')}</div></figure>`).join('');
     const mods = state.m ? [state.m] : ['futsal', 'fut7'];
     const tb = (title, key, unit) => `<div><h3>${title}</h3>${mods.map(m => `<h4>${MOD[m]}</h4><ul class="plain">${H[key][m].map(([n, v]) => `<li><span>${esc(n)}</span><b>${v} ${v === 1 && unit === 'jogos' ? 'jogo' : unit}</b></li>`).join('')}</ul>`).join('')}</div>`;
     $('#bastidores').innerHTML = tb('Vitórias no comando', 'tecnicos', 'vit.') + tb('Cidades onde jogamos', 'cidades', 'jogos');
@@ -179,24 +179,21 @@
     const add = (n, num) => { const k = slug(who(n)); const x = lista.get(k) || { nome: who(n), num: '' }; if (num && !x.num) x.num = num; lista.set(k, x); };
     const sums = Object.values(SUM[c.id] || {}).filter(s => s.rel.length);
     const fotos = FOTOS.filter(f => f.comp === c.id);
-    let nota = '';
     const goleiros = new Set((c.conv || []).filter(x => x[2]).map(x => slug(who(x[1]))));
     if (c.conv) c.conv.forEach(([num, n]) => add(n, num && String(num).padStart(2, '0')));
     else if (c.elenco) c.elenco.forEach(([, s]) => s.split(', ').forEach(x => { const [num, ...n] = x.split(' '); add(n.join(' '), num); }));
     else {
       sums.forEach(s => s.rel.forEach(([num, n]) => add(n, num && String(num).padStart(2, '0'))));
-      if (sums.length === c.jogos.length) nota = 'Lista montada pelas súmulas.';
-      else {
+      if (sums.length !== c.jogos.length) {
         c.art.forEach(([n]) => add(n)); if (c.mvp) add(c.mvp);
         fotos.forEach(f => [...f.emPe, ...f.agachados].forEach(n => add(n)));
-        nota = 'Lista parcial: atletas com registro nesta competição.';
       }
     }
     (c.conf || []).forEach(n => add(n));
     const comissao = c.com ? c.com : c.elenco ? ['Felipe Dias (técnico)', 'Geovani Santos (auxiliar)'] : [...new Set(fotos.flatMap(f => f.comissao || []))];
     lista.forEach(x => { x.num = camisa(x.nome); });
     const l = [...lista.values()].sort((a, b) => (a.num ? +a.num : 999) - (b.num ? +b.num : 999) || a.nome.localeCompare(b.nome, 'pt-BR'));
-    return `<h3>Convocados</h3>${nota && l.length ? `<p class="vazio">${nota}</p>` : ''}
+    return `<h3>Convocados</h3>
       ${l.length ? `<ul class="squad">${l.map(x => `<li><span>${x.num || '–'}</span>${link(x.nome)}${goleiros.has(slug(x.nome)) ? '<small>goleiro</small>' : ''}</li>`).join('')}</ul>` : '<p class="vazio">Sem registro.</p>'}
       <p><b>Comissão:</b> ${comissao.length ? comissao.map(esc).join(', ') : '<span class="vazio">sem registro</span>'}</p>`;
   }
@@ -225,7 +222,7 @@
     const linhas = [...played.values()].sort((x, y) => x.c.ano - y.c.ano);
     open(`<div class="perfil">${retrato(k)}<div><h2 tabindex="-1">${esc(a.nome)}</h2>${COMPLETO[k] ? `<p class="modal__sub">${esc(COMPLETO[k])}</p>` : ''}<p class="posicao"><b>Posição:</b> ${esc(g?.pos || posElenco || H.pos?.[a.nome] || 'não informada')}</p>${camisa(a.nome) ? `<p class="posicao"><b>Camisa:</b> ${camisa(a.nome)}</p>` : ''}</div></div>
       <dl class="ficha">${campos.map(([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('')}</dl>
-      <p class="vazio">MVP conta as vezes como melhor da partida.${pj == null || linhas.some(x => !x.jogos) ? ' O traço marca número de jogos ainda não informado.' : ''}</p>
+      
       <h3>Por competição</h3>${linhas.length ? `<div class="hscroll"><table class="grp comps"><thead><tr><th scope="col">Competição</th><th scope="col">Jogos</th><th scope="col">Gols</th><th scope="col">Melhor do RCA</th></tr></thead><tbody>${linhas.map(x => `<tr><th scope="row"><button type="button" data-camp="${x.c.id}">${esc(cname(x.c))}</button></th><td>${x.jogos || '–'}</td><td>${x.gols}</td><td>${x.mvp ? 'Sim' : 'Não'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="vazio">Sem registro.</p>'}`, 'a=' + k);
   }
 
