@@ -139,8 +139,42 @@
     $('#timesList').innerHTML = H.times.filter(t => !state.m || t.m === state.m).map(t => `<figure class="pitch pitch--${t.m}"><figcaption>${esc(t.t)}</figcaption><div class="pitch__field">${[...t.l].reverse().map(row => `<div>${row.map(n => n[0] === '~' ? `<span class="name">${esc(n.slice(1))}</span>` : link(n)).join('')}</div>`).join('')}</div></figure>`).join('');
     const mods = state.m ? [state.m] : ['futsal', 'fut7'];
     const tb = (title, key, unit) => `<div><h3>${title}</h3>${mods.map(m => `<h4>${MOD[m]}</h4><ul class="plain">${H[key][m].map(([n, v]) => `<li><span>${esc(n)}</span><b>${v} ${v === 1 && unit === 'jogos' ? 'jogo' : unit}</b></li>`).join('')}</ul>`).join('')}</div>`;
-    $('#bastidores').innerHTML = tb('Vitórias no comando', 'tecnicos', 'vit.') + tb('Cidades onde jogamos', 'cidades', 'jogos');
+    $('#bastidores').innerHTML = tb('Vitórias no comando', 'tecnicos', 'vit.') + mapa();
   }
+
+  /* mapa de Sergipe: cidades onde o clube jogou, sem separar por modalidade */
+  const cidadeKey = n => norm(n.replace('N. Sra.', 'Nossa Senhora')).replace(/[’']/g, '');
+  function mapa() {
+    const tot = new Map();
+    Object.values(H.cidades).flat().forEach(([n, v]) => tot.set(n, (tot.get(n) || 0) + v));
+    const M = window.RCA_MAPA, se = new Map(), fora = [];
+    tot.forEach((v, n) => { const [nome, uf] = n.split('/'); if (uf === 'SE') se.set(cidadeKey(nome), v); else fora.push([n, v]); });
+    const jogadas = M.mun.map(([n]) => [n, se.get(cidadeKey(n))]).filter(x => x[1]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'));
+    return `<div class="mapa"><h3>Cidades onde jogamos</h3><div class="mapa__area">
+      <svg viewBox="0 0 ${M.w} ${M.h}" role="group" aria-label="Mapa de Sergipe com as cidades onde o RCA jogou">${M.mun.map(([n, d]) => { const v = se.get(cidadeKey(n)); return `<path d="${d}" data-cidade="${esc(n)}" data-n="${v || 0}"${v ? ` class="jogou" tabindex="0" role="img" aria-label="${esc(n)}: ${plural(v, 'jogo', 'jogos')}"` : ''}/>`; }).join('')}</svg>
+      <p class="mapa__dica" hidden></p></div>
+      <ul class="mapa__lista">${jogadas.map(([n, v]) => `<li><button type="button" data-ver="${esc(n)}">${esc(n)} <b>${v}</b></button></li>`).join('')}${fora.map(([n, v]) => `<li class="fora">${esc(n)} <b>${v}</b></li>`).join('')}</ul></div>`;
+  }
+  function destacar(nome) {
+    const area = $('#bastidores .mapa__area'); if (!area) return;
+    const dica = $('.mapa__dica', area);
+    area.querySelector('path.ativo')?.classList.remove('ativo');
+    const p = nome && [...area.querySelectorAll('path')].find(x => x.dataset.cidade === nome);
+    dica.hidden = !p; if (!p) return;
+    const v = +p.dataset.n;
+    p.classList.add('ativo');
+    dica.innerHTML = `<b>${esc(nome)}</b>${v ? plural(v, 'jogo', 'jogos') : 'Nenhum jogo'}`;
+    const a = area.getBoundingClientRect(), r = p.getBoundingClientRect(), meio = dica.offsetWidth / 2;
+    dica.style.left = Math.min(Math.max(r.left + r.width / 2 - a.left, meio), a.width - meio) + 'px';
+    dica.style.top = Math.max(r.top - a.top - dica.offsetHeight - 6, 0) + 'px';
+  }
+  const bast = $('#bastidores');
+  const alvo = e => e.target.closest?.('path[data-cidade], [data-ver]');
+  const ver = e => { const x = alvo(e); if (x) destacar(x.dataset.cidade || x.dataset.ver); };
+  bast.addEventListener('pointerover', e => { const x = alvo(e); if (x && !x.classList.contains('ativo')) ver(e); });
+  bast.addEventListener('click', ver);
+  bast.addEventListener('focusin', e => { const x = alvo(e); if (x && !x.classList.contains('ativo')) ver(e); });
+  bast.addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && alvo(e) && !e.relatedTarget?.closest?.('path[data-cidade], [data-ver]')) destacar(); });
 
   /* ---------- janela de detalhe ---------- */
   const dlg = $('#ficha'), body = $('#fichaBody');

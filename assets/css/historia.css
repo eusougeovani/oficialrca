@@ -122,3 +122,21 @@ body:has(.modal[open]){overflow:hidden}
 @media(max-width:360px){#fichaBody .perfil h2{font-size:1.5rem;overflow-wrap:anywhere}}
 
 .ved__N,.rtag--N{background:#e6e9f0;color:var(--night)}
+
+.mapa__area{position:relative;max-width:520px;margin:12px auto}
+.mapa svg{display:block;width:100%;height:auto}
+.mapa path{fill:#cfe0f7;stroke:#fff;stroke-width:1.2;stroke-linejoin:round;transition:fill .12s}
+.mapa path:focus{outline:none}
+.mapa path{-webkit-tap-highlight-color:transparent}
+.mapa path.jogou{fill:var(--navy);cursor:pointer}
+.mapa path.jogou:focus-visible{outline:none;stroke:var(--orange);stroke-width:3}
+.mapa path.jogou.ativo{fill:#f7c51e}
+.mapa path.ativo:not(.jogou){fill:#b3cdf0}
+.mapa__dica{position:absolute;transform:translateX(-50%);margin:0;padding:6px 12px;background:#fff;border:2px solid var(--navy);border-radius:4px;box-shadow:0 8px 20px rgba(7,19,43,.2);font-size:.86rem;line-height:1.3;text-align:center;white-space:nowrap;pointer-events:none}
+.mapa__dica b{display:block;color:var(--navy)}
+.mapa__lista{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+.mapa__lista button,.mapa__lista .fora{display:block;padding:5px 10px;background:#fff;border:2px solid var(--line);border-radius:4px;font-size:.84rem;color:var(--ink)}
+.mapa__lista button{cursor:pointer}
+.mapa__lista button:hover,.mapa__lista button:focus-visible{border-color:#f7c51e}
+.mapa__lista b{margin-left:4px;color:var(--navy)}
+.mapa__lista .fora{border-style:dashed}
