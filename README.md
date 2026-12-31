@@ -26,6 +26,7 @@ O site apresenta o clube a atletas, famílias, torcedores e possíveis apoiadore
 - **Central de jogos** com o último jogo e o próximo agendado.
 - **Atletas** com busca, filtro por modalidade, ordenação e ficha individual.
 - **Estatísticas** interativas por competição, atleta e adversário.
+- **Amistosos** em `historico.js` levam `"amistoso":1`: contam em jogos, gols e confrontos, mas não como competição.
 - **Títulos**, comissão técnica e todos os resultados por temporada.
 - **O Clube** em formato de enciclopédia, editável por um arquivo JSON.
 - **Notícias, fotos e vídeos** (TV RCA).

@@ -68,7 +68,7 @@
     const list = camps(), t = tally(matches(list));
     const semPlacar = list.filter(c => c.jogos.every(j => j.nd)).reduce((s, c) => s + c.art.reduce((a, [, v]) => a + v, 0), 0);
     const titles = list.filter(c => c.pos === 'Campeão').length;
-    $('#resumo').innerHTML = figures([[t.j, 'jogos'], [t.V, 'vitórias'], [t.gp + semPlacar, 'gols marcados'], [list.length, 'competições'], [titles, titles === 1 ? 'título' : 'títulos'], [(100 * (t.V * 3 + t.E) / ((t.j - t.nd) * 3 || 1)).toFixed(1).replace('.', ',') + '%', 'aproveitamento']])
+    $('#resumo').innerHTML = figures([[t.j, 'jogos'], [t.V, 'vitórias'], [t.gp + semPlacar, 'gols marcados'], [list.filter(c => !c.amistoso).length, 'competições'], [titles, titles === 1 ? 'título' : 'títulos'], [(100 * (t.V * 3 + t.E) / ((t.j - t.nd) * 3 || 1)).toFixed(1).replace('.', ',') + '%', 'aproveitamento']])
       + bar(t) + `<p class="hnote">${t.V} vitórias, ${t.E} empates, ${t.D} derrotas e ${t.gc} gols sofridos. Placares de W.O. não entram na conta de gols.${t.nd ? ` Os ${t.nd} jogos sem placar registrado contam no total de jogos${semPlacar ? `, e os ${semPlacar} gols registrados neles entram nos gols marcados` : ''}.` : ''}</p>`;
   }
 
@@ -77,7 +77,7 @@
     if (!anos.includes(+state.ano)) state.ano = '';
     $('#anos').innerHTML = ['', ...anos].map(a => `<button type="button" data-ano="${a}" aria-pressed="${String(state.ano) === String(a)}">${a || 'Todos os anos'}</button>`).join('');
     const ordem = { 'Campeão': 0, 'Vice-campeão': 1, '3º lugar': 2, 'Semifinal': 3, '5º lugar': 4, 'Quartas de final': 5, 'Fase de grupos': 6 };
-    $('#campList').innerHTML = list.filter(c => !state.ano || c.ano === +state.ano).sort((a, b) => b.ano - a.ano || ordem[a.pos] - ordem[b.pos]).map(c => {
+    $('#campList').innerHTML = list.filter(c => !c.amistoso && (!state.ano || c.ano === +state.ano)).sort((a, b) => b.ano - a.ano || ordem[a.pos] - ordem[b.pos]).map(c => {
       const t = tally(c.jogos);
       return `<button type="button" class="camp camp--p${Math.min(ordem[c.pos], 3)}" data-camp="${c.id}">
         ${c.foto ? `<img src="images/times/${c.foto}.webp" alt="" loading="lazy">` : `<span class="camp__nophoto"><img src="images/marca.png" alt=""></span>`}
@@ -161,12 +161,12 @@
   function showCamp(id) {
     const c = H.camp.find(x => x.id === id); if (!c) return;
     const t = tally(c.jogos), max = c.art[0]?.[1] || 1;
-    open(`${head(cname(c), `${c.pos}. ${MOD[c.m]}, ${c.org}.`)}
+    open(`${head(cname(c), c.amistoso ? `Jogo amistoso de ${MOD[c.m]}.` : `${c.pos}. ${MOD[c.m]}, ${c.org}.`)}
       ${t.nd === t.j ? `<p class="vazio">${t.j} jogos disputados. Adversários e placares não foram registrados.</p>` : figures([[t.j, 'jogos'], [t.V, 'vitórias'], [t.E, 'empates'], [t.D, 'derrotas'], [t.gp, 'gols pró'], [t.gc, 'gols contra']])}
       ${c.link ? `<p><a class="btn btn--orange btn--sm" href="${c.link}">Ver a campanha com os vídeos dos gols</a></p>` : ''}
       <h3>Jogos</h3><ul class="games">${c.jogos.map((j, i) => matchRow(j, j.f + (j.d ? `, ${j.d}` : ''), sumula(c.id, i))).join('')}</ul>
       <h3>Gols</h3>${c.art.length ? `<ol class="rank">${c.art.map(([n, v]) => `<li style="--w:${v / max * 100}%">${link(n)}<b>${v}</b></li>`).join('')}</ol>` : '<p class="vazio">Sem registro.</p>'}
-      <h3>Melhor jogador do RCA na competição</h3><p>${c.mvp ? link(c.mvp) : '<span class="vazio">Sem registro.</span>'}</p>
+      ${c.amistoso ? '' : `<h3>Melhor jogador do RCA na competição</h3><p>${c.mvp ? link(c.mvp) : '<span class="vazio">Sem registro.</span>'}</p>`}
       ${convocados(c)}
       ${c.premios ? `<h3>Premiações</h3><ul class="plain">${c.premios.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
       ${c.tabela ? `<h3>Grupo</h3><div class="hscroll"><table class="grp"><thead><tr><th scope="col">Time</th><th scope="col">J</th><th scope="col">V</th><th scope="col">E</th><th scope="col">D</th><th scope="col">SG</th><th scope="col">Pts</th></tr></thead><tbody>${c.tabela.map(([n, ...v]) => `<tr${n === 'RCA' ? ' class="me"' : ''}><th scope="row">${esc(n)}</th>${v.slice(0, 6).map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}`, 'c=' + id);

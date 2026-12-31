@@ -20,11 +20,11 @@ window.RCA_DATA = {
   "canalWhatsApp": ""
  },
  "numeros": {
-  "jogos": 94,
-  "vitorias": 36,
-  "gols": 199,
+  "jogos": 97,
+  "vitorias": 38,
+  "gols": 208,
   "titulos": 1,
-  "aproveitamento": "41,8%"
+  "aproveitamento": "43,0%"
  },
  "jogos": [],
  "noticias": [
@@ -191,8 +191,8 @@ window.RCA_DATA = {
    "nome": "Joaquim",
    "num": 10,
    "pos": "Armador",
-   "pj": 57,
-   "gm": 29,
+   "pj": 60,
+   "gm": 33,
    "ast": 13,
    "foto": "images/atletas/joaquim.webp"
   },
@@ -200,7 +200,7 @@ window.RCA_DATA = {
    "nome": "João Lucas",
    "num": 8,
    "pos": "Fixo",
-   "pj": 38,
+   "pj": 40,
    "gm": 6,
    "ast": 2,
    "foto": "images/atletas/joao-lucas.webp"
@@ -209,8 +209,8 @@ window.RCA_DATA = {
    "nome": "Robertinho",
    "num": 11,
    "pos": "Ala",
-   "pj": 34,
-   "gm": 13,
+   "pj": 36,
+   "gm": 14,
    "ast": 2,
    "foto": "images/atletas/robertinho.webp"
   },
@@ -218,7 +218,7 @@ window.RCA_DATA = {
    "nome": "Juninho",
    "num": 14,
    "pos": "Ala/Fixo",
-   "pj": 35,
+   "pj": 37,
    "gm": 2,
    "ast": 0,
    "foto": "images/atletas/juninho.webp"
@@ -236,7 +236,7 @@ window.RCA_DATA = {
    "nome": "Smith",
    "num": 5,
    "pos": "Fixo",
-   "pj": 28,
+   "pj": 30,
    "gm": 0,
    "ast": 0,
    "foto": "images/atletas/smith.webp"
@@ -245,7 +245,7 @@ window.RCA_DATA = {
    "nome": "Paulino",
    "num": 29,
    "pos": "Fixo",
-   "pj": 20,
+   "pj": 22,
    "gm": 1,
    "ast": 0,
    "foto": "images/atletas/paulino.webp"
@@ -254,7 +254,7 @@ window.RCA_DATA = {
    "nome": "Falcone",
    "num": 20,
    "pos": "Armador",
-   "pj": 19,
+   "pj": 20,
    "gm": 7,
    "ast": 1,
    "foto": "images/atletas/falcone.webp"
@@ -263,7 +263,7 @@ window.RCA_DATA = {
    "nome": "Cristian",
    "num": 21,
    "pos": "Goleiro",
-   "pj": 18,
+   "pj": 19,
    "gm": 1,
    "ast": 0,
    "foto": "images/atletas/cristian.webp"
@@ -272,7 +272,7 @@ window.RCA_DATA = {
    "nome": "Bernardo",
    "num": 18,
    "pos": "Ala",
-   "pj": 17,
+   "pj": 19,
    "gm": 2,
    "ast": 3,
    "foto": "images/atletas/bernardo.webp"
@@ -281,7 +281,7 @@ window.RCA_DATA = {
    "nome": "Gustavo Amorim",
    "num": 17,
    "pos": "Meia",
-   "pj": 17,
+   "pj": 18,
    "gm": 3,
    "ast": 0,
    "foto": "images/atletas/gustavo-amorim.webp"
@@ -290,7 +290,7 @@ window.RCA_DATA = {
    "nome": "Ribeiro",
    "num": 39,
    "pos": "Goleiro",
-   "pj": 17,
+   "pj": 19,
    "gm": 1,
    "ast": 0,
    "foto": "images/atletas/ribeiro.webp"
@@ -299,7 +299,7 @@ window.RCA_DATA = {
    "nome": "Ian Bessa",
    "num": 9,
    "pos": "Pivô",
-   "pj": 16,
+   "pj": 18,
    "gm": 10,
    "ast": 0,
    "foto": "images/atletas/ian-bessa.webp"
@@ -316,7 +316,7 @@ window.RCA_DATA = {
    "nome": "Isaac William",
    "num": 6,
    "pos": "Ala",
-   "pj": 14,
+   "pj": 15,
    "gm": 6,
    "ast": 0,
    "foto": "images/atletas/isaac-william.webp"
@@ -325,7 +325,7 @@ window.RCA_DATA = {
    "nome": "João Vitor",
    "num": 28,
    "pos": "Ala",
-   "pj": 14,
+   "pj": 16,
    "gm": 0,
    "ast": 0,
    "foto": "images/atletas/joao-vitor.webp"
@@ -334,7 +334,7 @@ window.RCA_DATA = {
    "nome": "Luan Jonatas",
    "num": 16,
    "pos": "Fixo",
-   "pj": 14,
+   "pj": 15,
    "gm": 4,
    "ast": 4,
    "foto": "images/atletas/luan-jonatas.webp"
@@ -343,7 +343,7 @@ window.RCA_DATA = {
    "nome": "Luiz Felipe",
    "num": 12,
    "pos": "Pivô",
-   "pj": 14,
+   "pj": 15,
    "gm": 7,
    "ast": 1
   },
@@ -351,7 +351,7 @@ window.RCA_DATA = {
    "nome": "Pedrinho",
    "num": 7,
    "pos": "Ala",
-   "pj": 19,
+   "pj": 20,
    "gm": 4,
    "ast": 2,
    "foto": "images/atletas/pedrinho.webp"
@@ -360,7 +360,7 @@ window.RCA_DATA = {
    "nome": "JV Feitosa",
    "num": 16,
    "pos": "Pivô",
-   "pj": 12,
+   "pj": 14,
    "gm": 2,
    "ast": 0,
    "foto": "images/atletas/jv-feitosa.webp"
@@ -369,7 +369,7 @@ window.RCA_DATA = {
    "nome": "Matheusinho",
    "num": 15,
    "pos": "Ala",
-   "pj": 12,
+   "pj": 13,
    "gm": 2,
    "ast": 0,
    "foto": "images/atletas/matheusinho.webp"
@@ -387,7 +387,7 @@ window.RCA_DATA = {
    "nome": "Felipe Mota",
    "num": 8,
    "pos": "Ala/Fixo",
-   "pj": 15,
+   "pj": 16,
    "gm": 1,
    "ast": 4,
    "foto": "images/atletas/felipe-mota.webp"
@@ -412,7 +412,7 @@ window.RCA_DATA = {
    "nome": "Kauã Mecenas",
    "num": 77,
    "pos": "Ala",
-   "pj": 10,
+   "pj": 11,
    "gm": 4,
    "ast": 1
   },
@@ -420,7 +420,7 @@ window.RCA_DATA = {
    "nome": "Willer",
    "num": 7,
    "pos": "Pivô",
-   "pj": 10,
+   "pj": 12,
    "gm": 0,
    "ast": 0,
    "foto": "images/atletas/willer.webp"
@@ -437,8 +437,8 @@ window.RCA_DATA = {
    "nome": "Luis Fabiano",
    "num": 99,
    "pos": "Pivô",
-   "pj": 9,
-   "gm": 10,
+   "pj": 10,
+   "gm": 13,
    "ast": 0,
    "foto": "images/atletas/luis-fabiano.webp"
   },
@@ -446,7 +446,7 @@ window.RCA_DATA = {
    "nome": "Sobral",
    "num": 9,
    "pos": "Ala",
-   "pj": 9,
+   "pj": 10,
    "gm": 0,
    "ast": 0
   },
@@ -471,7 +471,7 @@ window.RCA_DATA = {
    "nome": "Gabriel Costa",
    "num": 99,
    "pos": "Ala",
-   "pj": 7,
+   "pj": 9,
    "gm": 5,
    "ast": 4,
    "foto": "images/atletas/gabriel-costa.webp"
@@ -480,7 +480,7 @@ window.RCA_DATA = {
    "nome": "João Guilherme",
    "num": 2,
    "pos": "Ala",
-   "pj": 7,
+   "pj": 8,
    "gm": 5,
    "ast": 1,
    "foto": "images/atletas/joao-guilherme.webp"
@@ -505,7 +505,7 @@ window.RCA_DATA = {
    "nome": "Daniel Souza",
    "num": 5,
    "pos": "Ala",
-   "pj": 6,
+   "pj": 7,
    "gm": 1,
    "ast": 0,
    "foto": "images/atletas/daniel-souza.webp"
@@ -1354,6 +1354,9 @@ window.RCA_DATA = {
   }
  ],
  "emblemas": {
+  "fut7-amistoso-s17-2023": "amistoso",
+  "futsal-amistoso-s19-2023": "amistoso",
+  "fut7-amistoso-s16-2022": "amistoso",
   "futsal-s16-2022": "futsal2022-s16",
   "futsal-s17-2022": "futsal2022",
   "futsal-s16-2023": "futsal2023",
