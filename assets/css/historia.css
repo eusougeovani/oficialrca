@@ -35,12 +35,14 @@
 .adv__ved{display:flex;gap:3px}.adv__ved i{width:28px;height:28px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.85rem}
 .crest{width:40px;height:40px;border-radius:50%;flex:none;border:1px solid var(--line);background:#faf8f5}
 .crest--t{display:grid;place-items:center;font-weight:850;font-size:.85rem;color:var(--navy)}
-.pitches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin:24px 0 56px}
-.pitch figcaption{font-weight:800;font-stretch:80%;font-style:italic;text-transform:uppercase;margin-bottom:8px}
-.pitch__field{aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-around;padding:14px 6px;border:3px solid rgba(255,255,255,.75);outline:8px solid #1f6b47;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.7)) center/100% 2px no-repeat,radial-gradient(circle,transparent 52px,rgba(255,255,255,.7) 53px,rgba(255,255,255,.7) 55px,transparent 56px),#1f6b47;margin:8px}
+.pitches{display:grid;grid-template-columns:repeat(auto-fill,minmax(204px,1fr));gap:16px;margin:24px 0 40px}
+.pitch figcaption{font-weight:800;font-stretch:80%;font-style:italic;text-transform:uppercase;margin-bottom:4px}
+.pitch__field{aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-around;padding:6px 2px;border:2px solid rgba(255,255,255,.75);outline:5px solid #1f6b47;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.7)) center/100% 2px no-repeat,radial-gradient(circle,transparent 27px,rgba(255,255,255,.7) 28px,rgba(255,255,255,.7) 29px,transparent 30px),#1f6b47;margin:5px}
 .pitch--futsal .pitch__field{background-color:#1c4f8f;outline-color:#1c4f8f}
-.pitch__field div{display:flex;justify-content:space-around;gap:6px}
-.pitch__field .name{background:#fff;padding:5px 10px;border-radius:3px;font-size:.92rem;border-bottom:3px solid var(--orange)}
+.pitch__field div{display:flex;justify-content:space-around;align-items:center;gap:4px}
+.pitch__field .name{background:#fff;max-width:50%;padding:3px 6px;border-radius:3px;font-size:.76rem;line-height:1.2;text-align:center;border-bottom:2px solid var(--orange)}
+.pitch__field div>.name:only-child{max-width:92%}
+@media (max-width:640px){.pitches{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:10px}.pitch{flex:0 0 min(220px,72%);scroll-snap-align:start}}
 .plain li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}
 .plain--btn button{font-weight:700;text-align:left;text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}.plain--btn span{text-align:right;color:var(--muted)}
 h4{margin:18px 0 4px;color:var(--navy)}
