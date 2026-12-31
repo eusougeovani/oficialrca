@@ -128,7 +128,7 @@
     const wins = new Map();
     Object.entries(H.tecnicos).forEach(([m, l]) => l.forEach(([nome, v]) => { (wins.get(nome) || wins.set(nome, {}).get(nome))[m] = v; }));
     const staff = new Map();
-    camps().forEach(c => comissao(c).forEach(x => { const m = x.match(/^(.*) \((.*)\)$/); if (m) (staff.get(m[1]) || staff.set(m[1], []).get(m[1])).push([c, m[2]]); }));
+    camps().filter(c => !c.amistoso).forEach(c => comissao(c).forEach(x => { const m = x.match(/^(.*) \((.*)\)$/); if (m) (staff.get(m[1]) || staff.set(m[1], []).get(m[1])).push([c, m[2]]); }));
     const total = k => Object.values(wins.get(k) || {}).reduce((a, b) => a + b, 0);
     el.innerHTML = `<div class="coaches">${[...staff].sort((a, b) => total(b[0]) - total(a[0]) || b[1].length - a[1].length).map(([nome, l]) => `<article class="coach">
       <h3>${esc(nome)}</h3><p>${[...new Set(l.map(x => x[1]))].map(f => f[0].toUpperCase() + f.slice(1)).join(' e ')}</p>
